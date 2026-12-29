@@ -1,0 +1,10 @@
+packages/sdk/client.ts
+packages/sdk/types.ts
+docs/api/openapi.json
+apps/web/public/**
+assets/**
+**/dist
+node_modules
+apps/desktop/**
+*.md
+deploy/migrations/*.sql

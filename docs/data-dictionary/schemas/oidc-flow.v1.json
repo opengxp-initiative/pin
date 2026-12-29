@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "providerId": {
+      "type": "string"
+    },
+    "issuer": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string",
+      "enum": [
+        "login",
+        "step-up"
+      ]
+    },
+    "client": {
+      "type": "string",
+      "enum": [
+        "desktop",
+        "web"
+      ]
+    },
+    "popup": {
+      "type": "boolean"
+    },
+    "challenge": {
+      "type": "string"
+    },
+    "nonce": {
+      "type": "string"
+    },
+    "verifier": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "used"
+      ]
+    },
+    "expiresAt": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "actorId": {
+      "type": "string"
+    },
+    "stepUpPurpose": {
+      "type": "string"
+    },
+    "inviteDigest": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "workspace",
+    "providerId",
+    "issuer",
+    "purpose",
+    "client",
+    "popup",
+    "challenge",
+    "nonce",
+    "verifier",
+    "status",
+    "expiresAt"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/oidc-flow.v1.json",
+  "title": "oidc-flow (version 1)",
+  "description": "One in-flight OIDC authorisation (state, nonce, PKCE verifier). Single use.",
+  "x-pin": {
+    "kind": "oidc-flow",
+    "version": 1,
+    "owner": "actorId (step-up) or anonymous login",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "pseudonymous",
+    "encryptedFields": []
+  }
+}

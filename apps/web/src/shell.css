@@ -1,0 +1,90 @@
+/* App frame. The workspace is a fixed viewport: toolbar on top, sidebar beside the pages, and only pages scroll.
+   Nothing here depends on which section is open, so switching sections cannot move the chrome. */
+
+.workspace {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: var(--toolbar) minmax(0, 1fr);
+  overflow: hidden;
+  background: var(--sheet);
+}
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar) minmax(0, 1fr);
+  min-height: 0;
+}
+.main {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  background: var(--sheet);
+}
+/* Messages float over the page so they never push content down. */
+.global-message {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 20;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(560px, calc(100% - 32px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow-pop);
+}
+.error.global-message {
+  background: var(--surface);
+  color: var(--signal);
+  box-shadow:
+    var(--shadow-pop),
+    inset 0 0 0 1px var(--signal);
+}
+.notice.global-message {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* Chrome is not selectable text; the Mac also uses the default cursor on buttons, as the HIG does. */
+.toolbar,
+.sidebar,
+button,
+summary,
+.segmented {
+  -webkit-user-select: none;
+  user-select: none;
+}
+html.native button,
+html.native summary,
+html.native select,
+html.native .upload-button {
+  cursor: default;
+}
+html.native .login-intro {
+  padding-top: 64px;
+}
+
+@media (max-width: 760px) {
+  .workspace {
+    height: auto;
+    min-height: 100dvh;
+    display: block;
+    overflow: visible;
+  }
+  .shell,
+  .main {
+    display: block;
+  }
+  .global-message {
+    position: fixed;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before {
+    transition: none !important;
+    animation: none !important;
+  }
+}

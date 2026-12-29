@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actorId": {
+      "type": "string"
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revoked": {
+      "type": "boolean"
+    },
+    "revokedAt": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "id",
+    "actorId",
+    "workspace",
+    "name",
+    "createdAt"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/device.v1.json",
+  "title": "device (version 1)",
+  "description": "A paired desktop device.",
+  "x-pin": {
+    "kind": "device",
+    "version": 1,
+    "owner": "actorId",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "pseudonymous",
+    "encryptedFields": []
+  }
+}

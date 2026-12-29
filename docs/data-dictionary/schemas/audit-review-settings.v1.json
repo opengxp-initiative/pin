@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "settings": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {}
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "id",
+    "settings",
+    "version"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/audit-review-settings.v1.json",
+  "title": "audit-review-settings (version 1)",
+  "description": "Audit-trail review cadence, business hours and failure threshold. One record, id `audit-review:settings`.",
+  "x-pin": {
+    "kind": "audit-review-settings",
+    "version": 1,
+    "owner": "QA duty",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "none",
+    "encryptedFields": []
+  }
+}

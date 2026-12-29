@@ -1,0 +1,204 @@
+/* People directory: filters, a table with fixed lanes, the bulk bar, and one person's detail. */
+.people-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.people-filters input[type='search'] {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.people-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.people-table th,
+.people-table td {
+  padding: 8px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 0.5px solid var(--rule-soft);
+}
+.people-table th {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--slate);
+}
+.people-table .pick {
+  width: 32px;
+  padding-left: 0;
+}
+.people-table .state {
+  width: 150px;
+}
+.people-table .state small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.people-table tr.ended td:not(.pick):not(.state) {
+  color: var(--muted);
+}
+.person-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+}
+.person-link strong {
+  font-weight: 500;
+  color: var(--teal);
+}
+.person-link:hover strong {
+  color: var(--teal-strong);
+  text-decoration: underline;
+}
+.person-link small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 5px;
+  font-size: 12px;
+  line-height: 1;
+  background: var(--tint);
+  color: var(--slate);
+}
+.chip.duty {
+  background: var(--mint-soft);
+  color: var(--teal);
+}
+.empty-note {
+  padding: 24px 0;
+  color: var(--slate);
+}
+
+/* Bulk bar: appears with the first ticked row. */
+.bulk-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--tint);
+}
+.bulk-head,
+.bulk-actions,
+.detail-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.bulk-actions .bulk-label {
+  width: 72px;
+  flex-shrink: 0;
+}
+.inline-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.bulk-outcome {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--mint-soft);
+}
+
+/* Person detail */
+.back-link {
+  align-self: flex-start;
+  padding: 0 0 12px;
+}
+.detail-row {
+  justify-content: space-between;
+}
+.detail-row .caption {
+  flex: 1 1 280px;
+}
+.detail-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.detail-facts div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.detail-facts dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.detail-facts dd {
+  margin: 0;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 760px) {
+  .people-table th:nth-child(3),
+  .people-table td:nth-child(3) {
+    display: none;
+  }
+  .people-table .state {
+    width: auto;
+  }
+}
+
+/* Controls sit in a row, not full width. */
+.people-filters select,
+.bulk-actions select,
+.detail-row select,
+.member-add select {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+.people-table input[type='checkbox'] {
+  width: 14px;
+}
+.inline-check {
+  flex-direction: row;
+  width: auto;
+  white-space: nowrap;
+}
+.from-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+}
+.person-group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+}
+.person-group-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}

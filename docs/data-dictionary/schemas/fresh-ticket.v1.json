@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actorId": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "nonce": {
+      "type": "string"
+    },
+    "providerId": {
+      "type": "string"
+    },
+    "sub": {
+      "type": "string"
+    },
+    "authTime": {
+      "type": "string",
+      "minLength": 1
+    },
+    "amr": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "used",
+        "revoked"
+      ]
+    },
+    "expiresAt": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "id",
+    "actorId",
+    "purpose",
+    "nonce",
+    "providerId",
+    "sub",
+    "authTime",
+    "amr",
+    "status",
+    "expiresAt"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/fresh-ticket.v1.json",
+  "title": "fresh-ticket (version 1)",
+  "description": "A single-use proof that the human just re-authenticated, bound to one purpose.",
+  "x-pin": {
+    "kind": "fresh-ticket",
+    "version": 1,
+    "owner": "actorId",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "pseudonymous",
+    "encryptedFields": []
+  }
+}

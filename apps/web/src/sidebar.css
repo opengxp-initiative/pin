@@ -1,0 +1,335 @@
+/* Source-list sidebar: 28 px rows, rounded selection, small secondary headers. Every row shares one 8 px inset
+   and one 16 px icon lane, so the new-item row, recents, records and account line up. */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 8px 8px 0;
+  background: var(--folio);
+  border-right: 0.5px solid var(--rule);
+}
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 24px;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.new-work,
+.records button {
+  flex-shrink: 0;
+  width: 100%;
+  height: var(--row);
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.new-work svg,
+.records button svg {
+  flex-shrink: 0;
+  color: var(--slate);
+}
+.new-work svg {
+  color: var(--teal);
+}
+.new-work:hover,
+.records button:hover,
+.recent button:hover {
+  background: var(--tint);
+}
+.new-work kbd {
+  margin-left: auto;
+  font: inherit;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.sidebar-history {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+}
+.history-toggle {
+  display: none;
+}
+.recent {
+  flex: 1;
+  min-height: 40px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.recent .eyebrow {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 24px;
+  padding: 0 8px;
+}
+.recent .caption {
+  padding: 0 8px;
+}
+.recent button {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0;
+  height: 40px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: left;
+  width: 100%;
+}
+.recent button > span,
+.recent button > small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  line-height: 16px;
+}
+.recent button > small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.records button.active,
+.recent button.selected {
+  background: var(--tint-strong);
+}
+.recent button.selected {
+  font-weight: 500;
+}
+.records button.active svg {
+  color: var(--teal);
+}
+
+.records {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-top: 8px;
+  border-top: 0.5px solid var(--rule);
+}
+
+progress {
+  width: 100%;
+  height: 4px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--tint-strong);
+  overflow: hidden;
+}
+progress::-webkit-progress-bar {
+  background: var(--tint-strong);
+}
+progress::-webkit-progress-value,
+progress::-moz-progress-bar {
+  background: var(--teal);
+}
+
+.account {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+  border-top: 0.5px solid var(--rule);
+}
+.account-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 8px;
+  background: none;
+  justify-content: flex-start;
+  text-align: left;
+  border-radius: 6px;
+}
+.account-trigger:hover {
+  background: var(--tint);
+}
+.account-trigger:active,
+.account-trigger[aria-expanded='true'] {
+  background: var(--tint-strong);
+}
+.account-trigger > span:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.account strong {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account small {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--muted);
+  text-transform: capitalize;
+}
+.avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tint-strong);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+/* Pop-up surfaces: hairline border via shadow, 10 px radius, native-weight shadow. */
+.account-menu,
+.signout-panel {
+  background: var(--surface);
+  border-radius: 10px;
+  box-shadow: var(--shadow-pop);
+}
+.account-menu {
+  position: absolute;
+  bottom: calc(100% - 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+}
+/* Menu rows: full width, accent fill on hover or keyboard focus, never link-styled. */
+.account-menu button {
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+}
+.account-menu button:hover,
+.account-menu button:focus-visible {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  outline: none;
+}
+/* Workspace switcher: a heading, a fixed check-mark lane so names align, hairlines between groups. */
+.account-menu-row {
+  display: flex;
+  flex-direction: column;
+}
+.account-menu hr {
+  width: calc(100% - 20px);
+  margin: 4px 10px;
+  border: 0;
+  border-top: 0.5px solid var(--rule);
+}
+.account-menu-heading {
+  padding: 4px 10px 2px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  color: var(--muted);
+}
+.account-menu button {
+  gap: 4px;
+}
+.menu-check {
+  display: inline-flex;
+  width: 16px;
+  flex-shrink: 0;
+}
+.account small.account-workspace {
+  text-transform: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sidebar-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.records .console-link svg:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .sidebar {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 14px;
+    border-right: 0;
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .sidebar-foot {
+    display: contents;
+  }
+  .sidebar-history[data-open='false'],
+  .sidebar-header,
+  .records .console-link svg:last-child {
+    display: none;
+  }
+  .history-toggle {
+    display: inline-flex;
+  }
+  .sidebar-history {
+    order: 1;
+    flex-basis: 100%;
+    max-height: 250px;
+  }
+  .records {
+    flex-direction: row;
+    border: 0;
+    padding: 0;
+    margin-left: auto;
+  }
+  .records button {
+    font-size: 0;
+    gap: 0;
+    width: var(--row);
+    padding: 0;
+    justify-content: center;
+  }
+  .new-work {
+    width: auto;
+  }
+  .account {
+    border: 0;
+    padding: 0;
+  }
+  .account-trigger > span:last-child {
+    display: none;
+  }
+}

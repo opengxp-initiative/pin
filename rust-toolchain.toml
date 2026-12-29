@@ -1,0 +1,8 @@
+# One exact Rust toolchain for every crate in this repository (desktop, server-side crates, CI and release).
+# The channel is part of the reproducible-build inputs: bump it in its own PR, rebuild, and record the new
+# digests (docs/development/supply-chain.md, "Rust"). Release targets are added per job, not here, so a
+# desktop build does not download the Linux musl standard libraries.
+[toolchain]
+channel = "1.96.1"
+components = ["clippy", "rustfmt"]
+profile = "minimal"

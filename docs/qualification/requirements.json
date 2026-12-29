@@ -1,0 +1,896 @@
+{
+  "$comment": "Pin requirements registry. Stable IDs; never renumber or reuse an ID. Tests carry `// @req <ID>` tags; scripts/traceability.ts checks and reports coverage. Clause shorthand follows docs/qualification/regulatory-mapping.md section 2. See docs/qualification/traceability.md.",
+  "version": 1,
+  "riskClasses": {
+    "high": "Direct impact on record integrity, authority (who may read, decide or act) or patient-relevant output. GAMP 5 / CSA: scripted, repeatable testing with retained evidence; at least one automated test is mandatory.",
+    "medium": "Indirect impact: supports a high-risk control, protects personal data or operations, or a failure is detectable before it affects a GxP record. GAMP 5 / CSA: unscripted or limited scripted testing.",
+    "low": "No GxP or record impact (usability, convenience, presentation). GAMP 5 / CSA: ad hoc testing or vendor assurance."
+  },
+  "requirements": [
+    {
+      "id": "INV-01",
+      "group": "invariant",
+      "title": "Authority",
+      "statement": "Human, app and device identity comes from validated credentials. Every read and write is tenant and workspace scoped and checked against current membership, purpose and capability; client actor fields and model output are never authority.",
+      "clauses": [
+        "11.10(d)",
+        "11.10(g)",
+        "11.300(a)",
+        "A11 §12.1-12.3",
+        "A11d 11.1",
+        "A11d 11.10",
+        "PI 9.5",
+        "A22 6.2"
+      ],
+      "risk": "high",
+      "rationale": "A scoping failure lets the wrong person read or act on GxP records."
+    },
+    {
+      "id": "INV-02",
+      "group": "invariant",
+      "title": "Config",
+      "statement": "Each run resolves and retains its endpoint, model provenance, prompts, parameters, tools, retrieval snapshot, policies and software versions under a configuration digest. No silent model fallback; policy applies to auxiliary inference, retrieval, subagents and every tool route.",
+      "clauses": ["11.10(a)", "11.10(k)(2)", "A11 §10", "A11d 6.6", "A22 10.1", "A22 10.2", "AIA 12 (if high-risk)"],
+      "risk": "high",
+      "rationale": "Without a frozen configuration an output cannot be attributed to the qualified system."
+    },
+    {
+      "id": "INV-03",
+      "group": "invariant",
+      "title": "Continuation",
+      "statement": "Historical context is admitted only against a compatible frozen configuration and current access; otherwise the run stops or a new explicit run starts. A restart never silently replays a side effect. Only the owner may resume an interrupted run, explicitly, and only when every tool it started is classed replay-safe by the server; a run that ends unfinished keeps the text it showed.",
+      "clauses": ["11.10(f)", "A11 §10", "A22 10.1"],
+      "risk": "medium",
+      "rationale": "Affects output provenance, but a changed configuration is recorded and visible to the reviewer."
+    },
+    {
+      "id": "INV-04",
+      "group": "invariant",
+      "title": "Approval",
+      "statement": "A gate decision binds actor, authority, meaning, policy version, exact artifact digest and destination. Controlled edits, rejections and configuration changes need a reason. Requester and approver are separated and the approver re-authenticates.",
+      "clauses": [
+        "11.10(g)",
+        "11.70",
+        "11.100(a)",
+        "11.200(a)(1)",
+        "11.200(a)(3)",
+        "A11 §14",
+        "A11d 13.3",
+        "A11d 13.5",
+        "A11d 13.8",
+        "PI 9.5",
+        "A22 3.3",
+        "A22 10.5"
+      ],
+      "risk": "high",
+      "rationale": "The human-in-the-loop decision is the control that keeps generative output non-critical."
+    },
+    {
+      "id": "INV-05",
+      "group": "invariant",
+      "title": "Files",
+      "statement": "Snapshot, stage, preview, approve digest, recheck source, destination and grant, then commit. Native code enforces user, device, workspace, run, action, path and expiry and rejects path or symlink escapes, stale grants and destination drift.",
+      "clauses": ["11.10(f)", "11.10(h)", "A11 §5", "A11 §6", "A11d 10.1", "A11d 10.2", "PI 9.4"],
+      "risk": "high",
+      "rationale": "A wrong or unapproved write changes a document on the user's machine."
+    },
+    {
+      "id": "INV-06",
+      "group": "invariant",
+      "title": "Commands",
+      "statement": "One business-command ID is kept across attempts. An ambiguous submission becomes outcome_uncertain and is not retried until reconciled. Authorization, dispatch and receipt are recorded separately.",
+      "clauses": ["11.10(f)", "A11 §5", "A11 §13", "A11d 10.2", "PI 9.4"],
+      "risk": "high",
+      "rationale": "A blind retry can duplicate a write into an application record."
+    },
+    {
+      "id": "INV-07",
+      "group": "invariant",
+      "title": "Trail",
+      "statement": "Required record admission precedes governed action, and failed admission blocks dispatch. Per-workspace chain appends are serialized with server UTC time; runtime cannot update or delete protected records, and the database refuses DELETE and TRUNCATE on the Trail for every role.",
+      "clauses": [
+        "11.10(c)",
+        "11.10(e)",
+        "A11 §7.1",
+        "A11 §9",
+        "A11d 12.1-12.3",
+        "PI 7.5",
+        "PI 9.6",
+        "A22 6.2",
+        "A22 6.3",
+        "AIA 12 (if high-risk)"
+      ],
+      "risk": "high",
+      "rationale": "The Trail is the audit trail; its integrity is record integrity."
+    },
+    {
+      "id": "INV-08",
+      "group": "invariant",
+      "title": "Secrets",
+      "statement": "Provider, connector, IdP and SMTP keys are never model-visible, renderer-visible, logged, committed, image-bundled or exported; they are referenced by name and read from server secret files. The content KEK is escrowed separately from backups.",
+      "clauses": ["11.300(a)", "11.300(d)", "A11 §12", "A11d 15", "PI 9.5"],
+      "risk": "high",
+      "rationale": "A leaked credential grants authority to whoever holds it."
+    },
+    {
+      "id": "INV-09",
+      "group": "invariant",
+      "title": "Privacy of ordinary work",
+      "statement": "Ordinary conversation content belongs to its participants. An admin or reviewer role alone grants no transcript access; assigned controlled review and purpose-specific audit access are scoped and recorded.",
+      "clauses": ["A11d 11.10", "AIA 26(7) (if high-risk)", "GDPR Art. 5, 32"],
+      "risk": "medium",
+      "rationale": "Protects personal data and works-council commitments; controlled records are covered by INV-01."
+    },
+    {
+      "id": "INV-10",
+      "group": "invariant",
+      "title": "Untrusted content",
+      "statement": "Document or model HTML, scripts, macros and generated code never execute in a privileged context. Tools have fixed schemas, bounded outputs and declared side effects.",
+      "clauses": ["11.10(a)", "A11d 15", "AIA 15 (if high-risk)"],
+      "risk": "medium",
+      "rationale": "Defence in depth around the gate; a human still approves every write."
+    },
+    {
+      "id": "INV-11",
+      "group": "invariant",
+      "title": "Budget",
+      "statement": "A reservation is persisted before each paid attempt and reconciled afterwards, including retries, auxiliary calls and uncertain outcomes. Admission is atomic across all layers; no reservation means no dispatch.",
+      "clauses": ["none (operational control)"],
+      "risk": "medium",
+      "rationale": "Financial and operational control without direct GxP record impact."
+    },
+    {
+      "id": "INV-12",
+      "group": "invariant",
+      "title": "Egress",
+      "statement": "Only explicitly configured model, connector, identity, webhook, email, timestamp and KMS destinations are reachable. Destinations, redirects and private-network exceptions are validated; configuration alone is not a firewall.",
+      "clauses": ["11.30", "A11d 10.2", "A11d 15.8-15.9", "PI 9.4"],
+      "risk": "medium",
+      "rationale": "Limits data leaving the boundary; network controls remain the customer's."
+    },
+    {
+      "id": "INV-13",
+      "group": "invariant",
+      "title": "Retention and erasure",
+      "statement": "Ordinary content has a bounded retention period that users may only shorten; controlled records follow the quality owner's schedule; legal hold overrides everything. Ordinary chat is erased by destroying its key, and the Trail still verifies and reports erased.",
+      "clauses": [
+        "11.10(c)",
+        "A11 §7",
+        "A11 §17",
+        "A11d 16",
+        "A11d 17",
+        "PI 9.9",
+        "Ch4d 4.76+",
+        "AIA 19 (if high-risk)"
+      ],
+      "risk": "high",
+      "rationale": "Premature deletion of a controlled record is a record-integrity failure."
+    },
+    {
+      "id": "INV-14",
+      "group": "invariant",
+      "title": "Screening before inference",
+      "statement": "Prompts are screened for personal data and admin-listed confidential terms in the client and again on the server before any dispatch (warn, mask or block by profile and route location). Matched text never enters the Trail.",
+      "clauses": ["GDPR Art. 25, 32", "no GxP clause"],
+      "risk": "medium",
+      "rationale": "Risk reduction for personal data, not anonymisation; no direct GxP record impact."
+    },
+    {
+      "id": "M0-1",
+      "group": "milestone",
+      "title": "Anonymous and cross-workspace requests denied",
+      "statement": "Anonymous, cross-workspace and non-owner requests are denied and errors leak nothing about the other workspace.",
+      "clauses": ["11.10(d)", "A11 §12.1", "A11d 11.1"],
+      "risk": "high",
+      "rationale": "Authority boundary."
+    },
+    {
+      "id": "M0-2",
+      "group": "milestone",
+      "title": "Runtime cannot rewrite the Trail",
+      "statement": "The runtime database role cannot update, delete or truncate Trail rows; only pin_append_event appends.",
+      "clauses": ["11.10(e)", "A11 §9", "A11d 12.3"],
+      "risk": "high",
+      "rationale": "Audit-trail integrity."
+    },
+    {
+      "id": "M0-3",
+      "group": "milestone",
+      "title": "Concurrent appends verify",
+      "statement": "Concurrent Trail appends produce a gap-free hash chain per workspace that verifies.",
+      "clauses": ["11.10(e)", "PI 9.6"],
+      "risk": "high",
+      "rationale": "Audit-trail integrity under load."
+    },
+    {
+      "id": "M0-4",
+      "group": "milestone",
+      "title": "Mandatory-record failure prevents dispatch",
+      "statement": "When a required Trail admission fails, no model call or command dispatch happens.",
+      "clauses": ["11.10(e)", "A11d 12.1"],
+      "risk": "high",
+      "rationale": "An unrecorded action is an integrity failure."
+    },
+    {
+      "id": "M0-5",
+      "group": "milestone",
+      "title": "Build context excludes private files",
+      "statement": "Docker build contexts, installers and archives exclude keys, secrets, private research and runtime data.",
+      "clauses": ["11.300(a)", "A11d 15"],
+      "risk": "medium",
+      "rationale": "Supply-chain hygiene; enforced by .dockerignore allowlists and image scanning in CI.",
+      "manual": "Checked by .dockerignore allowlist review and the CI image build/scan (job `image`); no node test."
+    },
+    {
+      "id": "M1-1",
+      "group": "milestone",
+      "title": "Conversation survives reload",
+      "statement": "A conversation and its runs read back intact after reload, stream reconnect and restart.",
+      "clauses": ["11.10(c)"],
+      "risk": "medium",
+      "rationale": "Availability of the user's own record; controlled records are covered by INV-07."
+    },
+    {
+      "id": "M1-2",
+      "group": "milestone",
+      "title": "Private casual content denied to unassigned roles and apps",
+      "statement": "Casual chat content is never returned to admins, reviewers, other users or apps that are not participants.",
+      "clauses": ["11.10(d)", "A11d 11.10"],
+      "risk": "high",
+      "rationale": "Authority over personal work records."
+    },
+    {
+      "id": "M1-3",
+      "group": "milestone",
+      "title": "Forbidden endpoint, preset or auxiliary call rejected",
+      "statement": "Unapproved, revoked or policy-excluded routes, presets and auxiliary calls are refused at creation and at dispatch.",
+      "clauses": ["11.10(a)", "11.10(k)(2)", "A22 10.1"],
+      "risk": "high",
+      "rationale": "Only the approved configuration may produce output."
+    },
+    {
+      "id": "M1-4",
+      "group": "milestone",
+      "title": "No ambient tools",
+      "statement": "The runtime receives explicit models, tools and resources; built-in shell and file tools, ambient discovery and extension loading are disabled.",
+      "clauses": ["11.10(a)", "A11d 15"],
+      "risk": "high",
+      "rationale": "An ambient tool would act outside the gate."
+    },
+    {
+      "id": "M1-5",
+      "group": "milestone",
+      "title": "Quota, restart and uncertain billing",
+      "statement": "Budget quotas hold, restart converts held reservations to uncertain, and uncertain spend counts until reconciled.",
+      "clauses": ["none (operational control)"],
+      "risk": "medium",
+      "rationale": "Financial control."
+    },
+    {
+      "id": "M1-6",
+      "group": "milestone",
+      "title": "Local response is real",
+      "statement": "The company-private route performs real inference on the declared hardware, not a fake provider.",
+      "clauses": ["11.10(a)", "A22 2.2"],
+      "risk": "medium",
+      "rationale": "Provenance claim; verified on the deployed route.",
+      "manual": "Manual acceptance on the owner's DGX route (docs/qualification/acceptance.md, local model provenance)."
+    },
+    {
+      "id": "M1-7",
+      "group": "milestone",
+      "title": "Compatible calls share controls",
+      "statement": "OpenAI-compatible gateway calls pass through the same Registry, policy, screening, budget and Trail as native runs.",
+      "clauses": ["11.10(a)", "11.10(e)"],
+      "risk": "high",
+      "rationale": "A side door around the controls would bypass authority and the Trail."
+    },
+    {
+      "id": "M2-1",
+      "group": "milestone",
+      "title": "Citations resolve to retained source revisions",
+      "statement": "Every citation names a retained source revision and chunk by digest and resolves to it.",
+      "clauses": ["11.10(b)", "PI 7.5", "A22 8.1"],
+      "risk": "high",
+      "rationale": "The reviewer's check of generated text depends on the cited basis."
+    },
+    {
+      "id": "M2-2",
+      "group": "milestone",
+      "title": "Unsupported or uncited claims flagged",
+      "statement": "Unsupported or uncited claims and low-confidence source text are flagged to the reviewer.",
+      "clauses": ["A22 3.3", "A22 9.1"],
+      "risk": "high",
+      "rationale": "Patient-relevant output must not look better supported than it is.",
+      "gap": "Partial: draft review flags uncited text and mismatched source revisions, and OCR carries a caution. A human must still verify passage details and factual support. Free-form chat lacks this check."
+    },
+    {
+      "id": "M2-3",
+      "group": "milestone",
+      "title": "Changed source or draft invalidates decision",
+      "statement": "A decision binds the exact digest; a changed source, draft or folder needs a new review.",
+      "clauses": ["11.10(f)", "11.70", "A11d 13.8"],
+      "risk": "high",
+      "rationale": "Signature-to-record linking."
+    },
+    {
+      "id": "M2-4",
+      "group": "milestone",
+      "title": "Configured self-approval denied",
+      "statement": "The requester, proposer or run owner cannot approve their own gate, use case, agent, route or schedule.",
+      "clauses": ["11.10(g)", "A11 §14", "A22 3.3"],
+      "risk": "high",
+      "rationale": "Separation of duties."
+    },
+    {
+      "id": "M2-5",
+      "group": "milestone",
+      "title": "Reason and fresh authentication bound to the decision",
+      "statement": "Each decision carries a reason and a fresh authentication bound to that actor, purpose and digest, single use.",
+      "clauses": ["11.100(a)", "11.200(a)(1)", "11.200(a)(3)", "A11d 13.5"],
+      "risk": "high",
+      "rationale": "Electronic signature controls."
+    },
+    {
+      "id": "M2-6",
+      "group": "milestone",
+      "title": "Evidence alteration or omission detected",
+      "statement": "Verification detects altered content, recomputed digests, omitted content and removed or rewritten events, including against signed anchors.",
+      "clauses": ["11.10(b)", "11.10(c)", "A11 §8", "A11d 12.9", "PI 7.7"],
+      "risk": "high",
+      "rationale": "Evidence is the record handed to an inspector."
+    },
+    {
+      "id": "M3-1",
+      "group": "milestone",
+      "title": "Traversal, symlink, expiry, wrong device or run denied",
+      "statement": "The Mac executor refuses path traversal, symlink escapes, expired or revoked grants, other devices and other runs.",
+      "clauses": ["11.10(d)", "11.10(h)", "A11 §5"],
+      "risk": "high",
+      "rationale": "File-write authority on the user's machine.",
+      "rust": [
+        "rejects_escape_and_symlinks",
+        "native_rejects_expired_authorization",
+        "native_rejects_revoked_grant_after_authorization",
+        "real_service_denies_traversal_and_symlink_escape"
+      ]
+    },
+    {
+      "id": "M3-2",
+      "group": "milestone",
+      "title": "Destination edited after approval blocks commit",
+      "statement": "A destination changed after approval blocks the write.",
+      "clauses": ["11.10(f)", "11.70"],
+      "risk": "high",
+      "rationale": "The approved digest must be what is written.",
+      "rust": [
+        "exact_digest_write_and_destination_drift",
+        "native_rejects_destination_drift",
+        "real_service_blocks_source_and_destination_drift"
+      ]
+    },
+    {
+      "id": "M3-3",
+      "group": "milestone",
+      "title": "Revocation takes effect",
+      "statement": "Revoking a grant, device, session or credential takes effect on the next operation.",
+      "clauses": ["11.10(d)", "11.300(b)", "A11d 11.2"],
+      "risk": "high",
+      "rationale": "Authority must end when it is withdrawn.",
+      "rust": ["native_rejects_revoked_grant_after_authorization"]
+    },
+    {
+      "id": "M3-4",
+      "group": "milestone",
+      "title": "Real Mac app launch, login, reconnect and document flow",
+      "statement": "The installed Mac app launches, signs in, reconnects and completes the document flow.",
+      "clauses": ["A11 §4.7"],
+      "risk": "medium",
+      "rationale": "Delivery acceptance; controls are tested server-side and natively.",
+      "manual": "Manual click-through on the built app (docs/qualification/acceptance.md, native shell and folder UI)."
+    },
+    {
+      "id": "M3-5",
+      "group": "milestone",
+      "title": "Signing status recorded",
+      "statement": "The Mac build's code-signing and notarization status is recorded truthfully.",
+      "clauses": ["A11 §4.5"],
+      "risk": "low",
+      "rationale": "Supplier transparency.",
+      "manual": "Recorded by hand in docs/qualification/acceptance.md (Mac packaging)."
+    },
+    {
+      "id": "M4-1",
+      "group": "milestone",
+      "title": "One command ID across retries",
+      "statement": "Retries of a business command reuse one command ID and never blindly resubmit.",
+      "clauses": ["11.10(f)", "A11 §5"],
+      "risk": "high",
+      "rationale": "Duplicate application writes corrupt records."
+    },
+    {
+      "id": "M4-2",
+      "group": "milestone",
+      "title": "Possible-submit timeout stays uncertain until reconciled",
+      "statement": "An ambiguous submission stays outcome_uncertain until reconciled from a receipt or by a person.",
+      "clauses": ["11.10(f)", "A11 §13"],
+      "risk": "high",
+      "rationale": "Hidden uncertainty misstates the record.",
+      "rust": [
+        "native_marks_lost_receipt_uncertain",
+        "leaves_command_uncertain_when_destination_changed_by_someone_else"
+      ]
+    },
+    {
+      "id": "M4-3",
+      "group": "milestone",
+      "title": "Actor and client provenance retained",
+      "statement": "Records and Trail events keep the human actor, credential kind, client and device.",
+      "clauses": ["11.10(e)", "PI 7.5"],
+      "risk": "high",
+      "rationale": "Attributability (ALCOA+)."
+    },
+    {
+      "id": "M4-4",
+      "group": "milestone",
+      "title": "App cannot exceed delegated authority",
+      "statement": "An app or delegation acts only within the intersection of the delegating user's scopes, workspace and policy; human-only scopes are never delegable.",
+      "clauses": ["11.10(d)", "11.10(g)"],
+      "risk": "high",
+      "rationale": "Authority boundary for integrations."
+    },
+    {
+      "id": "M4-5",
+      "group": "milestone",
+      "title": "Duplicate webhooks and actions safe",
+      "statement": "Idempotency keys, lease claims and stable delivery IDs make duplicates harmless.",
+      "clauses": ["11.10(f)"],
+      "risk": "high",
+      "rationale": "Duplicates would create false or doubled records."
+    },
+    {
+      "id": "M4-6",
+      "group": "milestone",
+      "title": "Disallowed destinations denied",
+      "statement": "Egress to destinations outside the configured allowlists is refused.",
+      "clauses": ["11.30", "A11d 15.8"],
+      "risk": "medium",
+      "rationale": "See INV-12."
+    },
+    {
+      "id": "M5-1",
+      "group": "milestone",
+      "title": "Policy changes retain reason and history",
+      "statement": "Policy and administration changes carry a reason and fresh authentication and are recorded in the Trail with their history.",
+      "clauses": ["11.10(k)(2)", "A11 §10", "A11d 12.3"],
+      "risk": "high",
+      "rationale": "Change control of the validated configuration."
+    },
+    {
+      "id": "M5-2",
+      "group": "milestone",
+      "title": "Revocation checked at dispatch",
+      "statement": "A route, agent, use case or tool revoked after creation stops the run at dispatch.",
+      "clauses": ["11.10(a)", "A22 10.1"],
+      "risk": "high",
+      "rationale": "A withdrawn approval must not keep producing output."
+    },
+    {
+      "id": "M5-3",
+      "group": "milestone",
+      "title": "No casual data in unscoped admin view",
+      "statement": "Administrative and Trail views show governance metadata only, never others' casual content.",
+      "clauses": ["A11d 11.10", "GDPR Art. 5"],
+      "risk": "high",
+      "rationale": "Authority: the admin role is not a reading right."
+    },
+    {
+      "id": "M5-4",
+      "group": "milestone",
+      "title": "Test set binds reviewed configuration",
+      "statement": "Frozen test sets and evaluation results bind the exact use-case revision, configuration digest and input.",
+      "clauses": ["A22 4.2", "A22 6.1", "A22 7.1-7.4", "A11 §4"],
+      "risk": "high",
+      "rationale": "Qualification evidence must describe the configuration that runs."
+    },
+    {
+      "id": "M5-5",
+      "group": "milestone",
+      "title": "Restore and restart preserve records and budget",
+      "statement": "Backups, restore checks, migrations and restarts preserve records, Trail hashes and budget state.",
+      "clauses": ["11.10(c)", "A11 §7.2", "A11 §16", "A11d 16", "PI 9.9"],
+      "risk": "high",
+      "rationale": "Loss of records on recovery is a record-integrity failure."
+    },
+    {
+      "id": "M5-6",
+      "group": "milestone",
+      "title": "Private endpoint and all four deliverables demonstrated",
+      "statement": "Web, Mac, server and API deliverables are demonstrated on the private deployment.",
+      "clauses": ["A11 §4.7"],
+      "risk": "medium",
+      "rationale": "Delivery acceptance.",
+      "manual": "Manual acceptance on the private deployment (docs/qualification/acceptance.md)."
+    },
+    {
+      "id": "FR-01",
+      "group": "feature",
+      "title": "SSO sign-in and step-up",
+      "statement": "OIDC sign-in (PKCE, state, nonce, issuer and audience checks), invite-only or domain-limited linking, admin-mapped groups, break-glass password admin, and step-up re-authentication bound to one purpose.",
+      "clauses": ["11.10(d)", "11.100(b)", "11.200(a)(1)", "11.300", "A11d 11.6", "PI 9.5"],
+      "risk": "high",
+      "rationale": "Identity proof underpins every authority and signature."
+    },
+    {
+      "id": "FR-02",
+      "group": "feature",
+      "title": "Identity lifecycle (SCIM and back-channel logout)",
+      "statement": "SCIM provisioning and deactivation revoke sessions, devices, delegations and tickets while keeping records; IdP back-channel logout ends the matching sessions.",
+      "clauses": ["11.10(d)", "11.300(b)", "A11d 11.2", "A11d 11.9"],
+      "risk": "high",
+      "rationale": "A leaver must lose access promptly."
+    },
+    {
+      "id": "FR-03",
+      "group": "feature",
+      "title": "Session hygiene",
+      "statement": "Browser sessions use HttpOnly SameSite cookies with CSRF checks; human sessions lock when idle and end at a per-workspace absolute lifetime.",
+      "clauses": ["11.10(d)", "11.200(a)(1)(i)", "A11d 11.8"],
+      "risk": "high",
+      "rationale": "A stolen or unattended session is a signing session."
+    },
+    {
+      "id": "FR-04",
+      "group": "feature",
+      "title": "Trail anchoring",
+      "statement": "Each workspace's Trail head is signed with a key the database never holds, exported outside the database, optionally RFC 3161 timestamped, and verifiable offline.",
+      "clauses": ["11.10(e)", "A11 §9", "A11d 12.3", "PI 9.6"],
+      "risk": "high",
+      "rationale": "Detects a DBA rewriting history with recomputed hashes."
+    },
+    {
+      "id": "FR-05",
+      "group": "feature",
+      "title": "Audit-trail review",
+      "statement": "A QA duty holder reviews a period's metadata-only Trail summary with anomaly flags and signs it off with fresh authentication; the sign-off is an immutable record and a Trail event.",
+      "clauses": ["A11 §9", "A11d 12.5-12.7", "PI 9.8"],
+      "risk": "high",
+      "rationale": "Periodic audit-trail review is the detective control on the record."
+    },
+    {
+      "id": "FR-06",
+      "group": "feature",
+      "title": "Signature manifestation on human-readable records",
+      "statement": "Signed decisions, evidence and reviews render as HTML and PDF with printed name, date and time, meaning, reason and authentication method.",
+      "clauses": ["11.50(a)(1)-(3)", "11.50(b)", "A11d 13.4", "A11d 13.6"],
+      "risk": "high",
+      "rationale": "The printed signature is part of the signed record."
+    },
+    {
+      "id": "FR-07",
+      "group": "feature",
+      "title": "Watermarks on generated outputs",
+      "statement": "Drafts carry their run ID, model identity and configuration digest in the staged bytes (DOCX core properties, Markdown front matter), and approvals bind them.",
+      "clauses": ["AIA 50(2)", "11.10(e)"],
+      "risk": "medium",
+      "rationale": "Transparency and provenance of AI drafts; the gate binds the digest either way."
+    },
+    {
+      "id": "FR-08",
+      "group": "feature",
+      "title": "Annex 22 use-case qualification",
+      "statement": "A controlled use case holds intended use, risk assessment, acceptance criteria, independent frozen test sets, results reviewed by a second person, monitoring and reassessment triggers, and exports a qualification pack.",
+      "clauses": ["A22 3-10", "A11 §4", "G5 D11"],
+      "risk": "high",
+      "rationale": "Qualifies the AI use case whose output a person relies on."
+    },
+    {
+      "id": "FR-09",
+      "group": "feature",
+      "title": "Change control tied to qualification",
+      "statement": "A new model revision or changed configuration cannot serve a qualified use case until its frozen test sets have re-run on it and passed review.",
+      "clauses": ["11.10(k)(2)", "A11 §10", "A22 10.1", "A22 10.2"],
+      "risk": "high",
+      "rationale": "Prevents an unqualified configuration from producing controlled output."
+    },
+    {
+      "id": "FR-10",
+      "group": "feature",
+      "title": "Retention, legal hold and crypto-shredding",
+      "statement": "Retention bounds, legal holds by scope, tombstones without content, and erasure by key destruction that keeps the Trail verifiable.",
+      "clauses": ["11.10(c)", "A11 §17", "A11d 17", "PI 9.9", "GDPR Art. 17"],
+      "risk": "high",
+      "rationale": "See INV-13."
+    },
+    {
+      "id": "FR-11",
+      "group": "feature",
+      "title": "PII and confidential-term screening",
+      "statement": "Recognizers for personal data and pharma identifiers, an admin glossary held as salted hashes on clients, and a profile-by-location policy matrix enforced on the server.",
+      "clauses": ["GDPR Art. 25, 32", "no GxP clause"],
+      "risk": "medium",
+      "rationale": "See INV-14."
+    },
+    {
+      "id": "FR-12",
+      "group": "feature",
+      "title": "Layered budgets",
+      "statement": "Individual, team, workspace and credential budget layers with monthly periods, alerts and admin changes under reason and fresh authentication.",
+      "clauses": ["none (operational control)"],
+      "risk": "medium",
+      "rationale": "See INV-11."
+    },
+    {
+      "id": "FR-13",
+      "group": "feature",
+      "title": "Governed schedules",
+      "statement": "Scheduled agent runs need independent approval, a pinned agent version and a revocable owner delegation; they produce drafts and proposals only and pause on any change.",
+      "clauses": ["11.10(g)", "11.10(k)(2)", "A11d 3.1(ii)", "A22 3.3"],
+      "risk": "high",
+      "rationale": "Unattended runs act with delegated authority."
+    },
+    {
+      "id": "FR-14",
+      "group": "feature",
+      "title": "KEK rotation and key management",
+      "statement": "The content key-encryption key rotates resumably, fails closed on a wrong key, never re-wraps shredded keys, and can move into an allowlisted KMS.",
+      "clauses": ["11.300", "A11d 15", "PI 9.5"],
+      "risk": "medium",
+      "rationale": "Protects confidentiality; failure is detected at startup."
+    },
+    {
+      "id": "FR-15",
+      "group": "feature",
+      "title": "OCR and structured extraction",
+      "statement": "Scanned PDFs route to an OCR sidecar with recorded provenance, page anchors and confidence cautions; failures are loud, never an empty document.",
+      "clauses": ["PI 7.5", "A22 5.1"],
+      "risk": "medium",
+      "rationale": "OCR errors are flagged and the reviewer checks the source."
+    },
+    {
+      "id": "FR-16",
+      "group": "feature",
+      "title": "Document extraction and drafting",
+      "statement": "TXT, Markdown, text PDF and DOCX (with visible tracked changes) are extracted into retained revisions; drafts are staged as exact Markdown or DOCX.",
+      "clauses": ["11.10(b)", "PI 7.7"],
+      "risk": "medium",
+      "rationale": "Extraction errors are visible to the reviewer against the retained source."
+    },
+    {
+      "id": "FR-17",
+      "group": "feature",
+      "title": "Model Registry and provenance",
+      "statement": "Model routes are proposed and approved by a different person, carry provenance, data location and limits, and revocation takes effect immediately.",
+      "clauses": ["11.10(a)", "11.10(k)(2)", "A11 §3", "A11d 7", "A22 2.2", "AIA 53"],
+      "risk": "high",
+      "rationale": "Determines which model may produce controlled output."
+    },
+    {
+      "id": "FR-18",
+      "group": "feature",
+      "title": "Configurable model limits",
+      "statement": "Context, input, output and instruction limits are configured per route revision, frozen into the run, enforced before admission and priced as the worst case.",
+      "clauses": ["11.10(a)"],
+      "risk": "medium",
+      "rationale": "Explicit refusal instead of silent truncation; covered by INV-02 for provenance."
+    },
+    {
+      "id": "FR-19",
+      "group": "feature",
+      "title": "Approved agents",
+      "statement": "Agents are versioned presets proposed by anyone and approved by a different person; runs bind agent version and instructions digest.",
+      "clauses": ["11.10(g)", "11.10(k)(2)", "A11 §10"],
+      "risk": "high",
+      "rationale": "Agent instructions shape controlled output."
+    },
+    {
+      "id": "FR-20",
+      "group": "feature",
+      "title": "Signed webhooks",
+      "statement": "Webhooks follow Standard Webhooks signing with rotating secrets, stable delivery IDs and lease-claimed workers.",
+      "clauses": ["11.30"],
+      "risk": "medium",
+      "rationale": "Integrity of notifications to other systems."
+    },
+    {
+      "id": "FR-21",
+      "group": "feature",
+      "title": "Notifications and email",
+      "statement": "In-app notifications and admin-configured email carry titles and links only, respect opt-in and retry boundedly.",
+      "clauses": ["A11d 8"],
+      "risk": "low",
+      "rationale": "Convenience; no record content leaves by email."
+    },
+    {
+      "id": "FR-22",
+      "group": "feature",
+      "title": "Operational logging, rate limits and security headers",
+      "statement": "Structured request logs without secrets or prompt text, Postgres-shared rate limits per tier, and security headers on every response.",
+      "clauses": ["A11 §13", "A11d 8", "A11d 15"],
+      "risk": "medium",
+      "rationale": "Supports incident response and availability."
+    },
+    {
+      "id": "FR-23",
+      "group": "feature",
+      "title": "Versioned migrations and record schemas",
+      "statement": "Numbered checksummed migrations applied only by the maintenance job; the runtime refuses an outdated schema; every record kind has a versioned schema validated on write.",
+      "clauses": ["11.10(a)", "A11 §4", "A11 §10"],
+      "risk": "high",
+      "rationale": "Schema drift or an invalid record corrupts stored data."
+    },
+    {
+      "id": "FR-24",
+      "group": "feature",
+      "title": "Search",
+      "statement": "Global search returns only the caller's own records and assigned controlled runs, never stores the query text, and ranks deterministically.",
+      "clauses": ["A11d 11.10"],
+      "risk": "medium",
+      "rationale": "Access is enforced by INV-01/INV-09; ranking has no record impact."
+    },
+    {
+      "id": "FR-25",
+      "group": "feature",
+      "title": "Runtime engine and SDK contract",
+      "statement": "The exactly pinned Pi SDK and the in-house loop behave identically on the test route and over HTTP; the generated SDK matches the OpenAPI contract.",
+      "clauses": ["G5 supplier involvement", "11.10(a)"],
+      "risk": "medium",
+      "rationale": "Supplier and interface assurance; controls are tested through INV-02, INV-07 and INV-11."
+    },
+    {
+      "id": "FR-26",
+      "group": "feature",
+      "title": "Client experience",
+      "statement": "Web and Mac client behaviour: quick prompt, sounds, search presentation, status wording, error messages and forms. Chat guides a new user to an editable message, Documents leads with adding sources, and run settings and history remain reachable on narrow displays.",
+      "clauses": ["none"],
+      "risk": "low",
+      "rationale": "Presentation only; the server decides authority."
+    },
+    {
+      "id": "FR-27",
+      "group": "feature",
+      "title": "Demo data",
+      "statement": "The synthetic demo is seeded and reset reproducibly through the real routes, refusing dangerous targets.",
+      "clauses": ["none"],
+      "risk": "low",
+      "rationale": "Demonstration tooling; never runs on customer data."
+    },
+    {
+      "id": "FR-28",
+      "group": "feature",
+      "title": "Traceability and IQ/OQ",
+      "statement": "Tests are tagged with requirement IDs, a traceability matrix is generated per build, and a customer-runnable IQ/OQ records signed results through the Trail.",
+      "clauses": ["11.10(a)", "A11 §4.1-4.7", "A11d 9", "PI 9.2", "G5 life cycle", "CSA record of assurance"],
+      "risk": "medium",
+      "rationale": "Validation support; a fault shows as a missing or failed check, not as a wrong record."
+    },
+    {
+      "id": "INV-15",
+      "group": "invariant",
+      "title": "Qualification and change control",
+      "statement": "A controlled use case runs only on a configuration (model revision plus configuration digest, including limits and engine) that has passing frozen test-set results reviewed by a second person, or a reasoned waiver recorded by an independent QA role; re-checked at run creation, /infer and engine dispatch.",
+      "clauses": ["A22d 6", "A22d 7", "A22d 9", "A11 10", "GAMP5 change management"],
+      "risk": "high",
+      "rationale": "An unqualified model change would silently alter the behaviour of a validated GxP use case."
+    },
+    {
+      "id": "INV-16",
+      "group": "invariant",
+      "title": "Self-identifying records",
+      "statement": "Generated drafts carry run, model and configuration identity before approval binds their digest; signed records show printed name, user id, date and time, meaning, reason and authentication method.",
+      "clauses": ["11.50", "11.70", "AI Act Art. 50(2)"],
+      "risk": "medium",
+      "rationale": "Supports signature manifestation and AI transparency; integrity itself is covered by digests and the Trail."
+    },
+    {
+      "id": "FR-29",
+      "group": "feature",
+      "title": "Membership in several workspaces",
+      "statement": "A person may hold memberships in several workspaces of one tenant, each with its own role, duty roles, teams and budgets; a session is bound to one workspace, switching re-checks membership and replaces the session, and removing a membership revokes that workspace's credentials and pauses its schedules.",
+      "clauses": ["11.10(d)", "11.300(b)", "A11 12"],
+      "risk": "high",
+      "rationale": "A wrong workspace binding would leak records across organisational units."
+    },
+    {
+      "id": "FR-30",
+      "group": "feature",
+      "title": "Safe operation with several replicas",
+      "statement": "Runs, commands, reservations and schedule firings are held by an instance lease; recovery only touches work of instances whose lease expired, marking it interrupted or uncertain without redoing it; cancel works from any replica; a stalled instance is fenced from paid admission.",
+      "clauses": ["A11 16", "A11 7.2"],
+      "risk": "high",
+      "rationale": "A replica restart must neither redo a side effect nor lose a budget reservation."
+    },
+    {
+      "id": "FR-31",
+      "group": "feature",
+      "title": "Governed MCP server",
+      "statement": "Pin serves a fixed, bounded Model Context Protocol tool list at /mcp, off until an administrator enables it with a reason and fresh authentication. Only API keys and delegations holding mcp:tools are accepted (never cookies or human sessions), every request and tool call is authorised again, and every call writes a Trail event naming the client. No tool approves, writes files, decides or changes governance. Pin never acts as an MCP client and never discovers tools.",
+      "clauses": ["A11 12", "A11 9"],
+      "risk": "high",
+      "rationale": "An integrator tool must not widen authority or reach another workspace, and tool results are untrusted data."
+    },
+    {
+      "id": "FR-32",
+      "group": "feature",
+      "title": "Private chat",
+      "statement": "A person may hold a private chat when the workspace allows it: chat mode with the general assistant on company-private (or enabled test) routes only, hosted routes refused by the server. Its content is sealed under its own conversation key and crypto-shredded when the person ends it, signs out or switches workspace, when the workspace turns private chat off, or at the latest after its idle limit (default 60 minutes) by a sweep that also runs at startup. It is never listed, searched, used as agent memory or exported as evidence; its Trail events carry actor, time, route, cost and the private marker but no title, text or content digest; screening still runs before dispatch; a legal hold covering the person refuses it.",
+      "clauses": ["GDPR Art. 5(1)(c), 25, 32", "BetrVG 87(1) no. 6"],
+      "risk": "high",
+      "rationale": "Promises employees that the organisation cannot read casual questions; a leak or silent retention breaks that promise and the works agreement."
+    },
+    {
+      "id": "FR-33",
+      "group": "feature",
+      "title": "Desktop dependency exposure gate",
+      "statement": "Desktop CI retains the complete RustSec report, refuses vulnerabilities in the entire lockfile and all findings reachable in shipped macOS/Windows dependency graphs, and fails on incomplete graphs. Unfinished Linux desktop builds are blocked while upstream GTK and D-Bus warnings remain.",
+      "clauses": ["A11 §4.3", "A11 §10", "GAMP5 change management"],
+      "risk": "medium",
+      "rationale": "Build-time supplier risk control; unsupported platform dependencies must not silently enter a shipped client."
+    },
+    {
+      "id": "FR-34",
+      "group": "feature",
+      "title": "Canonical digests",
+      "statement": "Every digest taken over a JSON structure (evidence manifests, qualification packs and IQ/OQ bundles, configuration, criteria, result, test-set and rule digests, anchor statements) is SHA-256 over RFC 8785 canonical JSON from one shared canonicaliser that refuses values with no JSON form; bundle manifests declare the scheme as digestScheme jcs-sha256. A faithful copy verifies with only the public key regardless of key order or formatting; an unknown or missing scheme is refused.",
+      "clauses": ["11.10(b)", "11.10(c)", "A11 §8", "A11d 12.9", "PI 7.7"],
+      "risk": "high",
+      "rationale": "A digest that depends on serialisation details rejects true copies or hides changes; the verification promise of the record depends on it."
+    },
+    {
+      "id": "FR-35",
+      "group": "feature",
+      "title": "Reproducible, licence-gated Rust releases",
+      "statement": "Every Rust crate builds with the toolchain pinned in rust-toolchain.toml and its committed Cargo.lock (--locked), passes rustfmt and clippy without warnings, and passes a cargo-deny gate that admits permissive licences only. Each server-side release binary is built from scratch on two different runners and is released only when both SHA-256 digests are identical; it ships with a CycloneDX SBOM and keyless cosign signature and attestations.",
+      "clauses": ["A11 §4.3", "A11 §10", "GAMP5 change management"],
+      "risk": "medium",
+      "rationale": "Supplier assurance for native components that hold keys or credentials: the qualified binary must be the one the source and lockfile produce, and no copyleft obligation may enter the Apache-2.0 product unnoticed.",
+      "manual": "Enforced in CI, no node test: ci.yml jobs `rust-<crate>` for every member of the `crates/` workspace (rust-crate.yml: check, two-runner build, digest comparison, SBOM) and `rust-licences` (scripts/rust/licence-canary.sh proves banned licences are rejected on every run); release.yml job `rust-sign`."
+    },
+    {
+      "id": "FR-36",
+      "group": "feature",
+      "title": "Independent anchor witness",
+      "statement": "The Trail anchor signing key is held only by the anchor witness, a separate process outside the app container. The witness signs a workspace head only when the submitted chain segment recomputes and extends the last head it signed; it refuses forks, replays, stale heads and corrupted segments without writing, keeps its own hash-chained, fsync'd head log across restarts, and its anchors verify offline with the pinned public key. The IQ records the witness key fingerprint and fails when the app can read that key or signs in process.",
+      "clauses": ["11.10(c)", "11.10(e)", "A11 §7.1", "A11 §9", "A11d 12.3", "PI 9.6"],
+      "risk": "high",
+      "rationale": "Without it, whoever controls the app container can read the anchor key, sign a rewritten history and truncate the only anchor log. The witness turns the continuity check into a control the app cannot bypass; its failure would silently endorse rewritten audit-trail history."
+    },
+    {
+      "id": "FR-37",
+      "group": "feature",
+      "title": "Egress gateway",
+      "statement": "Model requests leave only through a separate egress gateway that holds the provider credentials and forwards a request only with a valid, unexpired, unreplayed admission ticket signed by the server after admission; the ticket binds destination host, method, path, body size, model and the output cap. The gateway refuses redirects, sends no client headers but accept, and streams the response. The app container holds no provider credential and has no network route to model hosts.",
+      "clauses": ["11.10(d)", "11.300(a)", "A11 §12", "A11d 10.2", "A11d 15.8-15.9", "PI 9.4"],
+      "risk": "high",
+      "rationale": "It is the boundary that keeps provider keys and paid egress away from the process that runs third-party code.",
+      "gap": "The negative network test (app cannot reach a provider) runs in the CI gateway-network job and in IQ-GATEWAY on an installation, not in the node suite. TLS to a real provider was not exercised in the automated tests (loopback plain HTTP upstream)."
+    },
+    {
+      "id": "FR-38",
+      "group": "feature",
+      "title": "Local masking of chat input",
+      "statement": "Chat and Quick Prompt mask detected identifiers on the device by default, before submitting a run. Chat previews the outgoing text and supports masking a selection. A draft can opt out of extra masking without overriding workspace blocks, mandatory masks or credential protection. Missing rules prevent submission. The server independently screens the submitted text.",
+      "clauses": ["GDPR Art. 25, 32", "no GxP clause"],
+      "risk": "high",
+      "rationale": "A warning alone can leave a pasted identifier in a retained conversation."
+    },
+    {
+      "id": "FR-39",
+      "group": "feature",
+      "title": "Workspace-managed chat detection",
+      "statement": "A workspace can disable optional detection, require on-device Mac screening or use an operator-approved detector on its Pin server. It controls automatic masking, categories and score threshold. A required check that fails must prevent submission or dispatch. The server detector only receives submitted, rule-masked text. No detector may weaken mandatory policy.",
+      "clauses": ["GDPR Art. 25, 32", "no GxP clause"],
+      "risk": "high",
+      "rationale": "Raw drafts, stale decisions and routing to unapproved services can expose identifiers before a model answers."
+    },
+    {
+      "id": "FR-40",
+      "group": "feature",
+      "title": "Separate company chat detector",
+      "statement": "A workspace administrator can select a provisioned private detector for all chat clients. Pin sends only submitted, rule-masked text over mutually authenticated TLS to the approved service, never drafts. Unavailable, redirected or invalid checks stop the chat before storage and provider dispatch.",
+      "clauses": ["GDPR Art. 25, 32", "no GxP clause"],
+      "risk": "high",
+      "rationale": "Residual identifiers in submitted text must not be sent to a client-selected destination or bypass a required model."
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "localOnly": {
+      "type": "boolean"
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "presets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "destinations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "defaultModels": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "privateChat": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "maxIdleMinutes": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "additionalProperties": {}
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "localOnly",
+    "models",
+    "presets",
+    "tools",
+    "destinations"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/policy.v1.json",
+  "title": "policy (version 1)",
+  "description": "The workspace policy: allowed models, presets, tools and destinations. One record, id `policy`.",
+  "x-pin": {
+    "kind": "policy",
+    "version": 1,
+    "owner": "workspace admin (policy:write)",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "none",
+    "encryptedFields": []
+  }
+}

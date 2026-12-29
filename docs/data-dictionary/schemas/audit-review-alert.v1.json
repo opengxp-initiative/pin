@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "id",
+    "createdAt"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/audit-review-alert.v1.json",
+  "title": "audit-review-alert (version 1)",
+  "description": "Marks that an overdue audit-trail review was already notified for one due date, so it fires once.",
+  "x-pin": {
+    "kind": "audit-review-alert",
+    "version": 1,
+    "owner": "system",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "none",
+    "encryptedFields": []
+  }
+}

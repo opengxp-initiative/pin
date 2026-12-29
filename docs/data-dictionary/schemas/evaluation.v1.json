@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "testsetId": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluationType": {
+      "type": "string",
+      "enum": [
+        "qualification",
+        "qualification-review",
+        "qualification-waiver"
+      ]
+    },
+    "runId": {
+      "type": "string"
+    },
+    "caseIndex": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "outcome": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "reviewedBy": {
+      "type": "string"
+    },
+    "waivedBy": {
+      "type": "string"
+    },
+    "configHash": {
+      "type": "string"
+    },
+    "testsetDigest": {
+      "type": "string"
+    },
+    "outputDigest": {
+      "type": "string"
+    },
+    "qualificationRunId": {
+      "type": "string"
+    },
+    "resultId": {
+      "type": "string"
+    },
+    "resultDigest": {
+      "type": "string"
+    },
+    "usecaseId": {
+      "type": "string"
+    },
+    "usecaseVersion": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "criteriaDigest": {
+      "type": "string"
+    },
+    "revisionId": {
+      "type": "string"
+    },
+    "revisionVersion": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "configDigest": {
+      "type": "string"
+    },
+    "runBy": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "workspace",
+    "testsetId",
+    "createdAt"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/evaluation.v1.json",
+  "title": "evaluation (version 1)",
+  "description": "A reviewer verdict on one run against one test case, or a qualification result for one test set on one model revision; both bound to configuration digests.",
+  "x-pin": {
+    "kind": "evaluation",
+    "version": 1,
+    "owner": "reviewedBy",
+    "scope": "workspace",
+    "protection": "immutable",
+    "deletion": "never",
+    "retention": "controlled",
+    "personalData": "pseudonymous",
+    "encryptedFields": []
+  }
+}

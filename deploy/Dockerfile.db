@@ -1,0 +1,23 @@
+# Postgres with pgaudit (docs/development/runbook.md, "Audit logging").
+# Same official Alpine image and major version as compose.yml, so the existing data volume (musl collation, PG 17)
+# is reused as is: no dump, no reindex. pgaudit is compiled from a pinned, checksummed release because the
+# official image builds Postgres from source; an apk or apt pgaudit package targets a different server build.
+ARG PG_IMAGE=postgres:17.11-alpine3.24@sha256:eee6c6e1b0894fa4fe0075eb054af9fd1cf39a35321c2d4110626cfe506411fb
+
+FROM ${PG_IMAGE} AS build
+ARG PGAUDIT_VERSION=17.1
+ARG PGAUDIT_SHA256=9c5f37504d393486cc75d2ced83f75f5899be64fa85f689d6babb833b4361e6c
+# Server headers include OpenSSL's and GSSAPI's; the runtime stage keeps only the libraries it already ships.
+RUN apk add --no-cache build-base openssl-dev krb5-dev
+RUN wget -qO /tmp/pgaudit.tar.gz "https://github.com/pgaudit/pgaudit/archive/refs/tags/${PGAUDIT_VERSION}.tar.gz" \
+ && echo "${PGAUDIT_SHA256}  /tmp/pgaudit.tar.gz" | sha256sum -c - \
+ && tar -C /tmp -xzf /tmp/pgaudit.tar.gz \
+ && make -C "/tmp/pgaudit-${PGAUDIT_VERSION}" USE_PGXS=1 with_llvm=no install DESTDIR=/out
+
+FROM ${PG_IMAGE}
+COPY --from=build /out/usr/local/ /usr/local/
+# The bundled gosu embeds an old Go runtime. Alpine's native helper has the same
+# user-switching interface used by this pinned entrypoint, without that runtime.
+RUN apk add --no-cache su-exec \
+ && sed -i 's/exec gosu postgres /exec su-exec postgres /' /usr/local/bin/docker-entrypoint.sh \
+ && rm /usr/local/bin/gosu

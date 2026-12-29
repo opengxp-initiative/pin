@@ -1,0 +1,11 @@
+[Unit]
+Description=Pin restore drill of the newest backup into disposable targets
+Wants=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/pin/backup.env
+ExecStart=/opt/pin-private/deploy/scheduled-job.sh restore-check
+TimeoutStartSec=2h
+Nice=15

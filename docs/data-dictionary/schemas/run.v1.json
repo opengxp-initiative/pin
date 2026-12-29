@@ -1,0 +1,364 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "chat",
+        "documents",
+        "apps"
+      ]
+    },
+    "input": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "$sealed": {
+              "type": "string",
+              "const": "v1"
+            },
+            "ct": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "$sealed",
+            "ct"
+          ],
+          "additionalProperties": {}
+        }
+      ]
+    },
+    "output": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "$sealed": {
+              "type": "string",
+              "const": "v1"
+            },
+            "ct": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "$sealed",
+            "ct"
+          ],
+          "additionalProperties": {}
+        }
+      ]
+    },
+    "actorId": {
+      "type": "string"
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "conversationId": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "queued",
+        "running",
+        "completed",
+        "interrupted",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "profile": {
+      "type": "string",
+      "enum": [
+        "ordinary",
+        "controlled"
+      ]
+    },
+    "model": {
+      "type": "string"
+    },
+    "preset": {
+      "type": "string"
+    },
+    "routing": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {}
+    },
+    "reviewers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retention": {
+      "type": "string",
+      "enum": [
+        "private-casual",
+        "controlled-retained"
+      ]
+    },
+    "config": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {}
+    },
+    "modelConfig": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {}
+    },
+    "configManifest": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {}
+    },
+    "configHash": {
+      "type": "string"
+    },
+    "usecaseId": {
+      "type": "string"
+    },
+    "usecaseVersion": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "agent": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {}
+    },
+    "schedule": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {}
+    },
+    "privacy": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {}
+    },
+    "piSessionId": {
+      "type": "string"
+    },
+    "sessionEntries": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "$sealed": {
+              "type": "string",
+              "const": "v1"
+            },
+            "ct": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "$sealed",
+            "ct"
+          ],
+          "additionalProperties": {}
+        }
+      ]
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "sourceSnapshot": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "extractionDigest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "id",
+          "digest",
+          "extractionDigest"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    "inferenceInput": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "$sealed": {
+              "type": "string",
+              "const": "v1"
+            },
+            "ct": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "$sealed",
+            "ct"
+          ],
+          "additionalProperties": {}
+        }
+      ]
+    },
+    "modelInput": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "$sealed": {
+              "type": "string",
+              "const": "v1"
+            },
+            "ct": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "$sealed",
+            "ct"
+          ],
+          "additionalProperties": {}
+        }
+      ]
+    },
+    "inferenceAdmittedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "error": {
+      "type": "string"
+    },
+    "erased": {
+      "type": "boolean"
+    },
+    "private": {
+      "type": "boolean"
+    },
+    "heldBy": {
+      "type": "string"
+    },
+    "partialOutput": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "$sealed": {
+              "type": "string",
+              "const": "v1"
+            },
+            "ct": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "$sealed",
+            "ct"
+          ],
+          "additionalProperties": {}
+        }
+      ]
+    },
+    "toolReplay": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "enum": [
+          "safe",
+          "unsafe"
+        ]
+      }
+    },
+    "resumeCount": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "id",
+    "mode",
+    "input",
+    "output",
+    "actorId",
+    "workspace",
+    "conversationId",
+    "status",
+    "profile"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/run.v1.json",
+  "title": "run (version 1)",
+  "description": "One governed run: input, output, frozen configuration manifest and status. Mutable until terminal; only an interrupted run returns to queued, when its owner resumes it.",
+  "x-pin": {
+    "kind": "run",
+    "version": 1,
+    "owner": "actorId",
+    "scope": "workspace",
+    "protection": {
+      "immutableFields": [
+        "configHash",
+        "actorId",
+        "mode"
+      ]
+    },
+    "deletion": "retention-expiry",
+    "retention": "chat-or-agent-run",
+    "personalData": "content",
+    "encryptedFields": [
+      "input",
+      "output",
+      "partialOutput",
+      "modelInput",
+      "inferenceInput",
+      "sessionEntries"
+    ]
+  }
+}

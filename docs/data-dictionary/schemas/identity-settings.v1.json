@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "allowPassword": {
+      "type": "boolean"
+    },
+    "breakGlassAdminId": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "stepUpRequireMfa": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "allowPassword",
+    "breakGlassAdminId",
+    "stepUpRequireMfa"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/identity-settings.v1.json",
+  "title": "identity-settings (version 1)",
+  "description": "Workspace sign-in rules: password allowed, break-glass admin, step-up MFA.",
+  "x-pin": {
+    "kind": "identity-settings",
+    "version": 1,
+    "owner": "workspace admin",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "none",
+    "encryptedFields": []
+  }
+}

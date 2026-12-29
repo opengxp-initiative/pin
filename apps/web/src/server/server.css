@@ -1,0 +1,111 @@
+/* Connect to Pin (first run) and the Change Server sheet. Uses the design tokens, so dark mode follows. */
+.server-connect {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 340px;
+}
+.server-connect h2 {
+  font-size: 28px;
+}
+.server-connect > p {
+  color: var(--slate);
+}
+.server-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.server-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.server-status {
+  min-height: 20px;
+  font-size: 13px;
+  line-height: 20px;
+}
+.server-checking {
+  color: var(--slate);
+}
+.server-error {
+  color: var(--signal);
+}
+.server-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+}
+.server-actions-end {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.server-actions .text-button {
+  align-self: flex-start;
+  padding: 0;
+  text-align: left;
+}
+.server-connect .server-actions-end .primary {
+  flex: 1;
+  justify-content: space-between;
+  min-height: 32px;
+}
+
+/* A sheet drops from the top of its window. */
+.server-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 16px;
+  background: rgb(17 36 42 / 40%);
+}
+.server-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(420px, 100%);
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: 0 20px 60px rgb(17 36 42 / 30%);
+}
+.server-sheet h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.server-warning {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--slate);
+}
+.server-sheet .server-actions {
+  flex-direction: row;
+  justify-content: flex-end;
+}
+.settings-mark.managed {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Sign-in: which server, and how to change it. */
+.server-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 13px;
+  color: var(--slate);
+}
+.server-line strong {
+  color: var(--ink);
+  font-weight: 500;
+}

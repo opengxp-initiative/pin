@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tokenId": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "providerId": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "createdBy": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revoked": {
+      "type": "boolean"
+    },
+    "revokedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revokedBy": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "tokenId",
+    "name",
+    "createdBy",
+    "createdAt",
+    "revoked"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/scim-token.v1.json",
+  "title": "scim-token (version 1)",
+  "description": "A per-workspace SCIM provisioning bearer token. The id is the SHA-256 digest of the token, shown once; it opens /scim/v2 only.",
+  "x-pin": {
+    "kind": "scim-token",
+    "version": 1,
+    "owner": "workspace admin",
+    "scope": "global-id",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "none",
+    "encryptedFields": []
+  }
+}

@@ -1,0 +1,22 @@
+/* Modal but light: a clear layer over the window keeps the page behind out of reach without dimming it. */
+.signout-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+/* Floats above the sidebar account row so the row layout is untouched. Surface styling is shared in sidebar.css. */
+.signout-panel {
+  position: fixed;
+  left: 14px;
+  bottom: 74px;
+  z-index: 40;
+  width: 300px;
+  max-width: calc(100vw - 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+.next-step {
+  margin-top: 14px;
+}

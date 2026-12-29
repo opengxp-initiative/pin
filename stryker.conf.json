@@ -1,0 +1,64 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "_comment": "Focused mutation testing of the modules whose bugs would break an invariant. Run: npm run test:mutation (all) or npm run test:mutation -- --mutate apps/server/src/trail-chain.ts. Slow and DB-backed; not a CI gate yet. tests/trail-anchors.test.ts is left out: it hangs under the tap runner sandbox.",
+  "testRunner": "tap",
+  "plugins": [
+    "@stryker-mutator/tap-runner"
+  ],
+  "mutate": [
+    "apps/server/src/budget.ts",
+    "apps/server/src/budget-layers.ts",
+    "apps/server/src/fresh-auth.ts",
+    "apps/server/src/trail-chain.ts",
+    "packages/privacy/lib/fold.ts",
+    "packages/privacy/lib/screen.ts",
+    "packages/privacy/lib/recognizers/glossary.ts"
+  ],
+  "tap": {
+    "testFiles": [
+      "tests/budget-layers.test.ts",
+      "tests/budget-targeted.test.ts",
+      "tests/fresh-auth.test.ts",
+      "tests/fresh-auth-forms.test.ts",
+      "tests/properties-budget.test.ts",
+      "tests/properties-trail-chain.test.ts",
+      "tests/trail-chain-targeted.test.ts",
+      "packages/privacy/tests/*.test.ts"
+    ],
+    "nodeArgs": [
+      "--import",
+      "tsx",
+      "--test-reporter=tap"
+    ],
+    "forceBail": false
+  },
+  "coverageAnalysis": "perTest",
+  "timeoutMS": 60000,
+  "concurrency": 2,
+  "ignorePatterns": [
+    ".claude",
+    ".git",
+    "apps/web",
+    "apps/desktop",
+    "assets",
+    "docs",
+    "deploy",
+    "!deploy/migrations",
+    "reports",
+    ".stryker-tmp"
+  ],
+  "tempDirName": ".stryker-tmp",
+  "reporters": [
+    "clear-text",
+    "progress",
+    "json"
+  ],
+  "jsonReporter": {
+    "fileName": "reports/mutation/mutation.json"
+  },
+  "thresholds": {
+    "high": 85,
+    "low": 70,
+    "break": null
+  }
+}

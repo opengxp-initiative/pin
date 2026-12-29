@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly Pin restore drill
+
+[Timer]
+# Well after the daily backup, so the drill tests the newest capture.
+OnCalendar=Sun *-*-* 04:30:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

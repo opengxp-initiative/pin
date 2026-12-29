@@ -1,0 +1,1 @@
+{"identifier":"main","description":"Core window controls plus dragging the overlay title bar; folder picker is native-owned.","windows":["main"],"permissions":["core:default","core:window:allow-start-dragging","core:window:allow-internal-toggle-maximize"]}

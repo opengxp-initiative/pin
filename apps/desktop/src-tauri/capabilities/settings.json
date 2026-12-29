@@ -1,0 +1,1 @@
+{"identifier":"settings","description":"Settings window: no plugin or window permissions; it uses only Pin label-checked app commands.","windows":["settings"],"permissions":[]}

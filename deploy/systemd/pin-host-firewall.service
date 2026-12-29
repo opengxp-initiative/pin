@@ -1,0 +1,13 @@
+[Unit]
+Description=Pin host firewall: DGX relay from the gateway network only, no host access from the ingress network
+Documentation=file:/opt/pin-private/deploy/host-firewall.sh
+After=docker.service
+Wants=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh /opt/pin-private/deploy/host-firewall.sh
+
+[Install]
+WantedBy=multi-user.target

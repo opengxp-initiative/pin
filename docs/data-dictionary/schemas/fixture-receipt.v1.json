@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "commandId": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "record": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {}
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "id",
+    "commandId",
+    "status",
+    "record",
+    "digest"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/fixture-receipt.v1.json",
+  "title": "fixture-receipt (version 1)",
+  "description": "The fixture destination receipt for a command, used to reconcile uncertain outcomes.",
+  "x-pin": {
+    "kind": "fixture-receipt",
+    "version": 1,
+    "owner": "fixture service",
+    "scope": "workspace",
+    "protection": "immutable",
+    "deletion": "never",
+    "retention": "controlled",
+    "personalData": "none",
+    "encryptedFields": []
+  }
+}

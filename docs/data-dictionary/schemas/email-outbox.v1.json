@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "notificationId": {
+      "type": "string"
+    },
+    "recipientId": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "to": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "dispatching",
+        "sent",
+        "failed",
+        "skipped",
+        "uncertain"
+      ]
+    },
+    "nextAttempt": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "claimedBy": {
+      "type": "string"
+    },
+    "leaseUntil": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sentAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "error": {
+      "type": "string"
+    },
+    "resendOf": {
+      "type": "string"
+    },
+    "resentAs": {
+      "type": "string"
+    },
+    "resentBy": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "workspace",
+    "notificationId",
+    "recipientId",
+    "category",
+    "to",
+    "subject",
+    "text",
+    "attempts",
+    "status",
+    "nextAttempt",
+    "createdAt"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/email-outbox.v1.json",
+  "title": "email-outbox (version 1)",
+  "description": "An email waiting to be sent or already sent: recipient address, subject and text.",
+  "x-pin": {
+    "kind": "email-outbox",
+    "version": 1,
+    "owner": "recipientId",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "personal",
+    "encryptedFields": []
+  }
+}

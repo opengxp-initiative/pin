@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "challenge": {
+      "type": "string"
+    },
+    "providerId": {
+      "type": "string"
+    },
+    "sub": {
+      "type": "string"
+    },
+    "authTime": {
+      "type": "string",
+      "minLength": 1
+    },
+    "amr": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "login",
+        "step-up"
+      ]
+    },
+    "userId": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "used",
+        "revoked"
+      ]
+    },
+    "expiresAt": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "nonce": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "challenge",
+    "providerId",
+    "sub",
+    "authTime",
+    "amr",
+    "kind",
+    "userId",
+    "status",
+    "expiresAt"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/oidc-code.v1.json",
+  "title": "oidc-code (version 1)",
+  "description": "A single-use exchange code issued after a verified OIDC callback.",
+  "x-pin": {
+    "kind": "oidc-code",
+    "version": 1,
+    "owner": "userId",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "pseudonymous",
+    "encryptedFields": []
+  }
+}

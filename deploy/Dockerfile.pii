@@ -1,0 +1,12 @@
+# Optional extension of a locally built Pin server image. Use the same architecture as the base.
+ARG PIN_BASE=pin:local
+FROM node:26.13.1-bookworm-slim@sha256:0042e17d232a87a2cd485be1da7900fca4d10a4ad11b29e9285da1d2e54798c9 AS detector
+WORKDIR /app/apps/pii
+COPY apps/pii/package.json apps/pii/package-lock.json ./
+RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+COPY apps/pii/gliner.mjs ./
+
+FROM ${PIN_BASE}
+COPY --from=detector /app/apps/pii /app/apps/pii
+ENV PIN_PII_GLINER_DIRECTORY=/models/gliner
+USER node

@@ -1,0 +1,47 @@
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.field-label {
+  font-size: 13px;
+  font-weight: 500;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+.criteria {
+  margin: 4px 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+details.qualification {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 8px 0;
+}
+details.qualification > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 550;
+  cursor: default;
+}
+details.qualification[open] > summary {
+  margin-bottom: 10px;
+}
+.qualification-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+}
+/* A waiver replaces a test review, so it is shown in the signal colour before anything else. */
+.callout.waivers {
+  background: var(--signal-soft);
+  color: var(--signal);
+  border-left: 3px solid var(--signal);
+}

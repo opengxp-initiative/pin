@@ -1,0 +1,58 @@
+{{- $digest := required "extract.tokenSha256 is required: the SHA-256 of the token in secrets.extractToken" .Values.extract.tokenSha256 }}
+{{- if not (regexMatch "^[0-9a-f]{64}$" $digest) }}
+{{- fail "extract.tokenSha256 must be 64 lowercase hex characters" }}
+{{- end }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-extract
+  labels: {{- include "pin.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector: {{- include "pin.selector" (dict "root" . "component" "extract") | nindent 4 }}
+  ports:
+    - { name: http, port: 3200, targetPort: http }
+---
+# Parses untrusted PDF and DOCX for the app (invariant 10). No Secret, no volume but a scratch /tmp, no
+# service-account token, no service links and (via NetworkPolicy) no egress. It holds only the token's SHA-256.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-extract
+  labels: {{- include "pin.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {{- include "pin.selector" (dict "root" . "component" "extract") | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "pin.selector" (dict "root" . "component" "extract") | nindent 8 }}
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      {{- include "pin.pullSecrets" . | nindent 6 }}
+      {{- include "pin.podSecurity" . | nindent 6 }}
+      containers:
+        - name: extract
+          image: {{ .Values.image.extract }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- include "pin.containerSecurity" . | nindent 10 }}
+          ports:
+            - { name: http, containerPort: 3200 }
+          env:
+            - { name: PIN_EXTRACT_TOKEN_SHA256, value: {{ $digest | quote }} }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+          startupProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 5
+            failureThreshold: 24
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 20
+          resources: {{- toYaml .Values.resources.extract | nindent 12 }}
+      volumes:
+        - { name: tmp, emptyDir: { sizeLimit: 64Mi } }

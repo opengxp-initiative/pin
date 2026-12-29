@@ -1,0 +1,58 @@
+# Optional document-extraction sidecars. Use as an override:
+#   docker compose -f deploy/compose.yml -f deploy/compose.ocr.yml up -d extraction pandoc app
+# Design notes: docs/architecture/document-extraction.md.
+# Pin both images to reviewed tags or digests; there is deliberately no default.
+services:
+  # Docling Serve (MIT): OCR and layout for scanned PDFs. Models are baked into the image.
+  extraction:
+    image: ${PIN_DOCLING_IMAGE:?pin a docling-serve-cpu tag or digest}
+    # No published port and no egress: `ocr` is internal and shared with the app alone.
+    networks: [ocr]
+    environment:
+      # No secrets, no tokens, no credentials of any kind go into this container.
+      DOCLING_SERVE_ENABLE_UI: 'false'
+      DOCLING_SERVE_ENABLE_REMOTE_SERVICES: 'false'
+      DOCLING_SERVE_MAX_SYNC_WAIT: '110'
+      DOCLING_SERVE_ENG_LOC_NUM_WORKERS: '1'
+      # Any attempt to fetch more models fails instead of reaching the internet.
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      OMP_NUM_THREADS: '4'
+    read_only: true
+    # Models live under ~/.cache in the image, so only /tmp is writable scratch (it counts against memory).
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 256
+    mem_limit: 6g
+    cpus: 4
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'curl', '-fsS', 'http://127.0.0.1:5001/health']
+      interval: 30s
+      timeout: 5s
+      retries: 5
+  # Pandoc server (GPL-2.0-or-later, run as a separate process, never linked): DOCX tracked changes.
+  pandoc:
+    image: ${PIN_PANDOC_IMAGE:?pin a pandoc/minimal tag or digest}
+    command: ['server', '--port', '3030']
+    networks: [ocr]
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 512m
+    cpus: 1
+    restart: unless-stopped
+  app:
+    environment:
+      PIN_EXTRACTION_URL: http://extraction:5001
+      PIN_PANDOC_URL: http://pandoc:3030
+      PIN_OCR_LANGS: ${PIN_OCR_LANGS:-en}
+    networks: [ocr]
+networks:
+  ocr:
+    internal: true

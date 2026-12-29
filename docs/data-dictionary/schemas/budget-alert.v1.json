@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "id",
+    "createdAt"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/budget-alert.v1.json",
+  "title": "budget-alert (version 1)",
+  "description": "Marks that a threshold alert was already raised for one layer and period, so it fires once.",
+  "x-pin": {
+    "kind": "budget-alert",
+    "version": 1,
+    "owner": "system",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "none",
+    "encryptedFields": []
+  }
+}

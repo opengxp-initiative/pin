@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scheduleId": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "agentId": {
+      "type": "string"
+    },
+    "agentVersion": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "agentName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input": {
+      "type": "string"
+    },
+    "timing": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "cron",
+            "interval"
+          ]
+        },
+        "expression": {
+          "type": "string"
+        },
+        "intervalMinutes": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "anchor": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": {}
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "catchUp": {
+      "type": "string",
+      "enum": [
+        "skip",
+        "once"
+      ]
+    },
+    "requireTools": {
+      "type": "boolean"
+    },
+    "capUsdPerFiring": {
+      "type": "number",
+      "minimum": 0
+    },
+    "startingDeadlineMinutes": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "delegationDays": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "reason": {
+      "type": "string"
+    },
+    "proposedBy": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "id",
+    "scheduleId",
+    "version",
+    "workspace",
+    "agentId",
+    "agentVersion",
+    "agentName",
+    "input",
+    "timing",
+    "timezone",
+    "catchUp",
+    "requireTools",
+    "capUsdPerFiring",
+    "startingDeadlineMinutes",
+    "delegationDays",
+    "reason",
+    "proposedBy",
+    "createdAt"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/schedule-revision.v1.json",
+  "title": "schedule-revision (version 1)",
+  "description": "One immutable approved timetable and cost envelope for a schedule.",
+  "x-pin": {
+    "kind": "schedule-revision",
+    "version": 1,
+    "owner": "proposedBy",
+    "scope": "workspace",
+    "protection": "immutable",
+    "deletion": "never",
+    "retention": "controlled",
+    "personalData": "content",
+    "encryptedFields": []
+  }
+}

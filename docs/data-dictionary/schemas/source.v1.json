@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "runId": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "text": {
+      "type": "string"
+    },
+    "extraction": {
+      "type": "string"
+    },
+    "chunks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "offset",
+          "text"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "provenance": {
+      "type": "string",
+      "enum": [
+        "uploaded-snapshot",
+        "paired-device-snapshot"
+      ]
+    },
+    "extractionDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "deviceId": {
+      "type": "string"
+    },
+    "grantId": {
+      "type": "string"
+    },
+    "relativePath": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "workspace"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/source.v1.json",
+  "title": "source (version 1)",
+  "description": "An extracted, digested document snapshot attached to a run, with its chunks and provenance.",
+  "x-pin": {
+    "kind": "source",
+    "version": 1,
+    "owner": "the run actor (via runId)",
+    "scope": "workspace",
+    "protection": "immutable",
+    "deletion": "never",
+    "retention": "controlled",
+    "personalData": "content",
+    "encryptedFields": []
+  }
+}

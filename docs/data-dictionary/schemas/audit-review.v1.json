@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "from": {
+      "type": "string",
+      "minLength": 1
+    },
+    "to": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {}
+    },
+    "summaryDigest": {
+      "type": "string"
+    },
+    "conclusion": {
+      "type": "string",
+      "enum": [
+        "remains-qualified",
+        "action-required",
+        "not-qualified"
+      ]
+    },
+    "nextDue": {
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": {}
+      }
+    },
+    "signedBy": {
+      "type": "string"
+    },
+    "signedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "meaning": {
+      "type": "string",
+      "const": "Reviewed"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "freshAuth": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {}
+    }
+  },
+  "required": [
+    "id",
+    "workspace",
+    "from",
+    "to",
+    "summary",
+    "summaryDigest",
+    "findings",
+    "signedBy",
+    "signedAt",
+    "meaning",
+    "reason",
+    "freshAuth"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/audit-review.v1.json",
+  "title": "audit-review (version 1)",
+  "description": "A signed periodic audit-trail review (Annex 11 §9): period, metadata-only summary and its digest, findings, and the QA signature (meaning, reason, fresh-auth). Immutable (migration 0013).",
+  "x-pin": {
+    "kind": "audit-review",
+    "version": 1,
+    "owner": "signedBy (QA duty)",
+    "scope": "workspace",
+    "protection": "immutable",
+    "deletion": "never",
+    "retention": "controlled",
+    "personalData": "pseudonymous",
+    "encryptedFields": []
+  }
+}

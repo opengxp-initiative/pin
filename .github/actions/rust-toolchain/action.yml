@@ -1,0 +1,28 @@
+name: Pinned Rust toolchain
+description: >-
+  Installs the exact toolchain named in rust-toolchain.toml (with clippy and rustfmt) plus extra targets.
+  The one source of the Rust version for CI and release; see docs/development/supply-chain.md, "Rust".
+inputs:
+  targets:
+    description: Space-separated extra targets, for example x86_64-unknown-linux-musl
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - name: Install the toolchain from rust-toolchain.toml
+      shell: bash
+      env:
+        TARGETS: ${{ inputs.targets }}
+      run: |
+        channel=$(sed -n 's/^channel *= *"\(.*\)"$/\1/p' rust-toolchain.toml)
+        [ -n "$channel" ] || { echo "rust-toolchain.toml names no channel" >&2; exit 1; }
+        if ! command -v rustup > /dev/null; then
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.cargo/bin:$PATH"
+        fi
+        args=(--profile minimal --component clippy,rustfmt)
+        for target in $TARGETS; do args+=(--target "$target"); done
+        rustup toolchain install "$channel" "${args[@]}"
+        rustc -vV

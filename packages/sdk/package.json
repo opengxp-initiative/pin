@@ -1,0 +1,15 @@
+{
+  "name": "@pin/sdk",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./client.ts",
+    "./types": "./types.ts",
+    "./webhook": "./webhook.ts"
+  },
+  "scripts": {
+    "generate": "node --experimental-strip-types ../../scripts/generate-sdk.ts",
+    "check-generated": "node --experimental-strip-types ../../scripts/generate-sdk.ts --check",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  }
+}

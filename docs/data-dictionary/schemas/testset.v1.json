@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "usecaseId": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "string"
+          },
+          "expected": {
+            "type": "string"
+          },
+          "rubric": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    "reason": {
+      "type": "string"
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "frozenAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdBy": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "usecaseId",
+    "name",
+    "cases",
+    "reason",
+    "workspace",
+    "version",
+    "digest",
+    "frozenAt",
+    "createdBy"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/testset.v1.json",
+  "title": "testset (version 1)",
+  "description": "A frozen evaluation test set for a use case, with the digest of its cases.",
+  "x-pin": {
+    "kind": "testset",
+    "version": 1,
+    "owner": "createdBy",
+    "scope": "workspace",
+    "protection": "immutable",
+    "deletion": "never",
+    "retention": "controlled",
+    "personalData": "content",
+    "encryptedFields": []
+  }
+}

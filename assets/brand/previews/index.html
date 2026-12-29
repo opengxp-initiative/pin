@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenGxP + Pin — selected identities</title>
+<style>
+@font-face{font-family:Archivo;src:url('../fonts/Archivo-Variable.ttf');font-weight:100 900}
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#172c31;font:18px/1.5 Archivo,sans-serif}
+main{max-width:1440px;margin:auto;padding:48px 56px 130px;display:flex;flex-direction:column;gap:40px}
+header{display:flex;flex-direction:column;gap:16px}h1,h2,h3,p{margin:0}h1{font-size:48px;line-height:1.1;letter-spacing:-.025em}
+h2{font-size:28px}h3{font-size:21px}.eyebrow{font-size:16px;color:#176b62}.intro{max-width:770px}
+.family{display:flex;flex-direction:column;gap:22px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}
+.concept{display:flex;flex-direction:column;gap:14px}.specimen{height:170px;display:flex;align-items:center}
+.mark{width:170px;height:170px}.logo{height:var(--logo-height,96px);width:auto;flex-shrink:0}body.wordmarks .grid{grid-template-columns:1fr;gap:36px}body.wordmarks .specimen{height:var(--logo-height,96px)}.dock{width:170px;height:170px}
+.strip{display:flex;align-items:center;gap:24px;height:96px}.strip img{flex-shrink:0}.size-study{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:8px;height:96px}.size-study span{font-size:15px}.caption{font-size:16px;max-width:350px;min-height:48px}
+.recommend{display:flex;flex-direction:column;gap:12px;max-width:850px}a{color:#176b62}
+body.dark{background:#172c31;color:#f5f4ef}body.dark .eyebrow,body.dark a{color:#b5e3d9}
+.tweak{position:fixed;bottom:20px;right:20px;background:#fff;color:#172c31;border:1px solid #bac7c6;border-radius:12px;display:flex;gap:12px;align-items:center;padding:14px}
+button,select{font:600 16px Archivo,sans-serif;padding:8px 12px;border:1px solid #176b62;background:#fff;color:#176b62;border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:#176b62;color:#fff}.small{font-size:15px}
+@media(max-width:950px){main{padding:32px 28px 130px}.grid{gap:20px}.strip{gap:14px}h1{font-size:40px}}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.concept{gap:12px}.tweak{position:sticky;bottom:0;flex-wrap:wrap;margin:16px}main{padding-bottom:24px}}
+</style>
+<main>
+<header><p class="eyebrow">OpenGxP + Pin / Selected identities / 06 October 2026</p><h1>An open foundation. A clear point.</h1><p class="intro">OpenGxP with Strata’s three layered planes. Pin with its chosen needle silhouette. All logo lettering uses Archivo.</p></header>
+<section class="family"><h2>The selected pair</h2><div class="grid" id="selected"></div></section>
+<section class="recommend"><h2>Archivo, throughout.</h2><p>OpenGxP and Pin wordmarks use Archivo Semibold (600), width 100. Strata combines a halftone top plane, a tinted middle plane and a solid foundation. SVG lettering is outlined from the bundled Archivo font. The P symbol is custom vector geometry.</p><p class="small">At 16px Strata uses a simplified screen of 14 pixels. At 32px it uses coarser dots; from 48px it uses the full fine screen. Pin’s small tiles match the large icon’s padding, with a pixel-fitted P at 16px.</p><p><a href="contact-sheet.png">Final contact sheet</a> · <a href="selected-pair.png">Aligned signatures</a> · <a href="small-icons.png">Small icons</a> · <a href="halftone.html">Six halftone alternatives</a> · <a href="variations.png">Archived six-concept exploration</a></p></section>
+</main>
+<aside class="tweak" aria-label="Tweak panel"><strong>Specimens</strong><button id="surface" aria-pressed="false">Dark surface</button><label for="view" class="small">Show</label><select id="view"><option value="mark">Marks</option><option value="logo">Wordmarks</option><option value="app">Pin app icon</option></select><button id="mono" aria-pressed="false">Monochrome</button></aside>
+<script>
+const assetVersion='strata-20261006';
+const concepts=[
+ ['opengxp','OpenGxP / Strata','Three open planes: halftone, tint and solid.'],
+ ['pin','Pin / Needle','The familiar P becomes an abstract needle.']
+];
+for(const [slug,name,description] of concepts){
+ const article=document.createElement('article');article.className='concept';
+ const specimen=document.createElement('div');specimen.className='specimen';
+ const img=new Image();img.className='mark';img.dataset.slug=slug;img.alt=name;specimen.append(img);
+ const title=document.createElement('h3');title.textContent=name;
+ const caption=document.createElement('p');caption.className='caption';caption.textContent=description;
+ const strip=document.createElement('div');strip.className='strip';
+ for(const size of [16,32,48,64]){
+  const study=document.createElement('div');study.className='size-study';
+  const small=new Image(size,size);small.alt=`${name}, ${size}px`;
+  if(slug==='pin'){small.src=`../icons/favicon-${size}.png`}else{small.dataset.size=size;small.dataset.umbrella='true'}
+  const label=document.createElement('span');label.textContent=`${size}px`;study.append(small,label);strip.append(study);
+ }
+ article.append(specimen,title,caption,strip);document.querySelector('#selected').append(article);
+}
+function update(){
+ const dark=document.body.classList.contains('dark');const mono=document.querySelector('#mono').getAttribute('aria-pressed')==='true';const view=document.querySelector('#view').value;
+ const theme=mono?`mono-${dark?'white':'black'}`:(dark?'dark':'light');
+ document.body.classList.toggle('wordmarks',view==='logo');
+ document.querySelectorAll('[data-slug]').forEach(img=>{const app=view==='app'&&img.dataset.slug==='pin';const kind=view==='app'?'mark':view;img.className=app?'dock':kind;img.src=app?'../icons/pin-app-icon.png':`../logos/${img.dataset.slug}-${kind}-${theme}.svg?v=${assetVersion}`});
+ document.querySelectorAll('[data-umbrella]').forEach(img=>{const size=Number(img.dataset.size);const kind=size===16?'small':'compact';img.src=size<48?`../icons/opengxp-${kind}-${theme}.svg?v=${assetVersion}`:`../logos/opengxp-mark-${theme}.svg?v=${assetVersion}`});
+ document.querySelector('#mono').disabled=view==='app';
+}
+document.querySelector('#surface').onclick=function(){this.setAttribute('aria-pressed',document.body.classList.toggle('dark'));update()};
+document.querySelector('#mono').onclick=function(){this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true');update()};
+function alignLogoScale(){
+ const width=document.querySelector('#selected').clientWidth;
+ const longest=document.querySelector('[data-slug=opengxp]');
+ if(longest.naturalWidth&&document.querySelector('#view').value==='logo'){
+  const bounds=longest.getBoundingClientRect();
+  document.body.style.setProperty('--logo-height',`${Math.min(96,width*bounds.height/bounds.width)}px`);
+ }
+}
+document.querySelector('[data-slug=opengxp]').onload=alignLogoScale;
+new ResizeObserver(alignLogoScale).observe(document.querySelector('#selected'));
+document.querySelector('#view').onchange=update;update();
+</script>
+</html>

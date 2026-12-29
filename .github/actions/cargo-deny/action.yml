@@ -1,0 +1,25 @@
+name: cargo-deny
+description: >-
+  Installs a pinned cargo-deny release binary after checking its SHA-256. cargo-deny is MIT OR Apache-2.0
+  (EmbarkStudios); bump the version and both digests together.
+runs:
+  using: composite
+  steps:
+    - name: Install cargo-deny 0.20.2
+      shell: bash
+      run: |
+        version=0.20.2
+        case "$(uname -m)" in
+          x86_64) arch=x86_64; digest=9f12ed4c49936e09b48bf862b595cde2fe64fcbd9d74dfacac6131ca824c8d5f ;;
+          aarch64 | arm64) arch=aarch64; digest=995c82be0defc7a025cae49a2aa2644ce8245c9a3318fc4103907c6a285e8c7d ;;
+          *) echo "no pinned cargo-deny for $(uname -m)" >&2; exit 1 ;;
+        esac
+        name="cargo-deny-$version-$arch-unknown-linux-musl"
+        cd "$RUNNER_TEMP"
+        curl -sSfLO "https://github.com/EmbarkStudios/cargo-deny/releases/download/$version/$name.tar.gz"
+        echo "$digest  $name.tar.gz" | sha256sum -c -
+        tar xzf "$name.tar.gz"
+        mkdir -p "$HOME/.cargo/bin"
+        install "$name/cargo-deny" "$HOME/.cargo/bin/cargo-deny"
+        echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+        "$HOME/.cargo/bin/cargo-deny" --version

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "userId": {
+      "type": "string"
+    },
+    "teamIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "primaryTeamId": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "userId",
+    "teamIds",
+    "primaryTeamId"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/team-membership.v1.json",
+  "title": "team-membership (version 1)",
+  "description": "The teams of one user (id = user id) and the primary team that carries the spend.",
+  "x-pin": {
+    "kind": "team-membership",
+    "version": 1,
+    "owner": "admin",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "pseudonymous",
+    "encryptedFields": []
+  }
+}

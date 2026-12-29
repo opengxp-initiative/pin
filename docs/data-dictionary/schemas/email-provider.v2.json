@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "smtp",
+        "ses"
+      ]
+    },
+    "region": {
+      "type": "string"
+    },
+    "username": {
+      "type": "string"
+    },
+    "credentialRef": {
+      "type": "string"
+    },
+    "from": {
+      "type": "string"
+    },
+    "publicUrl": {
+      "type": "string"
+    },
+    "allowedRecipientDomains": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "host": {
+      "type": "string"
+    },
+    "port": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "security": {
+      "type": "string"
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "testedFingerprint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "testedAt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "kind",
+    "username",
+    "credentialRef",
+    "from",
+    "publicUrl",
+    "allowedRecipientDomains",
+    "host",
+    "port",
+    "security",
+    "enabled",
+    "testedFingerprint",
+    "testedAt"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/email-provider.v2.json",
+  "title": "email-provider (version 2)",
+  "description": "The workspace email provider (SMTP or AWS SES over SMTP). Holds a credential reference, never the password.",
+  "x-pin": {
+    "kind": "email-provider",
+    "version": 2,
+    "owner": "workspace admin",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "none",
+    "encryptedFields": []
+  }
+}

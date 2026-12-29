@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdBy": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "createdAt",
+    "createdBy"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/team.v1.json",
+  "title": "team (version 1)",
+  "description": "A named team used for team-level budgets.",
+  "x-pin": {
+    "kind": "team",
+    "version": 1,
+    "owner": "createdBy (admin)",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "none",
+    "encryptedFields": []
+  }
+}

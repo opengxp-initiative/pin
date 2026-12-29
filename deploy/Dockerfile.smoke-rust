@@ -1,0 +1,8 @@
+# Build all three tools from this checkout once. Only the resulting binaries run in the smoke stack.
+FROM rust:1.96.1-slim-bookworm@sha256:e18a79fc84dfcfc3ab5ba72290398a644c135c97eaa881447fddc354ee4701a3 AS compiler
+WORKDIR /src
+COPY crates crates
+RUN cargo build --locked --jobs 2 --manifest-path crates/Cargo.toml --workspace --bins --example verify-trail \
+ && mkdir -p /out && cp crates/target/debug/pin-witness crates/target/debug/pin-gateway crates/target/debug/examples/verify-trail /out/
+FROM node:26.13.1-bookworm-slim@sha256:0042e17d232a87a2cd485be1da7900fca4d10a4ad11b29e9285da1d2e54798c9
+COPY --from=compiler /out/ /usr/local/bin/

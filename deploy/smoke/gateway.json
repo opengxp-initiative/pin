@@ -1,0 +1,12 @@
+{
+  "listen": "0.0.0.0:8480",
+  "ticketKeys": ["/admission.pub"],
+  "upstreams": [
+    {
+      "host": "127.0.0.1:8080",
+      "origin": "http://synthetic:8080",
+      "reach": "private",
+      "allowedNetworks": ["172.16.0.0/12", "10.0.0.0/8", "192.168.0.0/16"]
+    }
+  ]
+}

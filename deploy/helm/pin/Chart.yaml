@@ -1,0 +1,6 @@
+apiVersion: v2
+name: pin
+description: Pin AI harness server with an isolated browser fixture and extraction worker. Postgres is external.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

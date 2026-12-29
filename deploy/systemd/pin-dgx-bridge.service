@@ -1,0 +1,35 @@
+[Unit]
+Description=Forward the Pin egress bridge address to the loopback DGX relay, for the egress gateway only
+After=docker.service pin-host-firewall.service
+Requires=docker.service
+Wants=pin-host-firewall.service
+
+[Service]
+# The relay (ssh -R 14000 from the owner's Mac) listens on VPS loopback only; containers cannot reach the host's
+# 127.0.0.1. This forwarder listens on the host address of the compose `egress` bridge (pin-egress, default
+# 10.213.240.1), which only the gateway's network has on-link: the app's networks are internal and isolated and have no
+# route to it. deploy/host-firewall.sh additionally drops the relay port on every other interface. The address exists
+# only while the compose project is up; until then the bind fails and systemd retries.
+# Override the address in /etc/pin/relay.env (PIN_RELAY_ADDRESS=...), together with PIN_RELAY_ADDRESS and
+# PIN_EGRESS_SUBNET in secrets/deploy.env.
+Environment=PIN_RELAY_ADDRESS=10.213.240.1
+EnvironmentFile=-/etc/pin/relay.env
+ExecStart=/usr/bin/socat TCP-LISTEN:14000,bind=${PIN_RELAY_ADDRESS},fork,reuseaddr TCP:127.0.0.1:14000
+Restart=always
+RestartSec=5
+# A forwarder on an unprivileged port needs no root, no capabilities and no file system.
+DynamicUser=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+
+[Install]
+WantedBy=multi-user.target

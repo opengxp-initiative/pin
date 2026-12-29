@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "report": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {}
+    },
+    "resultDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "incomplete"
+      ]
+    },
+    "counts": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {}
+    },
+    "corroboration": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {}
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "recordedBy": {
+      "type": "string"
+    },
+    "recordedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "meaning": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "freshAuth": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {}
+    },
+    "checkpoint": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "hash": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "hash"
+      ],
+      "additionalProperties": {}
+    },
+    "anchor": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "statement": {
+              "type": "string"
+            },
+            "signature": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "statement",
+            "signature"
+          ],
+          "additionalProperties": {}
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "workspace",
+    "report",
+    "resultDigest",
+    "verdict",
+    "counts",
+    "corroboration",
+    "recordedBy",
+    "recordedAt",
+    "meaning",
+    "reason",
+    "freshAuth",
+    "checkpoint"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/iq-oq-report.v1.json",
+  "title": "iq-oq-report (version 1)",
+  "description": "A customer-run IQ/OQ result (docs/qualification/iq-oq.md): the runner report, its digest and verdict, server corroboration from the qualification workspace, the recording signature (meaning, reason, fresh-auth), the iq-oq.recorded Trail checkpoint. The signed anchor is kept beside it in trail_anchors and joined into the bundle as an attestation; records before 16 November 2026 (format v1) carry `anchor` themselves. Immutable (migration 0019).",
+  "x-pin": {
+    "kind": "iq-oq-report",
+    "version": 1,
+    "owner": "recordedBy (administrator)",
+    "scope": "workspace",
+    "protection": "immutable",
+    "deletion": "never",
+    "retention": "controlled",
+    "personalData": "pseudonymous",
+    "encryptedFields": []
+  }
+}

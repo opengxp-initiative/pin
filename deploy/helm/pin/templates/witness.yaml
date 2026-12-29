@@ -1,0 +1,98 @@
+# Anchor witness (crates/pin-witness): the only pod with the anchor key. No database, provider or content secrets,
+# no service-account token, read-only root, and (via NetworkPolicy) reachable from the app only.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Release.Name }}-witness
+  labels: {{- include "pin.labels" . | nindent 4 }}
+  annotations:
+    helm.sh/resource-policy: keep # the head log is a record; uninstall must not delete it
+spec:
+  accessModes: [ReadWriteOnce]
+  {{- with .Values.witness.storage.storageClassName }}
+  storageClassName: {{ . | quote }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.witness.storage.size }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-witness
+  labels: {{- include "pin.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector: {{- include "pin.selector" (dict "root" . "component" "witness") | nindent 4 }}
+  ports:
+    - { name: http, port: 3400, targetPort: http }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-witness
+  labels: {{- include "pin.labels" . | nindent 4 }}
+spec:
+  # Exactly one: the head log is the single ordered record of what was signed.
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: {{- include "pin.selector" (dict "root" . "component" "witness") | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "pin.selector" (dict "root" . "component" "witness") | nindent 8 }}
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      {{- include "pin.pullSecrets" . | nindent 6 }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: witness
+          image: {{ .Values.image.witness }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- include "pin.containerSecurity" . | nindent 10 }}
+          args: [serve]
+          ports:
+            - { name: http, containerPort: 3400 }
+          env:
+            - { name: PIN_WITNESS_LISTEN, value: "0.0.0.0:3400" }
+            - { name: PIN_WITNESS_DATA_DIR, value: /data }
+            - { name: PIN_WITNESS_KEY_FILE, value: /run/secrets/witness-key/witness-key }
+            {{- with .Values.witness.tsaUrl }}
+            - { name: PIN_WITNESS_TSA_URL, value: {{ . | quote }} }
+            - { name: PIN_WITNESS_TSA_ALLOWED_HOSTS, value: {{ $.Values.witness.tsaAllowedHosts | quote }} }
+            {{- end }}
+            {{- if .Values.witness.tsaCaSecret }}
+            - { name: PIN_WITNESS_TSA_CA_FILE, value: /run/secrets/tsa-ca/tsa-ca.pem }
+            {{- end }}
+          volumeMounts:
+            - { name: data, mountPath: /data }
+            - { name: witness-key, mountPath: /run/secrets/witness-key, readOnly: true }
+            {{- if .Values.witness.tsaCaSecret }}
+            - { name: tsa-ca, mountPath: /run/secrets/tsa-ca, readOnly: true }
+            {{- end }}
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 20
+          resources: {{- toYaml .Values.resources.witness | nindent 12 }}
+      volumes:
+        - name: data
+          persistentVolumeClaim: { claimName: {{ .Release.Name }}-witness }
+        - name: witness-key
+          secret:
+            secretName: {{ .Values.secrets.witnessKey }}
+            defaultMode: 0400
+            items:
+              - { key: witness-key, path: witness-key }
+        {{- if .Values.witness.tsaCaSecret }}
+        - name: tsa-ca
+          secret: { secretName: {{ .Values.witness.tsaCaSecret }}, defaultMode: 0444 }
+        {{- end }}

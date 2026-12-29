@@ -1,0 +1,220 @@
+{
+  "$comment": "Known-answer vector for admission tickets v1. Synthetic key: never use it outside tests. Read by packages/runtime-pi/tests/admission-ticket.test.ts and crates/pin-gateway/tests/challenge.rs, so the TypeScript and Rust verifiers agree on the token and on which requests it admits. `requestBodies`: request bodies checked against `fields` (model deepseek-chat, maxTokens 8192); `refusal` is the reason both the gateway and checkTicketRequest must give, or null when both must admit the body. `body` is UTF-8 text; `bodyHex` raw bytes. `requests`: whole requests (destination, method, path, size) checked against the signed `token`.",
+  "privateKeySeedHex": "70696e2061646d697373696f6e207469636b6574207465737420766563746f72",
+  "publicKeyHex": "ce260f2b91f579cb8a039ebcdd38d512f6b6671982b2d21d2ee9b8a4112e4d62",
+  "fields": {
+    "v": 1,
+    "kid": "f2cc90c689284216",
+    "run": "run-0001",
+    "attempt": "att-0001",
+    "turn": 1,
+    "reservation": "att-0001",
+    "route": "deepseek",
+    "revision": "model-rev:deepseek:v1",
+    "provider": "deepseek",
+    "model": "deepseek-chat",
+    "host": "api.deepseek.com",
+    "method": "POST",
+    "path": "/chat/completions",
+    "maxTokens": 8192,
+    "maxBodyBytes": 20000,
+    "iat": 1793000000,
+    "exp": 1793000030,
+    "nonce": "AAECAwQFBgcICQoLDA0ODw"
+  },
+  "canonical": "{\"attempt\":\"att-0001\",\"exp\":1793000030,\"host\":\"api.deepseek.com\",\"iat\":1793000000,\"kid\":\"f2cc90c689284216\",\"maxBodyBytes\":20000,\"maxTokens\":8192,\"method\":\"POST\",\"model\":\"deepseek-chat\",\"nonce\":\"AAECAwQFBgcICQoLDA0ODw\",\"path\":\"/chat/completions\",\"provider\":\"deepseek\",\"reservation\":\"att-0001\",\"revision\":\"model-rev:deepseek:v1\",\"route\":\"deepseek\",\"run\":\"run-0001\",\"turn\":1,\"v\":1}",
+  "token": "pin-at1.eyJhdHRlbXB0IjoiYXR0LTAwMDEiLCJleHAiOjE3OTMwMDAwMzAsImhvc3QiOiJhcGkuZGVlcHNlZWsuY29tIiwiaWF0IjoxNzkzMDAwMDAwLCJraWQiOiJmMmNjOTBjNjg5Mjg0MjE2IiwibWF4Qm9keUJ5dGVzIjoyMDAwMCwibWF4VG9rZW5zIjo4MTkyLCJtZXRob2QiOiJQT1NUIiwibW9kZWwiOiJkZWVwc2Vlay1jaGF0Iiwibm9uY2UiOiJBQUVDQXdRRkJnY0lDUW9MREEwT0R3IiwicGF0aCI6Ii9jaGF0L2NvbXBsZXRpb25zIiwicHJvdmlkZXIiOiJkZWVwc2VlayIsInJlc2VydmF0aW9uIjoiYXR0LTAwMDEiLCJyZXZpc2lvbiI6Im1vZGVsLXJldjpkZWVwc2Vlazp2MSIsInJvdXRlIjoiZGVlcHNlZWsiLCJydW4iOiJydW4tMDAwMSIsInR1cm4iOjEsInYiOjF9.zo4xS-E4khArvk7aoz2utLsiyWd64LR1bC_zBAvVySPp_axb9omMFJVZT39Bn4CmKxYAcQNYOzq5bXlxV19pCA",
+  "requestBodies": [
+    {
+      "name": "plain body",
+      "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":8192,\"stream\":true,\"messages\":[]}",
+      "refusal": null
+    },
+    {
+      "name": "whitespace around the object and an escaped model name",
+      "body": " {\"model\":\"deepseek\\u002dchat\",\"max_tokens\":1}\n",
+      "refusal": null
+    },
+    {
+      "name": "repeated name inside a nested object is not a top-level member",
+      "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":1,\"messages\":[{\"role\":\"user\",\"role\":\"user\"}]}",
+      "refusal": null
+    },
+    {
+      "name": "max_tokens named twice, larger value last",
+      "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":1,\"max_tokens\":99999}",
+      "refusal": "body-not-json"
+    },
+    {
+      "name": "max_tokens named twice, once through an escape",
+      "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":1,\"max\\u005ftokens\":99999}",
+      "refusal": "body-not-json"
+    },
+    {
+      "name": "model named twice",
+      "body": "{\"model\":\"deepseek-chat\",\"model\":\"deepseek-reasoner\",\"max_tokens\":1}",
+      "refusal": "body-not-json"
+    },
+    {
+      "name": "n named twice",
+      "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":1,\"n\":1,\"n\":4}",
+      "refusal": "body-not-json"
+    },
+    {
+      "name": "byte-order mark",
+      "bodyHex": "efbbbf7b226d6f64656c223a22646565707365656b2d63686174222c226d61785f746f6b656e73223a317d",
+      "refusal": "body-not-json"
+    },
+    {
+      "name": "invalid UTF-8",
+      "bodyHex": "7b226d6f64656c223a22646565707365656b2d63686174222c226d61785f746f6b656e73223a312c2278223a22ff227d",
+      "refusal": "body-not-json"
+    },
+    {
+      "name": "lone surrogate escape",
+      "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":1,\"x\":\"\\ud800\"}",
+      "refusal": "body-not-json"
+    },
+    {
+      "name": "trailing text",
+      "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":1} x",
+      "refusal": "body-not-json"
+    },
+    {
+      "name": "array",
+      "body": "[]",
+      "refusal": "body-not-json"
+    },
+    {
+      "name": "exponent form of an integer",
+      "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":1e1}",
+      "refusal": "max-tokens-exceeded"
+    },
+    {
+      "name": "fraction form of an integer",
+      "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":512.0}",
+      "refusal": "max-tokens-exceeded"
+    },
+    {
+      "name": "negative zero",
+      "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":-0}",
+      "refusal": "max-tokens-exceeded"
+    },
+    {
+      "name": "above u64",
+      "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":18446744073709551616}",
+      "refusal": "max-tokens-exceeded"
+    },
+    {
+      "name": "max_tokens as text",
+      "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":\"512\"}",
+      "refusal": "max-tokens-missing"
+    },
+    {
+      "name": "max_completion_tokens null",
+      "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":1,\"max_completion_tokens\":null}",
+      "refusal": "max-tokens-missing"
+    },
+    {
+      "name": "max_completion_tokens above the cap",
+      "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":1,\"max_completion_tokens\":8193}",
+      "refusal": "max-tokens-exceeded"
+    },
+    {
+      "name": "n written as 1.0",
+      "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":1,\"n\":1.0}",
+      "refusal": "several-choices"
+    },
+    {
+      "name": "other model",
+      "body": "{\"model\":\"deepseek-reasoner\",\"max_tokens\":1}",
+      "refusal": "model-mismatch"
+    },
+    {
+      "name": "one choice",
+      "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":512,\"n\":1,\"messages\":[]}",
+      "refusal": null
+    },
+    {
+      "name": "cap equal to the ticket",
+      "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":8192,\"max_completion_tokens\":8192,\"messages\":[]}",
+      "refusal": null
+    },
+    {
+      "name": "not JSON",
+      "body": "not json",
+      "refusal": "body-not-json"
+    },
+    {
+      "name": "no output cap",
+      "body": "{\"model\":\"deepseek-chat\",\"messages\":[]}",
+      "refusal": "max-tokens-missing"
+    },
+    {
+      "name": "output cap above the ticket",
+      "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":8193,\"messages\":[]}",
+      "refusal": "max-tokens-exceeded"
+    },
+    {
+      "name": "output cap zero",
+      "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":0,\"messages\":[]}",
+      "refusal": "max-tokens-exceeded"
+    },
+    {
+      "name": "fractional output cap",
+      "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":1.5,\"messages\":[]}",
+      "refusal": "max-tokens-exceeded"
+    },
+    {
+      "name": "several choices",
+      "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":512,\"n\":3,\"messages\":[]}",
+      "refusal": "several-choices"
+    }
+  ],
+  "requests": {
+    "$comment": "Requests checked against the ticket in `token`. Missing `host`, `method` or `path` take the ticket's own; `padSpaces` appends that many spaces to `body`. `expect` is `ok` or the refusal code.",
+    "cases": [
+      {
+        "name": "admitted",
+        "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":512,\"stream\":true,\"messages\":[]}",
+        "expect": "ok"
+      },
+      {
+        "name": "host case is ignored",
+        "host": "API.DeepSeek.com",
+        "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":512,\"stream\":true,\"messages\":[]}",
+        "expect": "ok"
+      },
+      {
+        "name": "other host",
+        "host": "attacker.example",
+        "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":512,\"stream\":true,\"messages\":[]}",
+        "expect": "host-mismatch"
+      },
+      {
+        "name": "other method",
+        "method": "GET",
+        "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":512,\"stream\":true,\"messages\":[]}",
+        "expect": "method-mismatch"
+      },
+      {
+        "name": "query string",
+        "path": "/chat/completions?x=1",
+        "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":512,\"stream\":true,\"messages\":[]}",
+        "expect": "path-mismatch"
+      },
+      {
+        "name": "other path",
+        "path": "/v1/embeddings",
+        "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":512,\"stream\":true,\"messages\":[]}",
+        "expect": "path-mismatch"
+      },
+      {
+        "name": "body over the bound",
+        "body": "{\"model\":\"deepseek-chat\",\"max_tokens\":512,\"stream\":true,\"messages\":[]}",
+        "padSpaces": 20000,
+        "expect": "body-too-large"
+      }
+    ]
+  }
+}

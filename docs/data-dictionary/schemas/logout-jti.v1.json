@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "at": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "id",
+    "at"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/logout-jti.v1.json",
+  "title": "logout-jti (version 1)",
+  "description": "One use per back-channel logout token: the id is the digest of issuer and jti, so a replayed token is refused. Written by SQL.",
+  "x-pin": {
+    "kind": "logout-jti",
+    "version": 1,
+    "owner": "system",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "none",
+    "encryptedFields": []
+  }
+}

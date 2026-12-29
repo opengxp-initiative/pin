@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "chat": {
+      "type": "object",
+      "properties": {
+        "defaultDays": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "maxDays": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "defaultDays",
+        "maxDays"
+      ],
+      "additionalProperties": {}
+    },
+    "agentRun": {
+      "type": "object",
+      "properties": {
+        "defaultDays": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "maxDays": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "defaultDays",
+        "maxDays"
+      ],
+      "additionalProperties": {}
+    },
+    "telemetry": {
+      "type": "object",
+      "properties": {
+        "defaultDays": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "maxDays": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "defaultDays",
+        "maxDays"
+      ],
+      "additionalProperties": {}
+    },
+    "backupDays": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "updatedBy": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "chat",
+    "agentRun",
+    "telemetry",
+    "backupDays",
+    "updatedBy",
+    "updatedAt"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/retention-policy.v1.json",
+  "title": "retention-policy (version 1)",
+  "description": "The current retention periods for chat, agent runs, telemetry and backups. One record, id `retention-policy`.",
+  "x-pin": {
+    "kind": "retention-policy",
+    "version": 1,
+    "owner": "updatedBy (privacy or admin)",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "none",
+    "encryptedFields": []
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "preset": {
+      "type": "string",
+      "enum": [
+        "oidc",
+        "entra",
+        "google"
+      ]
+    },
+    "clientId": {
+      "type": "string"
+    },
+    "credentialRef": {
+      "type": "string"
+    },
+    "authMethod": {
+      "type": "string"
+    },
+    "provisioning": {
+      "type": "string",
+      "enum": [
+        "invite",
+        "jit"
+      ]
+    },
+    "groupRoles": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "deleted": {
+      "type": "boolean"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "updatedBy": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tenant": {
+      "type": "string"
+    },
+    "allowedTenants": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "issuer": {
+      "type": "string"
+    },
+    "hd": {
+      "type": "string"
+    },
+    "groupClaim": {
+      "type": "string"
+    },
+    "allowedDomains": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "preset",
+    "clientId",
+    "credentialRef",
+    "authMethod",
+    "provisioning",
+    "groupRoles",
+    "enabled",
+    "deleted",
+    "version",
+    "updatedBy",
+    "updatedAt"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/idp.v1.json",
+  "title": "idp (version 1)",
+  "description": "An OIDC identity provider configured for the workspace. Holds a credential reference, never a secret.",
+  "x-pin": {
+    "kind": "idp",
+    "version": 1,
+    "owner": "updatedBy (admin)",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "none",
+    "encryptedFields": []
+  }
+}

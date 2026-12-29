@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "usecaseId": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "classification": {
+      "type": "string",
+      "enum": [
+        "ordinary",
+        "controlled-assistance"
+      ]
+    },
+    "reviewers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "proposedBy": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retentionDays": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "id",
+    "usecaseId",
+    "version",
+    "workspace",
+    "classification",
+    "reviewers"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/usecase-revision.v1.json",
+  "title": "usecase-revision (version 1)",
+  "description": "One immutable use-case revision: classification, reviewers, scope rationale, retention days.",
+  "x-pin": {
+    "kind": "usecase-revision",
+    "version": 1,
+    "owner": "proposedBy",
+    "scope": "workspace",
+    "protection": "immutable",
+    "deletion": "never",
+    "retention": "controlled",
+    "personalData": "none",
+    "encryptedFields": []
+  }
+}

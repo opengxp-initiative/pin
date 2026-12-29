@@ -1,0 +1,158 @@
+{{- if and (gt (int .Values.replicaCount) 1) (eq .Values.artifacts.accessMode "ReadWriteOnce") (not .Values.artifacts.existingClaim) }}
+{{- fail "replicaCount > 1 needs artifacts.accessMode ReadWriteMany (or an existingClaim that is)" }}
+{{- end }}
+{{- if not .Values.artifacts.existingClaim }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Release.Name }}-artifacts
+  labels: {{- include "pin.labels" . | nindent 4 }}
+  annotations:
+    helm.sh/resource-policy: keep # artifacts are protected records; uninstall must not delete them
+spec:
+  accessModes: [{{ .Values.artifacts.accessMode }}]
+  {{- with .Values.artifacts.storageClassName }}
+  storageClassName: {{ . | quote }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.artifacts.size }}
+---
+{{- end }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-app
+  labels: {{- include "pin.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector: {{- include "pin.selector" (dict "root" . "component" "app") | nindent 4 }}
+  ports:
+    - { name: http, port: {{ .Values.service.port }}, targetPort: http }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-app
+  labels: {{- include "pin.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  # Recreate avoids two pods on one ReadWriteOnce volume during a rollout; use RollingUpdate with ReadWriteMany.
+  strategy:
+    type: {{ ternary "Recreate" "RollingUpdate" (eq .Values.artifacts.accessMode "ReadWriteOnce") }}
+  selector:
+    matchLabels: {{- include "pin.selector" (dict "root" . "component" "app") | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "pin.selector" (dict "root" . "component" "app") | nindent 8 }}
+    spec:
+      automountServiceAccountToken: false
+      # Long enough for local runs to record `interrupted` and the instance lease to be released on SIGTERM.
+      terminationGracePeriodSeconds: 30
+      {{- if gt (int .Values.replicaCount) 1 }}
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector:
+                  matchLabels: {{- include "pin.selector" (dict "root" . "component" "app") | nindent 20 }}
+      {{- end }}
+      {{- include "pin.pullSecrets" . | nindent 6 }}
+      {{- include "pin.podSecurity" . | nindent 6 }}
+      containers:
+        - name: app
+          image: {{ .Values.image.app }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- include "pin.containerSecurity" . | nindent 10 }}
+          ports:
+            - { name: http, containerPort: 3300 }
+          env:
+            - { name: PORT, value: "3300" }
+            - { name: PIN_HOST, value: "0.0.0.0" }
+            - { name: PIN_ARTIFACT_DIR, value: /data/artifacts }
+            - { name: PIN_CONTENT_KEK_FILE, value: /run/secrets/content-kek/content-kek }
+            - { name: PIN_BROWSER_WS_ENDPOINT, value: "ws://{{ .Release.Name }}-browser:3100/" }
+            # Trail anchors are signed by the witness; this pod holds no anchor key.
+            - { name: PIN_ANCHOR_WITNESS_URL, value: "http://{{ .Release.Name }}-witness:3400" }
+            - { name: PIN_ANCHOR_DIR, value: /data/anchors }
+            - { name: PIN_EXTRACT_URL, value: "http://{{ .Release.Name }}-extract:3200" }
+            - { name: PIN_EXTRACT_TOKEN_FILE, value: /run/secrets/extract-token/token }
+            - name: DATABASE_URL
+              valueFrom: { secretKeyRef: { name: {{ .Values.secrets.database }}, key: DATABASE_URL } }
+            - name: PIN_BOOTSTRAP_PASSWORD
+              valueFrom: { secretKeyRef: { name: {{ .Values.secrets.bootstrap }}, key: PIN_BOOTSTRAP_PASSWORD } }
+            {{- with .Values.config.trustProxy }}
+            - { name: PIN_TRUST_PROXY, value: {{ . | quote }} }
+            {{- end }}
+            {{- with .Values.config.publicUrl }}
+            - { name: PIN_PUBLIC_URL, value: {{ . | quote }} }
+            {{- end }}
+            {{- if .Values.config.enableTestProvider }}
+            - { name: PIN_ENABLE_TEST_PROVIDER, value: "1" }
+            {{- end }}
+            {{- if .Values.gateway.enabled }}
+            - { name: PIN_EGRESS_GATEWAY_URL, value: "http://{{ .Release.Name }}-gateway:{{ .Values.gateway.port }}" }
+            - { name: PIN_ADMISSION_KEY_FILE, value: /run/secrets/admission/admission-key }
+            {{- else if .Values.secrets.deepseek }}
+            - { name: PIN_DEEPSEEK_KEY_FILE, value: /run/secrets/deepseek/deepseek }
+            {{- end }}
+            {{- range $name, $value := .Values.config.extraEnv }}
+            - { name: {{ $name }}, value: {{ $value | quote }} }
+            {{- end }}
+          volumeMounts:
+            - { name: artifacts, mountPath: /data/artifacts }
+            - { name: artifacts, mountPath: /data/anchors, subPath: anchors }
+            - { name: content-kek, mountPath: /run/secrets/content-kek, readOnly: true }
+            - { name: extract-token, mountPath: /run/secrets/extract-token, readOnly: true }
+            {{- if .Values.gateway.enabled }}
+            - { name: admission-key, mountPath: /run/secrets/admission, readOnly: true }
+            {{- else if .Values.secrets.deepseek }}
+            - { name: deepseek, mountPath: /run/secrets/deepseek, readOnly: true }
+            {{- end }}
+            - { name: tmp, mountPath: /tmp }
+          startupProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 20
+            failureThreshold: 6
+          resources: {{- toYaml .Values.resources.app | nindent 12 }}
+      volumes:
+        - name: artifacts
+          persistentVolumeClaim:
+            claimName: {{ .Values.artifacts.existingClaim | default (printf "%s-artifacts" .Release.Name) }}
+        {{- include "pin.kekVolume" . | nindent 8 }}
+        - name: extract-token
+          secret: { secretName: {{ .Values.secrets.extractToken }}, defaultMode: 0440 }
+        {{- if .Values.gateway.enabled }}
+        # The private ticket key only; provider credentials never reach this pod when the gateway is on.
+        - name: admission-key
+          secret:
+            secretName: {{ .Values.secrets.admissionKey }}
+            defaultMode: 0440
+            items:
+              - { key: admission-key, path: admission-key }
+        {{- else if .Values.secrets.deepseek }}
+        - name: deepseek
+          secret: { secretName: {{ .Values.secrets.deepseek }}, defaultMode: 0440 }
+        {{- end }}
+        - { name: tmp, emptyDir: { sizeLimit: 256Mi } }
+{{- if gt (int .Values.replicaCount) 1 }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ .Release.Name }}-app
+  labels: {{- include "pin.labels" . | nindent 4 }}
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels: {{- include "pin.selector" (dict "root" . "component" "app") | nindent 6 }}
+{{- end }}

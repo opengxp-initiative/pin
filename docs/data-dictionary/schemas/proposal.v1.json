@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "document",
+        "fixture"
+      ]
+    },
+    "content": {
+      "type": "string"
+    },
+    "destination": {
+      "type": "string"
+    },
+    "format": {
+      "type": "string"
+    },
+    "sourceIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "destinationDigest": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "destinationText": {
+      "type": "string"
+    },
+    "destinationArtifactDigest": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "runId": {
+      "type": "string"
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "actorId": {
+      "type": "string"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sourceDigests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sourcePaths": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "policyVersion": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "executing",
+        "succeeded",
+        "uncertain",
+        "failed",
+        "superseded"
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "deviceId": {
+      "type": "string"
+    },
+    "grantId": {
+      "type": "string"
+    },
+    "folderLabel": {
+      "type": "string"
+    },
+    "reviewPolicyVersion": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "reviewedBy": {
+      "type": "string"
+    },
+    "reviewReason": {
+      "type": "string"
+    },
+    "approvalMeaning": {
+      "type": "string"
+    },
+    "reviewedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "freshAuth": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {}
+    },
+    "commandId": {
+      "type": "string"
+    },
+    "supersededBy": {
+      "type": "string"
+    },
+    "revisionOf": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "kind",
+    "content",
+    "destination",
+    "sourceIds",
+    "destinationDigest",
+    "destinationText",
+    "destinationArtifactDigest",
+    "runId",
+    "workspace",
+    "actorId",
+    "digest",
+    "sourceDigests",
+    "sourcePaths",
+    "policyVersion",
+    "status",
+    "createdAt"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/proposal.v1.json",
+  "title": "proposal (version 1)",
+  "description": "A proposed outward write awaiting review: content digest, destination, sources and the decision.",
+  "x-pin": {
+    "kind": "proposal",
+    "version": 1,
+    "owner": "actorId",
+    "scope": "workspace",
+    "protection": {
+      "immutableFields": [
+        "digest",
+        "destination",
+        "sourceDigests"
+      ]
+    },
+    "deletion": "never",
+    "retention": "controlled",
+    "personalData": "content",
+    "encryptedFields": []
+  }
+}

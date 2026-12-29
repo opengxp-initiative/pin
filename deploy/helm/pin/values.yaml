@@ -1,0 +1,130 @@
+# Pin chart values. Secrets are never templated: create them first and reference them by name.
+image:
+  app: pin-app:0.1.0 # build from deploy/Dockerfile and push to your registry
+  browser: pin-browser:0.1.0 # build from deploy/Dockerfile.browser; its Playwright version must match the app's
+  witness: pin-witness:0.1.0 # build from deploy/Dockerfile.witness (static binary on scratch)
+  extract: pin-extract:0.1.0 # build from deploy/Dockerfile.extract; parses untrusted PDF and DOCX for the app
+  gateway: pin-gateway:0.1.0 # build from deploy/Dockerfile.gateway (reproducible, scratch image)
+  pullPolicy: IfNotPresent
+  pullSecrets: []
+
+# Several replicas are supported with ReadWriteMany artifacts (the chart refuses ReadWriteOnce above 1, and then adds
+# a PodDisruptionBudget, preferred anti-affinity across nodes and RollingUpdate). Each replica holds a lease in
+# Postgres; recovery only interrupts runs (and marks commands, reservations and firings uncertain) of replicas whose
+# lease ran out, and a cancel on any replica reaches the one executing the run. A replica that crashes has its runs
+# interrupted within about 40 seconds, never replayed. Remaining limits: docs/architecture/high-availability.md.
+replicaCount: 1
+
+# Postgres 17 is expected to exist already (managed service or operator). Pin never deploys it.
+# Secret `database`: DATABASE_URL (role pin_app, least privilege) for the app.
+# Secret `migration`: DATABASE_URL (owner role) and PIN_APP_DB_PASSWORD for the pre-upgrade migration Job.
+secrets:
+  database: pin-database
+  migration: pin-migration
+  contentKek: pin-content-kek # key `content-kek`: 32 random bytes; escrow it offline, never regenerate
+  bootstrap: pin-bootstrap # key `PIN_BOOTSTRAP_PASSWORD`
+  deepseek: '' # optional; key `deepseek`, app only and only with gateway.enabled=false (else use gateway.credentialsSecret)
+  # Admission ticket key (docs/architecture/admission-tickets.md): key `admission-key` (Ed25519 PKCS#8 PEM) is mounted
+  # into the app only; key `admission-key.pub` (its SPKI PEM) into the gateway only.
+  admissionKey: pin-admission-key
+  # Key `witness-key`: Ed25519 PKCS#8 PEM (`openssl genpkey -algorithm ed25519`), mounted only into the witness pod.
+  witnessKey: pin-witness-key
+  extractToken: pin-extract-token # key `token`: 32+ random characters; mounted in the app only, never in the worker
+
+# The extraction worker (invariant 10) gets only the SHA-256 of the token above, as a plain value:
+#   kubectl get secret pin-extract-token -o jsonpath='{.data.token}' | base64 -d | tr -d '\n' | sha256sum
+extract:
+  tokenSha256: ''
+
+config:
+  publicUrl: '' # PIN_PUBLIC_URL, the externally visible https URL
+  enableTestProvider: false # labelled synthetic route; keep off in production
+  # PIN_TRUST_PROXY: reverse-proxy hops in front of the app ("1" for one ingress controller) or their CIDRs.
+  # Unset, every client shares the ingress address and the sign-in rate limit becomes one global budget.
+  trustProxy: "1"
+  extraEnv: {} # e.g. PIN_LOCAL_ENDPOINT, PIN_LOCAL_MODEL, PIN_OIDC_*, PIN_SMTP_ALLOWED_HOSTS (plain values only)
+
+artifacts:
+  size: 10Gi
+  storageClassName: ''
+  # ReadWriteOnce supports exactly one replica. Use ReadWriteMany (NFS, CephFS, EFS) before raising replicaCount.
+  accessMode: ReadWriteOnce
+  existingClaim: ''
+
+# Anchor witness (docs/architecture/trail-anchoring.md): the only holder of the anchor key. One replica: its head log
+# is the single ordered record of signed heads. The app signs nothing itself.
+witness:
+  storage:
+    size: 1Gi
+    storageClassName: ''
+  # Optional RFC 3161 TSA over plain HTTP; tokens are verified against caCertificates before they are kept.
+  tsaUrl: ''
+  tsaAllowedHosts: ''
+  tsaCaSecret: '' # secret with key `tsa-ca.pem`; required for a non-loopback TSA
+
+resources:
+  app:
+    requests: { cpu: 250m, memory: 512Mi }
+    limits: { cpu: '2', memory: 1536Mi }
+  browser:
+    requests: { cpu: 250m, memory: 512Mi }
+    limits: { cpu: '1', memory: 1Gi }
+  gateway:
+    requests: { cpu: 50m, memory: 32Mi }
+    limits: { cpu: '1', memory: 128Mi }
+  extract:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { cpu: '1', memory: 1Gi }
+  migrate:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { cpu: '1', memory: 512Mi }
+  witness:
+    requests: { cpu: 50m, memory: 32Mi }
+    limits: { cpu: 500m, memory: 128Mi }
+
+# Egress gateway (docs/architecture/egress-gateway-decision.md, FR-37): the only pod with model egress and the only
+# holder of provider credentials. It forwards a request only with a valid admission ticket from the app.
+gateway:
+  enabled: true
+  port: 8480
+  # Upstreams the gateway may reach. `host` must equal the host (with a non-default port) of the approved Registry
+  # endpoint; `credentialKey` names a key of `credentialsSecret`; `requireReservation` refuses unpriced tickets.
+  # `reach` is checked on the addresses the origin's name resolves to, on every connection, and the gateway connects
+  # only to addresses that passed (502 `upstream-address-refused` otherwise):
+  #   public  (default) every address must be public: no loopback, private, CGNAT, link-local/metadata or reserved.
+  #   private every address must lie in `allowedNetworks` (CIDR list, e.g. ['10.20.0.15/32']); link-local, multicast
+  #           and unspecified addresses are refused even if listed. Use it for a company model server or relay, and
+  #           open the same CIDR and port in `egressTo` below.
+  upstreams:
+    - { host: api.deepseek.com, origin: 'https://api.deepseek.com', credentialKey: deepseek, requireReservation: true, reach: public }
+    # - { host: 'gpu.corp.example:8000', origin: 'http://gpu.corp.example:8000', reach: private, allowedNetworks: ['10.20.0.15/32'] }
+  credentialsSecret: pin-provider-credentials # one key per credentialKey; mounted at /run/secrets/providers, gateway only
+  # ConfigMap with key `ca.crt`: trust anchors for https upstreams (the image ships none). Required for https.
+  caBundleConfigMap: pin-gateway-ca
+  # Where the gateway may connect: public addresses on 443 by default. Add the company model's CIDR and port here.
+  egressTo:
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16]
+      ports:
+        - { protocol: TCP, port: 443 }
+
+service:
+  port: 3300 # ClusterIP only. Terminate TLS in your ingress or gateway.
+
+networkPolicy:
+  enabled: true # needs a CNI that enforces NetworkPolicy (Calico, Cilium, ...)
+  # `from` peers allowed to reach the app. Default: any namespace. Narrow to your ingress controller's namespace.
+  appIngressFrom:
+    - namespaceSelector: {}
+  # Where Postgres lives, and the extra egress the app needs (IdP, SMTP, TSA, KMS, webhooks). Model hosts are reached
+  # through the gateway only; keep them out of this list. Narrow each entry to the destination's CIDR and port.
+  postgres:
+    cidr: 10.0.0.0/8
+    port: 5432
+  appEgressExtra: []
+  dns:
+    namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: kube-system } }
+  # The witness initiates nothing by default. With a TSA, allow exactly that host here (and DNS if it is a name).
+  witnessEgressExtra: []

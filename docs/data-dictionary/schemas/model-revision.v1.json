@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "route": {
+      "type": "string"
+    },
+    "label": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "modelId": {
+      "type": "string"
+    },
+    "endpoint": {
+      "type": "string"
+    },
+    "api": {
+      "type": "string",
+      "const": "openai-completions"
+    },
+    "providerProfile": {
+      "type": "string",
+      "enum": [
+        "openai-compatible",
+        "deepseek"
+      ]
+    },
+    "location": {
+      "type": "string",
+      "enum": [
+        "company-private",
+        "hosted",
+        "test"
+      ]
+    },
+    "trust": {
+      "type": "string",
+      "enum": [
+        "operator-attested",
+        "provider-contract",
+        "none"
+      ]
+    },
+    "provenanceKind": {
+      "type": "string",
+      "enum": [
+        "owned-artifact",
+        "provider-snapshot",
+        "mutable-alias"
+      ]
+    },
+    "provenance": {
+      "type": "string"
+    },
+    "dataLocation": {
+      "type": "string"
+    },
+    "credentialRef": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "configuredItemId": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "weightsDigest": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "tokenizerDigest": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "engine": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "quantization": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "hardwareClass": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "inputPricePerMillion": {
+      "type": "number",
+      "minimum": 0
+    },
+    "outputPricePerMillion": {
+      "type": "number",
+      "minimum": 0
+    },
+    "reason": {
+      "type": "string"
+    },
+    "proposedBy": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bootstrap": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "workspace",
+    "route",
+    "label",
+    "modelId",
+    "endpoint",
+    "api",
+    "providerProfile",
+    "location",
+    "trust",
+    "provenanceKind",
+    "provenance",
+    "dataLocation",
+    "credentialRef",
+    "weightsDigest",
+    "tokenizerDigest",
+    "engine",
+    "quantization",
+    "hardwareClass",
+    "inputPricePerMillion",
+    "outputPricePerMillion",
+    "reason",
+    "proposedBy",
+    "createdAt"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/model-revision.v1.json",
+  "title": "model-revision (version 1)",
+  "description": "One immutable, attested Registry revision of a model route (endpoint, provenance, prices).",
+  "x-pin": {
+    "kind": "model-revision",
+    "version": 1,
+    "owner": "proposedBy",
+    "scope": "workspace",
+    "protection": "immutable",
+    "deletion": "never",
+    "retention": "controlled",
+    "personalData": "none",
+    "encryptedFields": []
+  }
+}

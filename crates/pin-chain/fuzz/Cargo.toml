@@ -1,0 +1,39 @@
+# cargo-fuzz targets for every parser of external input in pin-chain. Needs nightly and cargo-fuzz:
+#   cd crates/pin-chain/fuzz && cargo +nightly fuzz run segment -- -max_total_time=600
+# On the pinned stable toolchain the same inputs are exercised by tests/properties.rs.
+[package]
+name = "pin-chain-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+license = "Apache-2.0"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+pin-chain = { path = ".." }
+serde_json = "1"
+
+[[bin]]
+name = "segment"
+path = "fuzz_targets/segment.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "anchor_file"
+path = "fuzz_targets/anchor_file.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "tsa_token"
+path = "fuzz_targets/tsa_token.rs"
+test = false
+doc = false
+
+# Its own workspace: never built with the pinned stable members.
+[workspace]
+members = ["."]

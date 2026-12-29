@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actorId": {
+      "type": "string"
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "$sealed": {
+              "type": "string",
+              "const": "v1"
+            },
+            "ct": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "$sealed",
+            "ct"
+          ],
+          "additionalProperties": {}
+        }
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "chat",
+        "documents",
+        "apps"
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "erased": {
+      "type": "boolean"
+    },
+    "private": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "actorId",
+    "workspace",
+    "title",
+    "createdAt"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/conversation.v1.json",
+  "title": "conversation (version 1)",
+  "description": "A conversation thread. Ordinary chat conversations are expired by retention; controlled ones are kept.",
+  "x-pin": {
+    "kind": "conversation",
+    "version": 1,
+    "owner": "actorId",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "retention-expiry",
+    "retention": "chat-or-agent-run",
+    "personalData": "content",
+    "encryptedFields": [
+      "title"
+    ]
+  }
+}

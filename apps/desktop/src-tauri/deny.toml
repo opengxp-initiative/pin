@@ -1,0 +1,46 @@
+# cargo-deny policy for the desktop app. The allow-list is the server-side one (../../../deny.toml); the
+# exceptions below are the Tauri dependencies that do not meet it, recorded so they cannot grow silently.
+# Run: cargo deny --locked --manifest-path apps/desktop/src-tauri/Cargo.toml \
+#        --config "$PWD/apps/desktop/src-tauri/deny.toml" check licenses bans sources   (Linux build; on macOS after `check`)
+# RustSec advisories for the desktop stay with `npm run audit:desktop` (shipped-target exposure gate).
+
+[graph]
+targets = ["aarch64-apple-darwin", "x86_64-apple-darwin", "x86_64-pc-windows-msvc"]
+
+[licenses]
+allow = [
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "MIT",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Zlib",
+  "Unicode-3.0",
+  "Unicode-DFS-2016",
+]
+confidence-threshold = 0.93
+exceptions = [
+  # MPL-2.0, build time only: Tauri's HTML codegen (tauri-codegen via the tauri-macros proc macro).
+  # Nothing of these crates is linked into the shipped binary.
+  { allow = ["MPL-2.0"], crate = "cssparser" },
+  { allow = ["MPL-2.0"], crate = "cssparser-macros" },
+  { allow = ["MPL-2.0"], crate = "dtoa-short" },
+  { allow = ["MPL-2.0"], crate = "selectors" },
+  # MPL-2.0, linked: tauri -> dirs -> dirs-sys -> option-ext (one small trait, used unmodified). MPL is
+  # file-level copyleft; the obligation is to keep its source available, which crates.io does.
+  { allow = ["MPL-2.0"], crate = "option-ext" },
+]
+
+[licenses.private]
+ignore = false
+
+[bans]
+wildcards = "deny"
+allow-wildcard-paths = true
+multiple-versions = "allow"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runId": {
+      "type": "string"
+    },
+    "proposalId": {
+      "type": "string"
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "executing",
+        "succeeded",
+        "uncertain",
+        "failed"
+      ]
+    },
+    "deviceId": {
+      "type": "string"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "destination": {
+      "type": "string"
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "expiresAt": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "receipt": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {}
+    },
+    "reconciledBy": {
+      "type": "string"
+    },
+    "heldBy": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "runId",
+    "proposalId",
+    "workspace",
+    "status"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/command.v1.json",
+  "title": "command (version 1)",
+  "description": "The execution of an approved proposal and its outcome: executing, succeeded, uncertain or failed.",
+  "x-pin": {
+    "kind": "command",
+    "version": 1,
+    "owner": "the proposal actor (via proposalId)",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "controlled",
+    "personalData": "pseudonymous",
+    "encryptedFields": []
+  }
+}

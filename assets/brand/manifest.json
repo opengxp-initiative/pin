@@ -1,0 +1,3946 @@
+{
+  "status": "ready-for-integration",
+  "schema": 1,
+  "root": "assets/brand",
+  "selected_symbols": {
+    "opengxp": "strata",
+    "pin": "needle",
+    "jig": "cradle"
+  },
+  "assets": [
+    {
+      "path": ".DS_Store",
+      "bytes": 6148,
+      "sha256": "6949bc4ade0f958e7ab188e2351d72e7f952a8627b4f9c0059f64cff4f733da3",
+      "format": ""
+    },
+    {
+      "path": "NOTICE.md",
+      "bytes": 2016,
+      "sha256": "1cd6abadda52b3921925ea55efc2c492ef9af763bd7471443747ffdbbaf6aa49",
+      "format": "md"
+    },
+    {
+      "path": "fonts/Archivo-OFL.txt",
+      "bytes": 4387,
+      "sha256": "1778201b7bd33e8c08a2eda32a4ad2f69bc38ced9731b01cc3fc47f268c8ef3c",
+      "format": "txt"
+    },
+    {
+      "path": "fonts/Archivo-Variable.ttf",
+      "bytes": 658596,
+      "sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+      "format": "ttf"
+    },
+    {
+      "path": "fonts/OFL.txt",
+      "bytes": 4485,
+      "sha256": "f9e57d28452ab6162c7fc0d248b5a5e81bf64676a6950d56b2e137c1253f79e8",
+      "format": "txt"
+    },
+    {
+      "path": "fonts/SourceSans3-Variable.ttf",
+      "bytes": 642476,
+      "sha256": "800f5dca8b08b34304d233fc5f97446d479e8f56c4de58fcefa7eb431b4de36c",
+      "format": "ttf"
+    },
+    {
+      "path": "halftone/01-strata-logo-dark-coarse-2048.png",
+      "bytes": 61702,
+      "sha256": "67e5660f7e7a3c780d4e2c7bb4cedd2d8b4071c1c83465b31b3e6a5f7f1717ae",
+      "format": "png",
+      "status": "selected-source",
+      "dimensions": [
+        2048,
+        384
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/01-strata-logo-dark-coarse.svg",
+      "bytes": 7236,
+      "sha256": "fadf565e04e5464418c30555664d8fd5fc6410f19f4cc284516b797c5612a092",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/01-strata-logo-dark-fine-2048.png",
+      "bytes": 66060,
+      "sha256": "73b493d82e84e3bf98a1ef9093ae70af1023203800002f2ed090a294201104f0",
+      "format": "png",
+      "status": "selected-source",
+      "dimensions": [
+        2048,
+        384
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/01-strata-logo-dark-fine.svg",
+      "bytes": 7236,
+      "sha256": "215544c354e4095441c454040c38d8ea182150f1e90468a513266356c3aa26e1",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/01-strata-logo-light-coarse-2048.png",
+      "bytes": 60531,
+      "sha256": "3427dd66e69a06b1685ff37f8a681ae7a79d5b4eb10a33626c04aab5db5840b7",
+      "format": "png",
+      "status": "selected-source",
+      "dimensions": [
+        2048,
+        384
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/01-strata-logo-light-coarse.svg",
+      "bytes": 7237,
+      "sha256": "7a4a72cad84f3ea7d51c41ba4d742572747082f7981e9dd553bafbe859e8bed2",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/01-strata-logo-light-fine-2048.png",
+      "bytes": 64363,
+      "sha256": "7aa2e576817c73e3d1cd335cfdd7b70f57c2e37aedc02c523a186051171e6108",
+      "format": "png",
+      "status": "selected-source",
+      "dimensions": [
+        2048,
+        384
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/01-strata-logo-light-fine.svg",
+      "bytes": 7237,
+      "sha256": "ecd5e9ff7f30c055c9110afb8f951c4e6e3dd45ee90c14817ff1f27a2551c318",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/01-strata-logo-mono-black-coarse.svg",
+      "bytes": 7242,
+      "sha256": "7c6b7316990e58aaba190cd84f2969aa1411219ce6d6b9750745d1e798d201da",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/01-strata-logo-mono-black-fine.svg",
+      "bytes": 7242,
+      "sha256": "d3e0db93643bc4d7e50b11995144d2ee8b19d7239a15eb6318861bbd375b360a",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/01-strata-logo-mono-white-coarse.svg",
+      "bytes": 7242,
+      "sha256": "db005257a9b6963ec3e88a6949c25604c5db1a9f7af1a9e007f96a5fcd727ad9",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/01-strata-logo-mono-white-fine.svg",
+      "bytes": 7242,
+      "sha256": "ffe4af9cdd453d196ea8d1c9c4d26c70bc938007626b3f1ec368e08af2443fe5",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/01-strata-mark-256.png",
+      "bytes": 4570,
+      "sha256": "64017d5b4f81e2a39409112c3cee21032df03aed5a8c909a678dcd4492e69169",
+      "format": "png",
+      "status": "selected-source",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/01-strata-mark-32.png",
+      "bytes": 992,
+      "sha256": "6f7823ca29fd0be67b7712c45fd112a358bbec3a94b6d881a5ae050fc6c45484",
+      "format": "png",
+      "status": "selected-source",
+      "dimensions": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/01-strata-mark-48.png",
+      "bytes": 1275,
+      "sha256": "84307515113484cbbe1762cf19aa5c7d3ac70be40ceafe8a558ff691112a36b4",
+      "format": "png",
+      "status": "selected-source",
+      "dimensions": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/01-strata-mark-64.png",
+      "bytes": 1664,
+      "sha256": "a03dad7dc5a044cf8f89f8544ab3befad0f8c52d2f8a03d7a0ac72b3020d0c12",
+      "format": "png",
+      "status": "selected-source",
+      "dimensions": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/01-strata-mark-dark-coarse-1024.png",
+      "bytes": 28099,
+      "sha256": "417c680ad73e05b62222e911754b0ef700fd92c54b0b1eaed25462ed14deb8bb",
+      "format": "png",
+      "status": "selected-source",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/01-strata-mark-dark-coarse.svg",
+      "bytes": 681,
+      "sha256": "039fa4591741eeb37e340f67d741cf3ddd2b942cfb5c0b4b3c0aa16372a0f3cb",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/01-strata-mark-dark-fine-1024.png",
+      "bytes": 30571,
+      "sha256": "46a02cab7fc6cf13521108a1402bd3bfc4c881973bc63d6cab7d938335df769a",
+      "format": "png",
+      "status": "selected-source",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/01-strata-mark-dark-fine.svg",
+      "bytes": 681,
+      "sha256": "b5dc0a1a864b1c2c9f0ffec19c6751982facc7dc5d98783a02f5bb5322b24036",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/01-strata-mark-light-coarse-1024.png",
+      "bytes": 28253,
+      "sha256": "427f01cb3f3e8b5b23d508018fbd3dd3a3a247993d295796b674db7bf784b521",
+      "format": "png",
+      "status": "selected-source",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/01-strata-mark-light-coarse.svg",
+      "bytes": 682,
+      "sha256": "fa56c36a002200343687b63c869a07b8f8829c65fb481ec1a436ad89915078c8",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/01-strata-mark-light-fine-1024.png",
+      "bytes": 30579,
+      "sha256": "e1cf45553f81e24d5d64e5372afadeb43d17fe467e2a177a3697a7754224776c",
+      "format": "png",
+      "status": "selected-source",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/01-strata-mark-light-fine.svg",
+      "bytes": 682,
+      "sha256": "4fb67f1bbaec5310fd5ef91f773e78f47eae479e6c3cdc034f0d2f53293e2938",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/01-strata-mark-mono-black-coarse.svg",
+      "bytes": 687,
+      "sha256": "9dc25358cad6d61ed5c0ff1770c8a22f065835ed9960175278f5fe59844103bf",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/01-strata-mark-mono-black-fine.svg",
+      "bytes": 687,
+      "sha256": "389d29867719338abd0409ccee5d93d84b4fe10393017892b0f29be86efeabb3",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/01-strata-mark-mono-white-coarse.svg",
+      "bytes": 687,
+      "sha256": "abf6647d8df8a9d236351b7584af41a23d574270a43a7dc5030b439de94a9f2c",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/01-strata-mark-mono-white-fine.svg",
+      "bytes": 687,
+      "sha256": "85f9e624ac42c096dfd618e25eecfe8edf946f0c4535485596969d5898563900",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/02-overprint-logo-dark-coarse.svg",
+      "bytes": 13086,
+      "sha256": "47363d95a1eeb7d1f191cc9ee31df51abcef1179f5fd311acaeac92d24ed5503",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/02-overprint-logo-dark-fine.svg",
+      "bytes": 13086,
+      "sha256": "e094ad138185ffa0af84af0d78eadda355664fa2999b18a249b60a17d7b69d66",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/02-overprint-logo-light-coarse.svg",
+      "bytes": 13087,
+      "sha256": "dd6990af204a0ad784fef0dac84f4c30038afacf8cf36c9acb45454c6f648cd3",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/02-overprint-logo-light-fine.svg",
+      "bytes": 13085,
+      "sha256": "72b75e93f8040102c40652cdfc1cb231360195bbe6ceac899ee2d7128ca589b8",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/02-overprint-logo-mono-black-coarse.svg",
+      "bytes": 13092,
+      "sha256": "77e627384ec1c7148b6f76caba03a30755ad3416d9364e2711a2a8c952320c62",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/02-overprint-logo-mono-black-fine.svg",
+      "bytes": 13092,
+      "sha256": "fefa9ce4cdd87e8841fac360d09a662d123cd5295b2b4c40aba6a9c1d67d2300",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/02-overprint-logo-mono-white-coarse.svg",
+      "bytes": 13092,
+      "sha256": "fcf736e55788700b44042a0328d68c793f5792f2cff2ed078245daf5aba4836e",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/02-overprint-logo-mono-white-fine.svg",
+      "bytes": 13092,
+      "sha256": "2aee8ac4195ecc00f48c1bcbc1e51f0bc32d9646a373055cc16ebc5ef350a9e2",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/02-overprint-mark-256.png",
+      "bytes": 7362,
+      "sha256": "90c57965aac52755d3871ab0a3823c703367079ec3991b79ac2dcd9906c43cf2",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/02-overprint-mark-32.png",
+      "bytes": 1061,
+      "sha256": "d818773445712893399010fb78cf7142f904fa172997c1f26209a4ca52c37cf4",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/02-overprint-mark-48.png",
+      "bytes": 1445,
+      "sha256": "f05b65489a473e29c429edee75e9be5d3ff9b5542812e968c2550e75298ffab6",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/02-overprint-mark-64.png",
+      "bytes": 1910,
+      "sha256": "1d835cb376eae944cb97216ac7746294fad2514fd7e325c6b0b95f6c4bb64a37",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/02-overprint-mark-dark-coarse.svg",
+      "bytes": 6531,
+      "sha256": "edf24a782f897ff7125a21a972a5fd1cbe04d10e43f3a027756e40294ba6d939",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/02-overprint-mark-dark-fine.svg",
+      "bytes": 6531,
+      "sha256": "30b90251991a37042f9aecc9aef1ff1aefee2625eaa05eaf481f3d0fe7f79cab",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/02-overprint-mark-light-coarse.svg",
+      "bytes": 6532,
+      "sha256": "e9db839031436de219898906aef5e3dafa3ce87d5f8c66f1b42176040a336a4a",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/02-overprint-mark-light-fine.svg",
+      "bytes": 6530,
+      "sha256": "e8bcffed7c0149384b7283b8a24126138885dd9814779e5a2865ea5ae4fb20bd",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/02-overprint-mark-mono-black-coarse.svg",
+      "bytes": 6537,
+      "sha256": "684a88b2bf164b1d33bb04d23eb3e9a4d39ab71e07787fe5c8cf94a513f704d7",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/02-overprint-mark-mono-black-fine.svg",
+      "bytes": 6537,
+      "sha256": "8e18486d39aa7ccef66b13891825c03fec6982aacd17739aadfeeeb99da083c6",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/02-overprint-mark-mono-white-coarse.svg",
+      "bytes": 6537,
+      "sha256": "a4ab4e40e9e8343ef1e707902beb2d24a7458977d935ea7a40f687b4112569d3",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/02-overprint-mark-mono-white-fine.svg",
+      "bytes": 6537,
+      "sha256": "8db62007376643fc8e8c74d0024898a03965762444896231b6fec2c86d84d338",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/03-aperture-logo-dark-coarse.svg",
+      "bytes": 7466,
+      "sha256": "83883149be5216024c83d33caae0e354a5bc8352e88233e4aed7184bfc0ff6a0",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/03-aperture-logo-dark-fine.svg",
+      "bytes": 7466,
+      "sha256": "4f111fad1b71c91dd1d97947c78824c5b3bbe83be8a17026705c5a3427d7acc0",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/03-aperture-logo-light-coarse.svg",
+      "bytes": 7467,
+      "sha256": "5c672efc73ca7771adffafe29289ff72fdfbe8827392d883ae168fc4b61dd028",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/03-aperture-logo-light-fine.svg",
+      "bytes": 7467,
+      "sha256": "e1f0e404603e5b4ba6a5da948a8978962c0cb070f9ffba5eb2beb0be5b6cc1fe",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/03-aperture-logo-mono-black-coarse.svg",
+      "bytes": 7472,
+      "sha256": "3b8c2057e7ba546211de3235699219755e5d3752e63244fdfe79ededd5f83a14",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/03-aperture-logo-mono-black-fine.svg",
+      "bytes": 7472,
+      "sha256": "d48decc548116678371697bb27d7ade1857dfd7b46305ee2efbb7f4bf18d033d",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/03-aperture-logo-mono-white-coarse.svg",
+      "bytes": 7472,
+      "sha256": "251f4733c183bd1439669b07a39c068a26108573b096986548151ce0ef81930f",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/03-aperture-logo-mono-white-fine.svg",
+      "bytes": 7472,
+      "sha256": "04c7ae353d650cef187ce995ff525ec0051a60541f43061f5ec8a1bcf0440cda",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/03-aperture-mark-256.png",
+      "bytes": 8880,
+      "sha256": "769254edba357536d7e738f783ea666a42625ec97f7a3209882e4a7e6d238aa3",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/03-aperture-mark-32.png",
+      "bytes": 1166,
+      "sha256": "c2e6e4d242e8d18e758aa26e798f077b0cc1e681906b883b7322a283b807e3ce",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/03-aperture-mark-48.png",
+      "bytes": 1776,
+      "sha256": "8a97c811197f8c7d52672430a4c40dc5ba4011f77a100846b398a40d3148c6a4",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/03-aperture-mark-64.png",
+      "bytes": 2258,
+      "sha256": "062340afdc9a3c138af81932d0809d3bf14faf7daf2d3de85f8119b6dbad74d4",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/03-aperture-mark-dark-coarse.svg",
+      "bytes": 911,
+      "sha256": "a26556abb77177184c2c8fb763f5b48261918714ef8270ab7171bb78647b6235",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/03-aperture-mark-dark-fine.svg",
+      "bytes": 911,
+      "sha256": "5f27359f02332020da84538c71fdeb02e29309a1d6bedce35a8295fc3ce03995",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/03-aperture-mark-light-coarse.svg",
+      "bytes": 912,
+      "sha256": "fb63a943ad7ab3db615ba454808b61c2fc6721a47f394d5aa818ec6280ce58f4",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/03-aperture-mark-light-fine.svg",
+      "bytes": 912,
+      "sha256": "d870995109681d4e865dd4e1f73dc433621d2a08a88734623ab469d80ff75c7d",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/03-aperture-mark-mono-black-coarse.svg",
+      "bytes": 917,
+      "sha256": "ccbcd4747706b7cd399cce05db2b1b1f32dba18787fb19d1f4abce2c1cdba713",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/03-aperture-mark-mono-black-fine.svg",
+      "bytes": 917,
+      "sha256": "2556fd3032e588556e4537e9c679998f94acd5849abd2ce26e3b8864fe497a48",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/03-aperture-mark-mono-white-coarse.svg",
+      "bytes": 917,
+      "sha256": "c2153a39220d60a4cd0ed8fc4eae475d3c20c268d815b7b697c4460b2175a931",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/03-aperture-mark-mono-white-fine.svg",
+      "bytes": 917,
+      "sha256": "9689c32b945ffcdb5ab3dbe4f8c3d48c481b0c14b7f539fadd20e619b9891823",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/04-weave-logo-dark-coarse.svg",
+      "bytes": 7536,
+      "sha256": "5529b811683cfcd3ecc631cffe62d06a6f59f0a3ab3f9df8d6f20162e9bf342f",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/04-weave-logo-dark-fine.svg",
+      "bytes": 7536,
+      "sha256": "7f9fee37ab69889acb74ec4e18e1b7dd90be1a1b59909d6b3075c31fa736e0dc",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/04-weave-logo-light-coarse.svg",
+      "bytes": 7537,
+      "sha256": "9e1a1b39caeb43844cc346c962369df696da07474461d447ccf566783d6c8b98",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/04-weave-logo-light-fine.svg",
+      "bytes": 7537,
+      "sha256": "afabf99b7f607fe399fee1bfde42df50effa650e510b5e42a44bfa3a49feba6b",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/04-weave-logo-mono-black-coarse.svg",
+      "bytes": 7542,
+      "sha256": "2b00b1f94166797bfa53e3b73b4a7c5eb2f2deed582a6ff2fc0710746b372a94",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/04-weave-logo-mono-black-fine.svg",
+      "bytes": 7542,
+      "sha256": "7a331ce77f780711cb9b2695a54853f3ae96ace5fac497c9afd15b1cee344546",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/04-weave-logo-mono-white-coarse.svg",
+      "bytes": 7542,
+      "sha256": "804f71c15fa7d7dd39241e42ee3d353a76b2df444031f7380d1bb762e77bd174",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/04-weave-logo-mono-white-fine.svg",
+      "bytes": 7542,
+      "sha256": "8ca395cbd12a572eea57f90220b589979efa9b0e59afd84ed60ffc614ab2f8da",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/04-weave-mark-256.png",
+      "bytes": 18345,
+      "sha256": "aae4d0a84781cede318c848ef1d786c54d6fd80b8c78a9d14df01b1002003db5",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/04-weave-mark-32.png",
+      "bytes": 1090,
+      "sha256": "245df6a253d091aa56d10b2863812ac3fc1b9dd3e7534010f0a8fac0d4b9d463",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/04-weave-mark-48.png",
+      "bytes": 1676,
+      "sha256": "188a1ce393f51f22822e4c29610d5f8d9232a036a47ae1e4e5233d59bcf89521",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/04-weave-mark-64.png",
+      "bytes": 2330,
+      "sha256": "c298333a422884670b0ed067806d469167e8d8ea9c70e5df97fc8ccf86bb5832",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/04-weave-mark-dark-coarse.svg",
+      "bytes": 981,
+      "sha256": "664533552d0cff84488520fcd26785d13e5b243f9cf89d103b09879d05d8e8af",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/04-weave-mark-dark-fine.svg",
+      "bytes": 981,
+      "sha256": "eb094c24fbc689a33c99f5aa1f14022fbeac56580d2117d99b324db15c4f047f",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/04-weave-mark-light-coarse.svg",
+      "bytes": 982,
+      "sha256": "7901aa7ceb929fc521cee82c5f6c7397c3afad605a7ae5ae9d74409d5a6810de",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/04-weave-mark-light-fine.svg",
+      "bytes": 982,
+      "sha256": "dbc236fb9a420c181b9ec92cb3ca3fb58143558ecce2b0dca89067661d31852c",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/04-weave-mark-mono-black-coarse.svg",
+      "bytes": 987,
+      "sha256": "4b2b9539dc07716e81a9b7086330349bb75a6a058c5332c1678b1f1002ddc9aa",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/04-weave-mark-mono-black-fine.svg",
+      "bytes": 987,
+      "sha256": "ebf88c20f7bb7d0be0e6d1a3f92b7497638efda068ebbbf3c3bf97dc0637a5c7",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/04-weave-mark-mono-white-coarse.svg",
+      "bytes": 987,
+      "sha256": "2d91ee35421b594be9301b338ccc40eb5f57eb8cc23363340d93ea7d018236a7",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/04-weave-mark-mono-white-fine.svg",
+      "bytes": 987,
+      "sha256": "e8587125f06c3e5df1c83553e299bfacc704a258dfe66e14f2a2089689990829",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/05-beacon-logo-dark-coarse.svg",
+      "bytes": 7340,
+      "sha256": "632e78fcfa2ca693b2434ee293209db32bc76f7d25047138aa61a17615be5c66",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/05-beacon-logo-dark-fine.svg",
+      "bytes": 7340,
+      "sha256": "a6620f6ae42b9ef829fc4142cf1be177c9ee49978c91dabe1a92be2e3f4a013a",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/05-beacon-logo-light-coarse.svg",
+      "bytes": 7341,
+      "sha256": "ad32642f2fe13612adbdebd0ba04526ce6e2f5acbfe9d73e4d5294f9d6bd793e",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/05-beacon-logo-light-fine.svg",
+      "bytes": 7341,
+      "sha256": "2eb309070d8877a9bf6cd8d2ebc2c9c8b8126c4faa0616418413f02be234d494",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/05-beacon-logo-mono-black-coarse.svg",
+      "bytes": 7346,
+      "sha256": "11d7b63977e87e1a205f8eb6b88a13a9ec7f174be4f50d2cf2a453012b714d50",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/05-beacon-logo-mono-black-fine.svg",
+      "bytes": 7346,
+      "sha256": "77c85dba97dc12231eaf38012eb35531a74bf233fd71ec36d04245bd375f8958",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/05-beacon-logo-mono-white-coarse.svg",
+      "bytes": 7346,
+      "sha256": "e03c3a019f1d2c426151e9d72acddfcd0e68954b2c8a84de688b5d94d793b36d",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/05-beacon-logo-mono-white-fine.svg",
+      "bytes": 7346,
+      "sha256": "19dc9a700578d648ce291a1f60a4fc2bfe2549a24f31b0035b648f9810058242",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/05-beacon-mark-256.png",
+      "bytes": 5966,
+      "sha256": "cf422e5d127c14aebd11482c7a4dada992d3e02c239d550c4ceb938e892d2ef0",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/05-beacon-mark-32.png",
+      "bytes": 948,
+      "sha256": "b19745fba74a1a381af43ed6f579d198442fca125631d670af87993bef2145f5",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/05-beacon-mark-48.png",
+      "bytes": 1242,
+      "sha256": "a27d129ecba5918fb5a064a7e952462b40f7239c8dbc6eb6207364762e17f0b8",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/05-beacon-mark-64.png",
+      "bytes": 1628,
+      "sha256": "972ceb69baeaa02604fd3002b8b1a644210259a72d948843ddcb35a1a28bbe6b",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/05-beacon-mark-dark-coarse.svg",
+      "bytes": 785,
+      "sha256": "cda6f5da693fe20b21e62dc9aa6672e70049073a3e12bb710e202ccd0eca1b21",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/05-beacon-mark-dark-fine.svg",
+      "bytes": 785,
+      "sha256": "79a440b9627dff7aaf59322b469276c05745ab930dc3f842b06d0ff4018cc52f",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/05-beacon-mark-light-coarse.svg",
+      "bytes": 786,
+      "sha256": "8d8c3822233980ef4b694f05ddf5263dbeb5402edf20786f80f1aeb5b0858731",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/05-beacon-mark-light-fine.svg",
+      "bytes": 786,
+      "sha256": "a0b40a36f1211d54ec7f86c581f5adc975fb5b8202366728f29603bb212abd0c",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/05-beacon-mark-mono-black-coarse.svg",
+      "bytes": 791,
+      "sha256": "f07aeac37a194c7f9dce121aa980dec55c7220e64ef4d5ccee7ff469198a8684",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/05-beacon-mark-mono-black-fine.svg",
+      "bytes": 791,
+      "sha256": "8367841899f858cc695d03d4a620db5e3089586b81158ae1b3b90a5367bf87d3",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/05-beacon-mark-mono-white-coarse.svg",
+      "bytes": 791,
+      "sha256": "fd900f21bcfd7e16873102a7e7be07df2f893d40c2ade570d75b0126d69b3a03",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/05-beacon-mark-mono-white-fine.svg",
+      "bytes": 791,
+      "sha256": "653bce7e4c5ea6b94206f3ead9eb6a2653bfb100f666a70557f1b932d6f39798",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/06-gxp-layers-logo-dark-coarse-2048.png",
+      "bytes": 57712,
+      "sha256": "8324327e3e999facdecdf6c835a92db070cdaf39f568109d9a6c01100eebc199",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        2048,
+        384
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/06-gxp-layers-logo-dark-coarse.svg",
+      "bytes": 10371,
+      "sha256": "2086f061c4376763d38622d2a5c546f655a5bffccdb1aca8bb5e3ec3ab983a99",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/06-gxp-layers-logo-dark-fine-2048.png",
+      "bytes": 62380,
+      "sha256": "72c052d1e3c80339d61a95cf049d5fa495a3743ad364a6bbcc9951d0cf9579f2",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        2048,
+        384
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/06-gxp-layers-logo-dark-fine.svg",
+      "bytes": 10371,
+      "sha256": "72127c1385b9f2d9556bc55c1958344bf6811a27280bdb2bf1b8da8dd0d97718",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/06-gxp-layers-logo-light-coarse-2048.png",
+      "bytes": 56780,
+      "sha256": "b6df96892194221d590c11abe90a8cb214905e45ee40464c9e53b90f4910b49f",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        2048,
+        384
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/06-gxp-layers-logo-light-coarse.svg",
+      "bytes": 10372,
+      "sha256": "bef3f191a3d6fb9fdbf9eea686f0c21a27c871f68bf381264ac4ad1f56f90336",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/06-gxp-layers-logo-light-fine-2048.png",
+      "bytes": 60395,
+      "sha256": "790baf0b7ddf492ff2690a1e00b28a01568f07478851c7c67f0b333b638a5d73",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        2048,
+        384
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/06-gxp-layers-logo-light-fine.svg",
+      "bytes": 10372,
+      "sha256": "15d5c1a56a3a8daafe56510e391f0dd17e88b68172ac69b028e6ea4bea6c838c",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/06-gxp-layers-logo-mono-black-coarse.svg",
+      "bytes": 10377,
+      "sha256": "b5f0938a82ecb7ba2b087c11737e3158904cd31694887fb64ba0377784d030d1",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/06-gxp-layers-logo-mono-black-fine.svg",
+      "bytes": 10377,
+      "sha256": "312bda661b40b7b5aaad455731e178becd32ee974e69585306fcab1afbf819bd",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/06-gxp-layers-logo-mono-white-coarse.svg",
+      "bytes": 10377,
+      "sha256": "e551a0f558000510ae35f3f90b5be1ed07023775aed0395b74f4c2b35504de5e",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/06-gxp-layers-logo-mono-white-fine.svg",
+      "bytes": 10377,
+      "sha256": "238428f729e211a4f5839277c2936d77e0aecf582cf8c0d2c529540b6acdb3b4",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 683 128"
+    },
+    {
+      "path": "halftone/06-gxp-layers-mark-256.png",
+      "bytes": 7168,
+      "sha256": "ccb4a522ff03ce3633ade91d1a6cfc16ff63d54a39e8a7a10e9060e4144b0d08",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/06-gxp-layers-mark-32.png",
+      "bytes": 1015,
+      "sha256": "915a59ee571411abeb4454b4869de0c4d7e4f83d4f0ae1166b1b7f0b8e231e36",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/06-gxp-layers-mark-48.png",
+      "bytes": 1411,
+      "sha256": "db0463495b86467e19e7a1339ee5ea53e9ca0be4af44c051b99ac7d216c9f726",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/06-gxp-layers-mark-64.png",
+      "bytes": 1807,
+      "sha256": "effd735306f9ef5d6602c15dc0f332da79eda1d34f5116c3fdf3dabcee50a2d4",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/06-gxp-layers-mark-dark-coarse-1024.png",
+      "bytes": 42052,
+      "sha256": "ba6002c70b7e872d6b71c2c8872870f8e9971b1f02cb4a804232f0a8935093c0",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/06-gxp-layers-mark-dark-coarse.svg",
+      "bytes": 3816,
+      "sha256": "9b3320c483e90805a58841bcf9c156a834a52c69a177490a24a7bc13c9f8179e",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/06-gxp-layers-mark-dark-fine-1024.png",
+      "bytes": 43146,
+      "sha256": "cadc431cac7adbad124c2a44fb714b7f06911939c841723b1a0a5d7d84f1d2d9",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/06-gxp-layers-mark-dark-fine.svg",
+      "bytes": 3816,
+      "sha256": "9478e05a9ad1eff5d08956ca71c77eab368f447c74736426ddb90c2ab8ee07c6",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/06-gxp-layers-mark-light-coarse-1024.png",
+      "bytes": 42070,
+      "sha256": "5cdf07f7c04b40b5cf798571c4818e862b289a0d3fb350931b903ed51024f34b",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/06-gxp-layers-mark-light-coarse.svg",
+      "bytes": 3817,
+      "sha256": "f02afb3c891cec685485e66072af9734108fd69336342035b746d831b0a85dde",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/06-gxp-layers-mark-light-fine-1024.png",
+      "bytes": 43065,
+      "sha256": "4a67597b9821f5f8aae02403edaaf5c27e0ab7d2da5d288adb25bb32c5989524",
+      "format": "png",
+      "status": "exploratory-alternative",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "halftone/06-gxp-layers-mark-light-fine.svg",
+      "bytes": 3817,
+      "sha256": "0c71455338a59ec09c204660b22e7315dd3fbc28ad1b654dc6b1fa905d5aa94c",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/06-gxp-layers-mark-mono-black-coarse.svg",
+      "bytes": 3822,
+      "sha256": "53f77c02ad7b622a748dc6534ac8a26a7d17cd975a87b1532384f5c20e1f1142",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/06-gxp-layers-mark-mono-black-fine.svg",
+      "bytes": 3822,
+      "sha256": "6b5068ff79a07a0c0e30164b19b9e64b24da5b30009e047a8bb4255f2397e378",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/06-gxp-layers-mark-mono-white-coarse.svg",
+      "bytes": 3822,
+      "sha256": "eee7b77d039cb994082352b608e741828663926ba63cd83d3b185218bcbf6ba4",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/06-gxp-layers-mark-mono-white-fine.svg",
+      "bytes": 3822,
+      "sha256": "e7b74e80f38e39b0e9867a7e630cc1aa1c8df0af06fc649bbf84e0368926e313",
+      "format": "svg",
+      "status": "exploratory-alternative",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "halftone/strata-png.zip",
+      "bytes": 330284,
+      "sha256": "1e40d04e262170344de9ceeaed08ec3f2987f33a67e555c2c64e17986a219474",
+      "format": "zip",
+      "status": "selected-source"
+    },
+    {
+      "path": "icons/apple-touch-icon.png",
+      "bytes": 1686,
+      "sha256": "00403ec8a4b5d7beaf4bd338c473ee5d896c5970551e4c56653b44fbabbaff54",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        180,
+        180
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "icons/favicon-16.png",
+      "bytes": 258,
+      "sha256": "f2dee7af28e7503d02228d16c55735ad911e9c8e94b0fba2d24456dfd9a1e4ea",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/favicon-32.png",
+      "bytes": 510,
+      "sha256": "25da72db1d7f188d60f615c3536351cd89ae55d70f70c5e4c7062105af6b2a14",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/favicon-48.png",
+      "bytes": 712,
+      "sha256": "9a5f39e142b179db52dbe726bbcb8c35701ab97306824fa1378f37138bca9190",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/favicon-64.png",
+      "bytes": 934,
+      "sha256": "61578a0920d26f3618dc8af69715fa191c87058083032717e62b159a7d2ed762",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/favicon.ico",
+      "bytes": 2989,
+      "sha256": "b2e2b198d04bb02677ac8ddf9ef97a0b53718ff2b5a1f2ff2f85be4edfb78a38",
+      "format": "ico",
+      "status": "production",
+      "frames": [
+        [
+          16,
+          16
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          64,
+          64
+        ]
+      ]
+    },
+    {
+      "path": "icons/favicon.svg",
+      "bytes": 374,
+      "sha256": "13da378d39bdaf8c6e5412b9a8cec148152f8b6d5a5097a142416150b0f9d0f9",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 16 16"
+    },
+    {
+      "path": "icons/jig-compact-dark.svg",
+      "bytes": 304,
+      "sha256": "96f32ba7588119697000d199173059d1e440ac039fafaa9dc0474c2e3fe9c269",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 24 24"
+    },
+    {
+      "path": "icons/jig-compact.svg",
+      "bytes": 298,
+      "sha256": "fea4730362e9ccdafa01984773aac215ef8cf8b9215832e27b0f98d09d5e8081",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 24 24"
+    },
+    {
+      "path": "icons/jig-mark-dark-256.png",
+      "bytes": 2079,
+      "sha256": "195abb1c773bee31f66019b8ae0910a58e7ca3050b0697b5d939a25f6c5a7f32",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/jig-mark-light-256.png",
+      "bytes": 2072,
+      "sha256": "2da5c981fedebf35ad65ff22441afe042d809d26d8b7d7fef58c704a64cd9452",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/jig-small-dark.svg",
+      "bytes": 278,
+      "sha256": "5467f8d759043ef227b5afc675758c42852cab0a6863256afc6e67d68c84b6cb",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 16 16"
+    },
+    {
+      "path": "icons/jig-small.svg",
+      "bytes": 272,
+      "sha256": "30c1fb22ab760a6d3ac981eb25cda94997f1e05adf46abdeb9e7f80ef00dfa51",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 16 16"
+    },
+    {
+      "path": "icons/opengxp-compact-dark.png",
+      "bytes": 991,
+      "sha256": "ff07d9938d89cb48f22eea96165e35694736755dc6f7df6da4ad9fd02428ad07",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/opengxp-compact-dark.svg",
+      "bytes": 689,
+      "sha256": "7ab8982918cc42db0753a34198207600fea39b43fe5c8ca85179ad5ce735c939",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 32 32"
+    },
+    {
+      "path": "icons/opengxp-compact-light.png",
+      "bytes": 987,
+      "sha256": "a1941d3adc9b827930d6b6be54f7c36e1b588311960a80b17bc267a902e3422b",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/opengxp-compact-light.svg",
+      "bytes": 690,
+      "sha256": "769d89bf08ddeb1cf6d2ac21f7b1a060a301e61e076ac1cb05e5daebfc645c67",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 32 32"
+    },
+    {
+      "path": "icons/opengxp-compact-mono-black.png",
+      "bytes": 520,
+      "sha256": "ddadbd8e704348b693c3801085370f4c88c67092288195f2809c3298ccd150b5",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/opengxp-compact-mono-black.svg",
+      "bytes": 695,
+      "sha256": "4cbb90ec3085ec86f3d2ed06304f74332306fdfa14dee6aaeeefcd3344827443",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 32 32"
+    },
+    {
+      "path": "icons/opengxp-compact-mono-white.png",
+      "bytes": 525,
+      "sha256": "b84c6caa9b2c37188fa518c8613f1a2a0ad4e6d094e1bdc381eae97d252949de",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/opengxp-compact-mono-white.svg",
+      "bytes": 695,
+      "sha256": "6f5928625ee0f86404580661e7b13d1aee69fbf797588ce3926ba53c08637eed",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 32 32"
+    },
+    {
+      "path": "icons/opengxp-mark-dark-256.png",
+      "bytes": 4604,
+      "sha256": "2c417aa2bd3f123b980bad4301f351b2efa0c92b34f56264f7a6e6338768bb26",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/opengxp-mark-light-256.png",
+      "bytes": 4570,
+      "sha256": "64017d5b4f81e2a39409112c3cee21032df03aed5a8c909a678dcd4492e69169",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/opengxp-small-dark.png",
+      "bytes": 353,
+      "sha256": "5b1ace23ba04f036b14cebedccfd8f0db6990d698341368a276a910e19d51e83",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/opengxp-small-dark.svg",
+      "bytes": 1137,
+      "sha256": "93afa058fc526660b99bad73e417aff176dd450f9e7c9a4bf17c0717fcf4d980",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 16 16"
+    },
+    {
+      "path": "icons/opengxp-small-light.png",
+      "bytes": 355,
+      "sha256": "08f73d417345ec220d03cbaddfc61ff13b4798ddbdfc091bff840cff6d82be3e",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/opengxp-small-light.svg",
+      "bytes": 1138,
+      "sha256": "67dd04f5b92747101dd0c9767652cd3b7d8fd1f35f2bc20bfab5761e89dd28f1",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 16 16"
+    },
+    {
+      "path": "icons/opengxp-small-mono-black.png",
+      "bytes": 235,
+      "sha256": "3ed10c37671b6301f89b7ab9b6577688d04fe633d3d4bab465b34fde94c566ed",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/opengxp-small-mono-black.svg",
+      "bytes": 1143,
+      "sha256": "4d820b437a943904bd75cb48b05508a21f62763baed74e883a0c441ab271171e",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 16 16"
+    },
+    {
+      "path": "icons/opengxp-small-mono-white.png",
+      "bytes": 232,
+      "sha256": "cf2f0f184b493b7a5ec026e7f68a011964a5f6fb3be825d46c63e757ff129499",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/opengxp-small-mono-white.svg",
+      "bytes": 1143,
+      "sha256": "24f88358adfed2cbdb47b6af2d77be42bd7a354c63d39ac5fab24f6b3f1af3ed",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 16 16"
+    },
+    {
+      "path": "icons/pin-app-1024.png",
+      "bytes": 28337,
+      "sha256": "c764375f5285735fe980700e79d46b5ac515d42feeb1c0f7a498415a86bfd62c",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/pin-app-128.png",
+      "bytes": 1627,
+      "sha256": "e68a9ac65afd8c96853b3c65a21f347c04e6cadda2d003c9d3d05c827b973a9a",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/pin-app-16.png",
+      "bytes": 294,
+      "sha256": "4c2067c9abc385f49f08b9951d5a47d8c3922801c9e886007a9678e864a693e0",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/pin-app-24.png",
+      "bytes": 391,
+      "sha256": "5fc7fe2fa27fe14dffd6d8ceec2ff886875251c543be51d978df5042f40fdaa0",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/pin-app-256.png",
+      "bytes": 3896,
+      "sha256": "832de0b1a81d7c7f9efcad2fea2082dd9ebd57e4c670ae4ca8b84211000c8067",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/pin-app-32.png",
+      "bytes": 476,
+      "sha256": "fe4a1702f1b0b49271ef3571f41b73a805530383aa3cc80eb3b47f6b16c49875",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/pin-app-48.png",
+      "bytes": 666,
+      "sha256": "3fc0a756038538cee560659fd42a38dd7110aafe124686cc4a5d97b2f71742d2",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/pin-app-512.png",
+      "bytes": 9811,
+      "sha256": "71bee2b15ebf05d1df580cc6623a63f5e7dfe861f351bdd89b9cb9e9da99f978",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/pin-app-64.png",
+      "bytes": 795,
+      "sha256": "6e653092082ca2e8590c03f013291368aa5032eb7baf898a9bb68fbae7e34931",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/pin-app-icon.icns",
+      "bytes": 60310,
+      "sha256": "fd59f1f787f38e088b0d62cc3e664e89d4a1148296f23befa4ce453cd0985fd7",
+      "format": "icns",
+      "status": "production",
+      "frames": {
+        "icp4": [
+          16,
+          16
+        ],
+        "icp5": [
+          32,
+          32
+        ],
+        "icp6": [
+          64,
+          64
+        ],
+        "ic07": [
+          128,
+          128
+        ],
+        "ic08": [
+          256,
+          256
+        ],
+        "ic09": [
+          512,
+          512
+        ],
+        "ic10": [
+          1024,
+          1024
+        ],
+        "ic11": [
+          32,
+          32
+        ],
+        "ic12": [
+          64,
+          64
+        ],
+        "ic13": [
+          256,
+          256
+        ],
+        "ic14": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "path": "icons/pin-app-icon.ico",
+      "bytes": 15864,
+      "sha256": "8a4fdaa5cb224c87c32ff9a79e8d50be9ec8dcce434df99104e393ebdadb7dfb",
+      "format": "ico",
+      "status": "production",
+      "frames": [
+        [
+          16,
+          16
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    {
+      "path": "icons/pin-app-icon.png",
+      "bytes": 28337,
+      "sha256": "c764375f5285735fe980700e79d46b5ac515d42feeb1c0f7a498415a86bfd62c",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/pin-mark-dark-256.png",
+      "bytes": 2422,
+      "sha256": "241a33765a576dd580a6fd82492c54dc5897e368a181e79f1b56cc923900923c",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/pin-mark-light-256.png",
+      "bytes": 2420,
+      "sha256": "321b29f41303ceec9a9696e1f5dcc35cd53e791e81f30d56f2ab7fc53cb97b25",
+      "format": "png",
+      "status": "production",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "icons/pin-small-dark.svg",
+      "bytes": 276,
+      "sha256": "17be0f6f21bd9b54ac1b41116aab3f051d1753ab765fc1900d2ffba21591d074",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 16 16"
+    },
+    {
+      "path": "icons/pin-small.svg",
+      "bytes": 270,
+      "sha256": "bf9531fcb59ae0c21a7e776cf09021ba8868f629a6ce74dc54ea35f3486baf65",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 16 16"
+    },
+    {
+      "path": "icons/pin-tray-template.svg",
+      "bytes": 304,
+      "sha256": "57157626d6f1640f7553349ba764ec7f55e6b39b19681a56ca04105ef5a4585e",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "8 10 112 112"
+    },
+    {
+      "path": "logos/jig-logo-dark.svg",
+      "bytes": 2978,
+      "sha256": "cfcf5474506df6dc7520ea422dc1e3c2fe005e4983766f3ab888818652a7bfcd",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 319.48 128"
+    },
+    {
+      "path": "logos/jig-logo-light.svg",
+      "bytes": 2979,
+      "sha256": "d1d1af656fa6f6d1ed6e85ffeedbd37f9ecae1004d3dcf88369ab9c28b93e723",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 319.48 128"
+    },
+    {
+      "path": "logos/jig-logo-mono-black.svg",
+      "bytes": 2984,
+      "sha256": "00f601bfcf19677ac9e3317797a4ee96c175f17647b67b0fce4949fdadfac440",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 319.48 128"
+    },
+    {
+      "path": "logos/jig-logo-mono-white.svg",
+      "bytes": 2984,
+      "sha256": "2161c8053bffb7c63191d3e6eefbfea4321386b6d0c49eab23336b3f9fc4351d",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 319.48 128"
+    },
+    {
+      "path": "logos/jig-mark-dark.svg",
+      "bytes": 303,
+      "sha256": "6a57eede9dfde0f3f020bfa4246ed9bd1f241d9b32afd2d7a8f5ad7ef5e72830",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "logos/jig-mark-light.svg",
+      "bytes": 304,
+      "sha256": "362eee4afe85266821db93bfad8674d7c6643aa0d8cccfa723eb39952171be8e",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "logos/jig-mark-mono-black.svg",
+      "bytes": 309,
+      "sha256": "3da96cddb6649aa95ef41060ad8fa73203ae40cf0c181bdec29dc335e37156fc",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "logos/jig-mark-mono-white.svg",
+      "bytes": 309,
+      "sha256": "2ed58ab9f4d7c0850c7b56c82e6a57333e5d02fb0393cbd554f6bed6c75817e5",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "logos/jig-wordmark-dark.svg",
+      "bytes": 2761,
+      "sha256": "ded7b8b135a3c5877be3dd6649c52ba8cebed945e31e2f4ffad2213915edf117",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 176 120"
+    },
+    {
+      "path": "logos/jig-wordmark-light.svg",
+      "bytes": 2762,
+      "sha256": "db8a9e1ff4c84e461e9c60524b90ad9a085c50e26776313617080ac5910db05c",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 176 120"
+    },
+    {
+      "path": "logos/jig-wordmark-mono-black.svg",
+      "bytes": 2767,
+      "sha256": "a1b3fd0515de6dfe7db8defcee21cf0ea64072482157ed2bf800780093d79174",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 176 120"
+    },
+    {
+      "path": "logos/jig-wordmark-mono-white.svg",
+      "bytes": 2767,
+      "sha256": "93107e693ce11008b53ff4ad0b9c396a0a9b4dd0e3269058fca705128526674f",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 176 120"
+    },
+    {
+      "path": "logos/opengxp-logo-dark.svg",
+      "bytes": 6917,
+      "sha256": "20f378e7775e2b79ad71a36c03749a49d44ac1b2f7283a77113e4b994e248b39",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 680.472 128"
+    },
+    {
+      "path": "logos/opengxp-logo-light.svg",
+      "bytes": 6918,
+      "sha256": "85b0c7211de85e24e684d1dd7c0737062443bdcd7a10570caf70f3db0b53cd7e",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 680.472 128"
+    },
+    {
+      "path": "logos/opengxp-logo-mono-black.svg",
+      "bytes": 6923,
+      "sha256": "c51c6e1c6802cc8f4f610b13049838ed5c9c8c8339d102591736a419dc69168c",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 680.472 128"
+    },
+    {
+      "path": "logos/opengxp-logo-mono-white.svg",
+      "bytes": 6923,
+      "sha256": "8bb4176b34b70fd2d24aac626683eb202c1bc1077446d4707eb23ca8c3b3739e",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 680.472 128"
+    },
+    {
+      "path": "logos/opengxp-mark-dark.svg",
+      "bytes": 652,
+      "sha256": "e1facd0882bd023021d6889163e4361b3602065e045a5b009ac7ec6e0b4f26ce",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "logos/opengxp-mark-light.svg",
+      "bytes": 653,
+      "sha256": "0ff0ea5bebf08302c812c539d40f64536cef4338b7590c40b3466aa85ce55051",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "logos/opengxp-mark-mono-black.svg",
+      "bytes": 658,
+      "sha256": "25fc42333caaa92de1358e66de229e70ff297a22f56fa5df96d2ccdcc57596ff",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "logos/opengxp-mark-mono-white.svg",
+      "bytes": 658,
+      "sha256": "61232161947b0f814664caa9601ebe7c172d3fe109b8fe5d42ea0ddf29ce39d7",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "logos/opengxp-wordmark-dark.svg",
+      "bytes": 6645,
+      "sha256": "7c9ce572042f2fcf40f03db8fd8bd93a94381a2e20d1a2b39f219b1d97e67cd2",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 548 120"
+    },
+    {
+      "path": "logos/opengxp-wordmark-light.svg",
+      "bytes": 6646,
+      "sha256": "136e5fb4805204f63194e440727b4f0f9a93848c4bd4367e287f45852692d81c",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 548 120"
+    },
+    {
+      "path": "logos/opengxp-wordmark-mono-black.svg",
+      "bytes": 6651,
+      "sha256": "389dd05cc72aaf14ccd2e308911d8f03c002ad7db3b996d1c55599a0442ba528",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 548 120"
+    },
+    {
+      "path": "logos/opengxp-wordmark-mono-white.svg",
+      "bytes": 6651,
+      "sha256": "2b4772d9df7c3e7de5d424794c993f95ac86b7542e75016fbd1f3d0d116e7272",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 548 120"
+    },
+    {
+      "path": "logos/pin-logo-dark.svg",
+      "bytes": 1654,
+      "sha256": "ca8667c045dd8c2377e2974a376198f4aca1954c365b8c04ca5be9c27d455abe",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 324 128"
+    },
+    {
+      "path": "logos/pin-logo-light.svg",
+      "bytes": 1655,
+      "sha256": "ac6be565996ceaaaa009d6ed6aad880146f2752c7c390bdfbd82d61da964abfc",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 324 128"
+    },
+    {
+      "path": "logos/pin-logo-mono-black.svg",
+      "bytes": 1660,
+      "sha256": "d8152a080a0dc2d921696569c25d73b9ef0f01286bca844a96b505ff6cbb8c60",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 324 128"
+    },
+    {
+      "path": "logos/pin-logo-mono-white.svg",
+      "bytes": 1660,
+      "sha256": "0653f8211edbb204567c9b944965fba7fb6609cf3660d9fb2815a25f6d3e1233",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 324 128"
+    },
+    {
+      "path": "logos/pin-mark-dark.svg",
+      "bytes": 299,
+      "sha256": "6d54ce8e8c454a109a5efa7a17e4be17af939f765fff03def0f8e6fc376c609c",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "logos/pin-mark-light.svg",
+      "bytes": 300,
+      "sha256": "69cbf0faddfc47ac89fd7e1fbef2833c7dc50e6275d62a53cdd3c6cde92102c8",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "logos/pin-mark-mono-black.svg",
+      "bytes": 305,
+      "sha256": "4c6572e6bb9f9007e272a9ffb07ef35394a435ce3321e3012aea8635124247bf",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "logos/pin-mark-mono-white.svg",
+      "bytes": 305,
+      "sha256": "062726634ed219e46a7980507c6fb1ad3c788bf1e8b7dbecc83a1ba4b72dbcb5",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "logos/pin-wordmark-dark.svg",
+      "bytes": 1705,
+      "sha256": "8cf89a0334ed8e2964eecf46211ce14fc37fa467b42ad8bcdae3ac841ccd67b1",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 185 120"
+    },
+    {
+      "path": "logos/pin-wordmark-light.svg",
+      "bytes": 1706,
+      "sha256": "5b43c1daa96fda07bc9297f0b00a3a5107d0d7e5e0bb61fd61bd7aa0c503df9b",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 185 120"
+    },
+    {
+      "path": "logos/pin-wordmark-mono-black.svg",
+      "bytes": 1711,
+      "sha256": "c32555ba7be7f86fe9bd6c539c43db32c2b6ba04047e5d49a942f7f74faf79d6",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 185 120"
+    },
+    {
+      "path": "logos/pin-wordmark-mono-white.svg",
+      "bytes": 1711,
+      "sha256": "ea158089111b78abac7dff3411cb9c1e044a7f55177754e1c4da5979d7a91c07",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 185 120"
+    },
+    {
+      "path": "masters/jig-mark.svg",
+      "bytes": 304,
+      "sha256": "362eee4afe85266821db93bfad8674d7c6643aa0d8cccfa723eb39952171be8e",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "masters/jig-wordmark.svg",
+      "bytes": 2762,
+      "sha256": "db8a9e1ff4c84e461e9c60524b90ad9a085c50e26776313617080ac5910db05c",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 176 120"
+    },
+    {
+      "path": "masters/opengxp-mark.svg",
+      "bytes": 653,
+      "sha256": "0ff0ea5bebf08302c812c539d40f64536cef4338b7590c40b3466aa85ce55051",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "masters/opengxp-wordmark.svg",
+      "bytes": 6646,
+      "sha256": "136e5fb4805204f63194e440727b4f0f9a93848c4bd4367e287f45852692d81c",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 548 120"
+    },
+    {
+      "path": "masters/pin-app-icon.svg",
+      "bytes": 383,
+      "sha256": "8a45aee7dc32285d6010d58726582d6a88a880ad2d347f0ed0d99beafd7d8f7a",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 1024 1024"
+    },
+    {
+      "path": "masters/pin-browser-icon.svg",
+      "bytes": 434,
+      "sha256": "1d63e4e679359dd24e0b2e58fea1603b920586ff49d9587fba4702fbb6d90e30",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "masters/pin-mark.svg",
+      "bytes": 300,
+      "sha256": "69cbf0faddfc47ac89fd7e1fbef2833c7dc50e6275d62a53cdd3c6cde92102c8",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "masters/pin-touch-icon.svg",
+      "bytes": 396,
+      "sha256": "9b6a9939eab5c5f2b4ff589156fabc0789302766f6fe09d6fb39f6e4aae965d2",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 1024 1024"
+    },
+    {
+      "path": "masters/pin-wordmark.svg",
+      "bytes": 1706,
+      "sha256": "5b43c1daa96fda07bc9297f0b00a3a5107d0d7e5e0bb61fd61bd7aa0c503df9b",
+      "format": "svg",
+      "status": "production",
+      "viewBox": "0 0 185 120"
+    },
+    {
+      "path": "previews/contact-sheet.png",
+      "bytes": 154631,
+      "sha256": "843ad01c9ddbb1372096fb22f9d1cb8845c84c2543dbb25ca0370891c8322b7c",
+      "format": "png",
+      "dimensions": [
+        1600,
+        1560
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "previews/contact-sheet.svg",
+      "bytes": 281345,
+      "sha256": "19cfb0dfd5043d6fc2ecce544f1c882e8e209162216fcb9eabb6198ce71f3f86",
+      "format": "svg",
+      "viewBox": "0 0 1600 1560"
+    },
+    {
+      "path": "previews/exploration.png",
+      "bytes": 87400,
+      "sha256": "50b07315886171e8c533d947ad87c69377247d7edb7094fba0677587de38bbd1",
+      "format": "png",
+      "dimensions": [
+        1600,
+        711
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        224,
+        255
+      ]
+    },
+    {
+      "path": "previews/exploration.svg",
+      "bytes": 283982,
+      "sha256": "470686ef617f0fb94cd517652f5feac8254921e1bef08112c1671625955f9767",
+      "format": "svg",
+      "viewBox": "0 0 1440 640"
+    },
+    {
+      "path": "previews/gxp-layers.png",
+      "bytes": 62468,
+      "sha256": "31ed1a27c53b57c0352a34d88cd4bf610f1e7201a450783b0a8ea11112709457",
+      "format": "png",
+      "dimensions": [
+        1200,
+        540
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "previews/gxp-layers.svg",
+      "bytes": 67977,
+      "sha256": "778971fcdfb7e87afd21b412495270345f677fcf601515d16e47c987ccacf144",
+      "format": "svg",
+      "viewBox": "0 0 1200 540"
+    },
+    {
+      "path": "previews/halftone.html",
+      "bytes": 5917,
+      "sha256": "74740fc195c2a7115aa9f66bef5e8461d65ece2d643fdbd6df3fe7635f09782c",
+      "format": "html"
+    },
+    {
+      "path": "previews/halftone.png",
+      "bytes": 377263,
+      "sha256": "0de8fba7ee17fa91ce0c0e9429170419b339454b006a64929df5a15192d01e95",
+      "format": "png",
+      "dimensions": [
+        1600,
+        2302
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "previews/halftone.svg",
+      "bytes": 556156,
+      "sha256": "af1bfe8857db5ddf6ad580825301bfb634a1b9733613023f94f24ee0f7362c93",
+      "format": "svg",
+      "viewBox": "0 0 1600 2302"
+    },
+    {
+      "path": "previews/index.html",
+      "bytes": 7037,
+      "sha256": "00aba4c1a045967a4a9f203124c4ed89876235ace3bb5258efc3c7cb082add08",
+      "format": "html"
+    },
+    {
+      "path": "previews/jig-sizes.png",
+      "bytes": 56134,
+      "sha256": "4bf3fe649ae6157fd7ca2bcd13af06015c3bffc08d69ca6120f9c9a1fe47659d",
+      "format": "png",
+      "dimensions": [
+        1200,
+        860
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "previews/jig-sizes.svg",
+      "bytes": 139414,
+      "sha256": "cc84b9ff47d1e22115d0f229a65eb775b17f7282f212982a990acdacbe956091",
+      "format": "svg",
+      "viewBox": "0 0 1200 860"
+    },
+    {
+      "path": "previews/selected-pair.png",
+      "bytes": 59616,
+      "sha256": "ade897d7e7ca8bae0257be2680f8b0d6f3022dd16fd6c23f04c66ec4be32bc44",
+      "format": "png",
+      "dimensions": [
+        1200,
+        640
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "previews/selected-pair.svg",
+      "bytes": 107786,
+      "sha256": "b5f43fafe435fd4e2a5ea65439df3a9080f759e944fd44630fdc9c0476f90264",
+      "format": "svg",
+      "viewBox": "0 0 1200 640"
+    },
+    {
+      "path": "previews/small-icons.png",
+      "bytes": 52178,
+      "sha256": "b1c5a9034003198c39c3d171633d1fa953b2e48bf24b213adaddb462193830e7",
+      "format": "png",
+      "dimensions": [
+        1040,
+        660
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "previews/small-icons.svg",
+      "bytes": 147055,
+      "sha256": "9e99837e559231e191af0a8e897acdcb17ce9b800f6d4db284b9e55a4785ef22",
+      "format": "svg",
+      "viewBox": "0 0 1040 660"
+    },
+    {
+      "path": "previews/variations.png",
+      "bytes": 153567,
+      "sha256": "3fe73d89086d8113cf12b8e34b8da01634ec9267fbe66a973293b86ff67809b2",
+      "format": "png",
+      "dimensions": [
+        1680,
+        1280
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "previews/variations.svg",
+      "bytes": 435226,
+      "sha256": "c4eee7fd91c6b67f71fd400ded691874b8b435a5ded61618fbf4cc4cd49394f6",
+      "format": "svg",
+      "viewBox": "0 0 1680 1280"
+    },
+    {
+      "path": "retired/pyramid-frame/opengxp-compact-dark.svg",
+      "bytes": 3870,
+      "sha256": "8e414a3c99422a74eb6900acb3ff8eff45e7bcb6ac4218d1fad1477cb3fbe4ec",
+      "format": "svg",
+      "status": "superseded",
+      "viewBox": "0 0 32 32"
+    },
+    {
+      "path": "retired/pyramid-frame/opengxp-compact-light.svg",
+      "bytes": 3871,
+      "sha256": "4545bafa672acb7076e8d8a28653d43073e80773c9c16cd98ef8b27847683b1a",
+      "format": "svg",
+      "status": "superseded",
+      "viewBox": "0 0 32 32"
+    },
+    {
+      "path": "retired/pyramid-frame/opengxp-compact-mono-black.svg",
+      "bytes": 3876,
+      "sha256": "15ea85223f2e421b0572f146d0126aabc97b2441a80a4639291c3e0480a473bc",
+      "format": "svg",
+      "status": "superseded",
+      "viewBox": "0 0 32 32"
+    },
+    {
+      "path": "retired/pyramid-frame/opengxp-compact-mono-white.svg",
+      "bytes": 3876,
+      "sha256": "27307204803044ce48cb9e989900048fa4c35e564d6c1a7221e33cecf71695d2",
+      "format": "svg",
+      "status": "superseded",
+      "viewBox": "0 0 32 32"
+    },
+    {
+      "path": "retired/pyramid-frame/opengxp-logo-dark.svg",
+      "bytes": 14530,
+      "sha256": "c4c587cdff9ab841155f54a6d36e5f5448ca55e501088180fc3503e9b3d69f6c",
+      "format": "svg",
+      "status": "superseded",
+      "viewBox": "0 0 682.472 128"
+    },
+    {
+      "path": "retired/pyramid-frame/opengxp-logo-light.svg",
+      "bytes": 14531,
+      "sha256": "ab7ead8a24e0580949f85968c311d52f3a03bd96c1f5ad925ee61f3f84d83979",
+      "format": "svg",
+      "status": "superseded",
+      "viewBox": "0 0 682.472 128"
+    },
+    {
+      "path": "retired/pyramid-frame/opengxp-logo-mono-black.svg",
+      "bytes": 14536,
+      "sha256": "fe108f4275802be3be96f435f484a81a1df75b70759554737003976f90152dc8",
+      "format": "svg",
+      "status": "superseded",
+      "viewBox": "0 0 682.472 128"
+    },
+    {
+      "path": "retired/pyramid-frame/opengxp-logo-mono-white.svg",
+      "bytes": 14536,
+      "sha256": "86dda97482f2447147802b09ade86e8dc802bb5103041024e5a9448153298387",
+      "format": "svg",
+      "status": "superseded",
+      "viewBox": "0 0 682.472 128"
+    },
+    {
+      "path": "retired/pyramid-frame/opengxp-mark-dark-256.png",
+      "bytes": 5799,
+      "sha256": "2f1367f96339ddbd55edfa8f4be3cd89e4d8933f8459a74e740afd18e031dd01",
+      "format": "png",
+      "status": "superseded",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "retired/pyramid-frame/opengxp-mark-dark.svg",
+      "bytes": 7967,
+      "sha256": "5e2072f4dd7f73acb76676895fab5dc0eaaeff394e0dcf885c0c4463b84e5649",
+      "format": "svg",
+      "status": "superseded",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "retired/pyramid-frame/opengxp-mark-light-256.png",
+      "bytes": 5798,
+      "sha256": "c1f1d8dcdf857c9b92018dcf5b1f34e68b439e816a9b935b2bca330e901a2708",
+      "format": "png",
+      "status": "superseded",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "retired/pyramid-frame/opengxp-mark-light.svg",
+      "bytes": 7968,
+      "sha256": "27c4dd7b760b82120a832f90d70689494b4d9ea420e7f6ab2831521a5e63ae8e",
+      "format": "svg",
+      "status": "superseded",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "retired/pyramid-frame/opengxp-mark-mono-black.svg",
+      "bytes": 7973,
+      "sha256": "1f88916fd76856420f3fa8930bf92a3d898000b92b1bf0a59219abd2facc74e5",
+      "format": "svg",
+      "status": "superseded",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "retired/pyramid-frame/opengxp-mark-mono-white.svg",
+      "bytes": 7973,
+      "sha256": "661193e89321fe17714eeb9fd9e1cd0585d4dc44fce565400f7eddb3cbb94451",
+      "format": "svg",
+      "status": "superseded",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "retired/pyramid-frame/opengxp-small-dark.svg",
+      "bytes": 2330,
+      "sha256": "20a2171c868201b36ac94b99f98d46e64bd7ff5ffe96522fcfe58f7ff428674a",
+      "format": "svg",
+      "status": "superseded",
+      "viewBox": "0 0 16 16"
+    },
+    {
+      "path": "retired/pyramid-frame/opengxp-small-light.svg",
+      "bytes": 2331,
+      "sha256": "a17d084bbb3ca8dffcf20dcbebb4863f54dee77bd13e46336edcbcb5aa551a7c",
+      "format": "svg",
+      "status": "superseded",
+      "viewBox": "0 0 16 16"
+    },
+    {
+      "path": "retired/pyramid-frame/opengxp-small-mono-black.svg",
+      "bytes": 2336,
+      "sha256": "545e2fef0c769ba2d225b2ab40d9462b745d262afb7c899c64bf2060640ce37e",
+      "format": "svg",
+      "status": "superseded",
+      "viewBox": "0 0 16 16"
+    },
+    {
+      "path": "retired/pyramid-frame/opengxp-small-mono-white.svg",
+      "bytes": 2336,
+      "sha256": "6db874a3f62d4baf11026884798967b0e6bdd1b8d1272ea434ff3dd9c79adf25",
+      "format": "svg",
+      "status": "superseded",
+      "viewBox": "0 0 16 16"
+    },
+    {
+      "path": "scripts/build_halftone.py",
+      "bytes": 7589,
+      "sha256": "1933eb01ed79d0a9af3009427c528521c565bbf46596cb36e88e3a66b17bc0c5",
+      "format": "py"
+    },
+    {
+      "path": "scripts/build_variations.py",
+      "bytes": 4984,
+      "sha256": "8b980e826a345d257568b59515ffded5cf37ec515061f80d31a8069a8f2f9d40",
+      "format": "py"
+    },
+    {
+      "path": "scripts/build_vectors.py",
+      "bytes": 16570,
+      "sha256": "37a72290975056595e3d2555e7a7d892c8b888aa0ea0954bdbae9dd7e90537df",
+      "format": "py"
+    },
+    {
+      "path": "scripts/package_icons.py",
+      "bytes": 1229,
+      "sha256": "748e938f70f1e3082c8b75bc6b3eda9f8a41853f70084683805d289e95556139",
+      "format": "py"
+    },
+    {
+      "path": "scripts/package_strata.py",
+      "bytes": 791,
+      "sha256": "ee54d81c73f499e13ecfffb2ff86ee9e7588457896b4180e6bf6a542093adcd1",
+      "format": "py"
+    },
+    {
+      "path": "scripts/render.cjs",
+      "bytes": 1911,
+      "sha256": "cd52ffdc13d984b1b65227c8f8d174cbb56ae5be4c5ff6bdf574fcffceceb030",
+      "format": "cjs"
+    },
+    {
+      "path": "scripts/render_halftone.cjs",
+      "bytes": 1815,
+      "sha256": "696256cacae38bf90de398db4941eb39175f73c73caf32ae037ba033cec2466f",
+      "format": "cjs"
+    },
+    {
+      "path": "scripts/render_variations.cjs",
+      "bytes": 939,
+      "sha256": "44375913cfac0c1e6737446aae074870fc96f605dcb25cf7c1c15109f9f65edd",
+      "format": "cjs"
+    },
+    {
+      "path": "scripts/strata.py",
+      "bytes": 1522,
+      "sha256": "eb68b0915217b5ec633ff71b0a83e6b1921d41889c9cb8b8cf2b058e6cd0c8f3",
+      "format": "py"
+    },
+    {
+      "path": "scripts/validate.py",
+      "bytes": 7548,
+      "sha256": "24b8f873514c0f56d0e0e8e7f3d998babe6fcb463a729b3871193a85cd04eb93",
+      "format": "py"
+    },
+    {
+      "path": "variations/opengxp-01-stack-app-1024.png",
+      "bytes": 43826,
+      "sha256": "1f0f359017cfe27407cdcbd55c5b1b948eccf5bb71ffa3028e1d2ef706ee9ba4",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/opengxp-01-stack-app-16.png",
+      "bytes": 415,
+      "sha256": "0aa61236d847d4f003a30ed9cd4568d74a152323a8d2cdbd8f1dbf8fa35653f0",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/opengxp-01-stack-app-256.png",
+      "bytes": 7020,
+      "sha256": "3ec4bb5ccea46bd3e859cef788556f38a4b4959b0d6853a8788c5350cdfb82c0",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/opengxp-01-stack-app-32.png",
+      "bytes": 842,
+      "sha256": "f303be328a4128edf0b4a500ab26a202634c9e211899cec8eb5008b9cb46709d",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/opengxp-01-stack-app-48.png",
+      "bytes": 1299,
+      "sha256": "6c989aea5702a22905040711bc66a1d6a82e47c8450ae295bedaf4c77b5c6961",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/opengxp-01-stack-app-64.png",
+      "bytes": 1635,
+      "sha256": "8f538de7f97271a45b4ad006096f8c72b7e72e4baea2185bbfb37d518826f6d3",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/opengxp-01-stack-app.svg",
+      "bytes": 8076,
+      "sha256": "c2ea17d7cfdd18dfd0fd1354ea18988570f6e06a2158c747aeeae52c7fa7a783",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 1024 1024"
+    },
+    {
+      "path": "variations/opengxp-01-stack-logo-dark.svg",
+      "bytes": 13980,
+      "sha256": "f49e4587b0eda543ba360c6fe13327ec5daacb5d5de30c5b46bd56fbe0dbc071",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 643 128"
+    },
+    {
+      "path": "variations/opengxp-01-stack-logo-light.svg",
+      "bytes": 13981,
+      "sha256": "206138ca782576b17a6011cdc238173e306fd07bbe63e73eb62a7109f5f09cad",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 643 128"
+    },
+    {
+      "path": "variations/opengxp-01-stack-logo-mono-black.svg",
+      "bytes": 13986,
+      "sha256": "91b5358d2413dffb3fefe9cb058f0fc912c266ca8272d0d5677272b95db9f532",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 643 128"
+    },
+    {
+      "path": "variations/opengxp-01-stack-logo-mono-white.svg",
+      "bytes": 13986,
+      "sha256": "fb59d6c3cf724bc2285d35a0f129b1df22e29532ef9ab49f58c3b2c542543e02",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 643 128"
+    },
+    {
+      "path": "variations/opengxp-01-stack-mark-dark.svg",
+      "bytes": 8011,
+      "sha256": "5ecfef5bd39c50d100566de7dabb0a01594f69e3b6cfef3c00e4d7c3c095e0a7",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "variations/opengxp-01-stack-mark-light.svg",
+      "bytes": 8012,
+      "sha256": "71340305e94c5183730c4cb56e80d4f875f03963ee722fe3c4e297bb9187aa8a",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "variations/opengxp-01-stack-mark-mono-black.svg",
+      "bytes": 8017,
+      "sha256": "020667012bf0d15ff7d611f1c81ca41c4caf94b9d65c04e4e891e63758bfc14a",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "variations/opengxp-01-stack-mark-mono-white.svg",
+      "bytes": 8017,
+      "sha256": "2d7c62a8cd06fab83112d914b9e7a2eef50f12f8dd029fcf0c5f329b666d019c",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "variations/opengxp-02-frame-app-1024.png",
+      "bytes": 47247,
+      "sha256": "300cc7cac31c08ba433e15a2cfff0b60883eaef6509be78d5b368d9e090af1e8",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/opengxp-02-frame-app-16.png",
+      "bytes": 464,
+      "sha256": "e46b54b3092633433ed9c68c21db561c17dcf3ed9393c64d930f2e5c4953f07f",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/opengxp-02-frame-app-256.png",
+      "bytes": 7711,
+      "sha256": "fc39bcb5cfbb24c57152887f493a22e98a2d8a658abe52666f82dc2725c17f3c",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/opengxp-02-frame-app-32.png",
+      "bytes": 917,
+      "sha256": "35cffd19e34bdf12d7a62f58cb7969c222fab57ecbbfea7dd98e91e8cd352e18",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/opengxp-02-frame-app-48.png",
+      "bytes": 1399,
+      "sha256": "c3093d4a3bfceb574de02cc77fd94182521188ef45a8d71cdb00f0fe544b9136",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/opengxp-02-frame-app-64.png",
+      "bytes": 1754,
+      "sha256": "3c9d399729537dbc3786bafc9e1e57cb31bd5611b6a0ddec32c83fba99ed6c5f",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/opengxp-02-frame-app.svg",
+      "bytes": 8213,
+      "sha256": "3cdd2c3130acf7974047691a776e68aeca3d3b30aa60943c9805d5a778f4e4fd",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 1024 1024"
+    },
+    {
+      "path": "variations/opengxp-02-frame-logo-dark.svg",
+      "bytes": 14050,
+      "sha256": "f65acad94e6530db0f4a3de702602f8372cee42cbb3cc364713b8e367e5fd624",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 643 128"
+    },
+    {
+      "path": "variations/opengxp-02-frame-logo-light.svg",
+      "bytes": 14051,
+      "sha256": "8424240b4489e63038aa3dce32de188bf74c8fa505e6bdc8fa95d26f8cf3fb6f",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 643 128"
+    },
+    {
+      "path": "variations/opengxp-02-frame-logo-mono-black.svg",
+      "bytes": 14056,
+      "sha256": "4e508a15e100cf0a3008d9400cc02d809714f25429d3e4e0cf0ffd31d4da062c",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 643 128"
+    },
+    {
+      "path": "variations/opengxp-02-frame-logo-mono-white.svg",
+      "bytes": 14056,
+      "sha256": "08a8829131f1afdc3bbb3f01dce7a05090c8337eba4b39914e25e8017e306299",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 643 128"
+    },
+    {
+      "path": "variations/opengxp-02-frame-mark-dark.svg",
+      "bytes": 8081,
+      "sha256": "93f4c144a2f74bc0c5476c7bdb44a25a2d9230915b3ff68c49503d65e89a84eb",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "variations/opengxp-02-frame-mark-light.svg",
+      "bytes": 8082,
+      "sha256": "1515951bffc0e05cd00394b5a62aeca637594d7b8780ad1720d8a21fb7bb881a",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "variations/opengxp-02-frame-mark-mono-black.svg",
+      "bytes": 8087,
+      "sha256": "4fa8bf9a2ac4a2cbc1fc487af6f130bd07b0be711d474e691a9c7fb8b1a7770f",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "variations/opengxp-02-frame-mark-mono-white.svg",
+      "bytes": 8087,
+      "sha256": "b84c60a9edb5fe13bb7f0dc3d10893fa7ab702deed8b718d4bb7039a1def9704",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "variations/opengxp-03-g-app-1024.png",
+      "bytes": 32610,
+      "sha256": "f484b09d35926339cc76697fae4795e3714fd9b96daa098edf683a821501194c",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/opengxp-03-g-app-16.png",
+      "bytes": 367,
+      "sha256": "afcc521a1971efcf25d5fabc4190e772b79888e249ce5d5c7b8f83fa7107681e",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/opengxp-03-g-app-256.png",
+      "bytes": 4422,
+      "sha256": "08d713dda4bb482a282cdd283991d8d109b3ccf44fadff68e6be2890a0bbebe7",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/opengxp-03-g-app-32.png",
+      "bytes": 537,
+      "sha256": "cba254fd9c2e206f2efef44f680aa168269d6ceba8dddcca0f5f00445ecd7a70",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/opengxp-03-g-app-48.png",
+      "bytes": 771,
+      "sha256": "c4fcc081ffeed20c0814d5f65631ed7fe1e4134e1bcf1732573e2e98dbd40c27",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/opengxp-03-g-app-64.png",
+      "bytes": 955,
+      "sha256": "e6494a7abe79af7ac06f2eceeb5383638165157115b61cb64c58deed41959fc3",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/opengxp-03-g-app.svg",
+      "bytes": 480,
+      "sha256": "a20f7670f22632a485afe41766f99330f06f673246265c27c49f0d80d09ef072",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 1024 1024"
+    },
+    {
+      "path": "variations/opengxp-03-g-logo-dark.svg",
+      "bytes": 6317,
+      "sha256": "8cbb9f02f1f67d7c19efab394acfd3d0032bb9aea69d2063e96f214c8492271e",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 643 128"
+    },
+    {
+      "path": "variations/opengxp-03-g-logo-light.svg",
+      "bytes": 6318,
+      "sha256": "ed03f1f1fa437dc61e27bc8ded13bd7ff816cc81245aba57ca3c46eef4dd2950",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 643 128"
+    },
+    {
+      "path": "variations/opengxp-03-g-logo-mono-black.svg",
+      "bytes": 6323,
+      "sha256": "53d3ce413ffc2257b9a87bb451107dff0e636b52355bccef4d7b9df992e61112",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 643 128"
+    },
+    {
+      "path": "variations/opengxp-03-g-logo-mono-white.svg",
+      "bytes": 6323,
+      "sha256": "884980bfa47a4ab3ffee9513bfc882e4e3b8632f7d97082d0c4501fe3cd154e2",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 643 128"
+    },
+    {
+      "path": "variations/opengxp-03-g-mark-dark.svg",
+      "bytes": 348,
+      "sha256": "d422dc9ada0dfd157dd311f94f563bc6aad3456d2dc6cda0b5741c9cf930c6fe",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "variations/opengxp-03-g-mark-light.svg",
+      "bytes": 349,
+      "sha256": "bc7d3823d5a394b617091a8a16b0f267814142ba70ead83d57fa75d792de23b5",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "variations/opengxp-03-g-mark-mono-black.svg",
+      "bytes": 354,
+      "sha256": "eb43ecc53e722767c7c7b6bd00318fcc5d8f63245357e03fea29fd8ad9b359fd",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "variations/opengxp-03-g-mark-mono-white.svg",
+      "bytes": 354,
+      "sha256": "7c2b3b216d857c1729718e004328524f438b6bfda909ab8b2921f6dd2262a7a1",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "variations/pin-01-corner-app-1024.png",
+      "bytes": 32098,
+      "sha256": "5a2f13fcdaa5d9ab93c29e43ec135c32ce648a1c7214f233709078335300d196",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/pin-01-corner-app-16.png",
+      "bytes": 327,
+      "sha256": "3c75a81f9de240e795c5a9fc4d5831acd66290b18b6bfd150e505afc3fd73dcc",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/pin-01-corner-app-256.png",
+      "bytes": 4028,
+      "sha256": "edd813f4c9b65226827f6e9227e9aeaf932432f68680cf9f180c505cf9a7f8ed",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/pin-01-corner-app-32.png",
+      "bytes": 492,
+      "sha256": "3fc16de556ba352a7268bd95763f9a9c9cf2c06530d7b1e0a2b34a9bcc4f76c6",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/pin-01-corner-app-48.png",
+      "bytes": 718,
+      "sha256": "60553d07e959209abaf8e86f24c176b3c9549d51ff35f07904722f96345e5716",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/pin-01-corner-app-64.png",
+      "bytes": 816,
+      "sha256": "c1e8b1cab3ed7746c128dd770f3aa5925fc7c541021131958211678db11711ef",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/pin-01-corner-app.svg",
+      "bytes": 453,
+      "sha256": "e160c5e222501ffc0c73d74cb4eee32c7139f408b9e4893382e8535730257e91",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 1024 1024"
+    },
+    {
+      "path": "variations/pin-01-corner-logo-dark.svg",
+      "bytes": 1845,
+      "sha256": "af0b9e046d0a80da26a53e2f625e18cbf51dd52da94b40bae222e4d0eae3b543",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 322 128"
+    },
+    {
+      "path": "variations/pin-01-corner-logo-light.svg",
+      "bytes": 1846,
+      "sha256": "d1f4bc553a1ddb99565566a9af3feb42e42c5e412263cad9db514184f35e9ae7",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 322 128"
+    },
+    {
+      "path": "variations/pin-01-corner-logo-mono-black.svg",
+      "bytes": 1851,
+      "sha256": "e993ae656b8b20ea68f082779fef4c235cb7fabc49d80f9ca1f342d0a4ae8e04",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 322 128"
+    },
+    {
+      "path": "variations/pin-01-corner-logo-mono-white.svg",
+      "bytes": 1851,
+      "sha256": "d9e11d0e856ac0cb41ff90ed67bdb1605f67c9500508357eeec7932c56175555",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 322 128"
+    },
+    {
+      "path": "variations/pin-01-corner-mark-dark.svg",
+      "bytes": 321,
+      "sha256": "d1e1ecb8d6b32678844527909a2ad893f8befb2ae98e63556bd7f60f7f51fb76",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "variations/pin-01-corner-mark-light.svg",
+      "bytes": 322,
+      "sha256": "1ee230fc7d745ac87815b5d476611a868d6ea3b68f5da680c4847a1969d13c3c",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "variations/pin-01-corner-mark-mono-black.svg",
+      "bytes": 327,
+      "sha256": "fd8a3c4e7ef760b78c1b0b829b327f9242c858f37ffd1e5b68eb46dd6ec7fc25",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "variations/pin-01-corner-mark-mono-white.svg",
+      "bytes": 327,
+      "sha256": "06cd62f193f82d33d9a482bfe35cc375fe9d5cd7a59372e40fea019131a76869",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "variations/pin-02-needle-app-1024.png",
+      "bytes": 32431,
+      "sha256": "061f5a58ce065689c87cc6ece1b0028c65caf82ca9a478868975266f583570e4",
+      "format": "png",
+      "status": "selected-source",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/pin-02-needle-app-16.png",
+      "bytes": 330,
+      "sha256": "e5569c523d60aa6ec9812a65a3ce11ea3474fc1362fd4cbc7b97a766c7bd8c09",
+      "format": "png",
+      "status": "selected-source",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/pin-02-needle-app-256.png",
+      "bytes": 4104,
+      "sha256": "f7f13a2696f0614c99f370690380e1fe211c8a1caa59a3a29d18f01a9db7da4f",
+      "format": "png",
+      "status": "selected-source",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/pin-02-needle-app-32.png",
+      "bytes": 513,
+      "sha256": "93d0ac07271948a1161c70fe9b727bd796d22bf69eccc8347a835711a280a102",
+      "format": "png",
+      "status": "selected-source",
+      "dimensions": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/pin-02-needle-app-48.png",
+      "bytes": 759,
+      "sha256": "e46d103e97af136518388c8e41fd3ecbe74ac1add9f37828ba95282c1bae29f2",
+      "format": "png",
+      "status": "selected-source",
+      "dimensions": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/pin-02-needle-app-64.png",
+      "bytes": 890,
+      "sha256": "0438309f31557f231761a09de635e97fe9991197c41c306a2f862addaf378f06",
+      "format": "png",
+      "status": "selected-source",
+      "dimensions": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/pin-02-needle-app.svg",
+      "bytes": 438,
+      "sha256": "70cdecd8c7b666a23ae56694e949748ac640e5586f8d6cc690f2340eccb30e31",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 1024 1024"
+    },
+    {
+      "path": "variations/pin-02-needle-logo-dark.svg",
+      "bytes": 1830,
+      "sha256": "c39dab09d54f2bfad6a0d62e7b83151de8fc652387ef46aee1812e85d076d3b1",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 322 128"
+    },
+    {
+      "path": "variations/pin-02-needle-logo-light.svg",
+      "bytes": 1831,
+      "sha256": "0cfd72187f9bd11291b1251155add40a4202b3c99c020d73c2ae2c6412f0563c",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 322 128"
+    },
+    {
+      "path": "variations/pin-02-needle-logo-mono-black.svg",
+      "bytes": 1836,
+      "sha256": "5c17eca0514c34ff5731b3b644fef54537126b33a6017f51a3d7be9a5adceb2a",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 322 128"
+    },
+    {
+      "path": "variations/pin-02-needle-logo-mono-white.svg",
+      "bytes": 1836,
+      "sha256": "225676e94dc53066e8e88775b5a704ebf513779ad9dd72715901ac172f5f2c71",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 322 128"
+    },
+    {
+      "path": "variations/pin-02-needle-mark-dark.svg",
+      "bytes": 306,
+      "sha256": "799eb0bc9ba6d9025fcb8d3daa9eaf7b39790f4fc146a9cedb1df129209ed358",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "variations/pin-02-needle-mark-light.svg",
+      "bytes": 307,
+      "sha256": "1b829df700d0bc40779d6dba328c7239ccb7620711dabbd9268d102b17e13e35",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "variations/pin-02-needle-mark-mono-black.svg",
+      "bytes": 312,
+      "sha256": "82b649df0195ce7f6696614928fc1f74a66143c606122ee495eec7cfb98f6f86",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "variations/pin-02-needle-mark-mono-white.svg",
+      "bytes": 312,
+      "sha256": "fbccfbb8121554ddb5d87ff9278f07230b6ea39b229d42eb48ed6441f1d7a5fb",
+      "format": "svg",
+      "status": "selected-source",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "variations/pin-03-facet-app-1024.png",
+      "bytes": 31816,
+      "sha256": "61e77ac35739554091b010e819e96a2e234c92ad284f747593254988eab60566",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/pin-03-facet-app-16.png",
+      "bytes": 346,
+      "sha256": "e875034c5440f767927e1b13a77079036f1d0692067245a22adbef3bf17d83ee",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/pin-03-facet-app-256.png",
+      "bytes": 4068,
+      "sha256": "8a0b7563ecfc318aee5b5abba7c133aabb32494fa1ed8acdc95a3d70599add63",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/pin-03-facet-app-32.png",
+      "bytes": 515,
+      "sha256": "f8c10bdf35fa53e26d997d9061fbed553b7ba617465286f884b8baeff6889568",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/pin-03-facet-app-48.png",
+      "bytes": 755,
+      "sha256": "95c9ada4694f615815a47955fa20027403d125c79fe10e0fc36b4c2e07a2de95",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/pin-03-facet-app-64.png",
+      "bytes": 901,
+      "sha256": "0f2f044b5f93ad536d7a80af49993b35b36f6ca48a1d7d6914d71a268f52d609",
+      "format": "png",
+      "status": "archived-exploration",
+      "dimensions": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "variations/pin-03-facet-app.svg",
+      "bytes": 446,
+      "sha256": "8006c57da65f71b5356bbd0b606d02805fe82739566650427f06a216f4741694",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 1024 1024"
+    },
+    {
+      "path": "variations/pin-03-facet-logo-dark.svg",
+      "bytes": 1838,
+      "sha256": "0b36eee890b764df36480057b97869859291b9a1d39a6340fb196c91953c5d24",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 322 128"
+    },
+    {
+      "path": "variations/pin-03-facet-logo-light.svg",
+      "bytes": 1839,
+      "sha256": "15e633507d53d85266d9fbc031e0be065f485edb0bb776e3ab54b3fa468dcaf9",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 322 128"
+    },
+    {
+      "path": "variations/pin-03-facet-logo-mono-black.svg",
+      "bytes": 1844,
+      "sha256": "53d021a288aadb61f4dd83ae89dc68808fd734c5184c2d5b2f27c2c37a4a8135",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 322 128"
+    },
+    {
+      "path": "variations/pin-03-facet-logo-mono-white.svg",
+      "bytes": 1844,
+      "sha256": "5204554af9828ad32172ae21cca507a10e7cc73f7f51b1aaf638b362bb0441a0",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 322 128"
+    },
+    {
+      "path": "variations/pin-03-facet-mark-dark.svg",
+      "bytes": 314,
+      "sha256": "fc757bf8392e38c3673d8c9dda6d11575990156207bc9ac74f96901e558afa30",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "variations/pin-03-facet-mark-light.svg",
+      "bytes": 315,
+      "sha256": "c221c8bb494119439ecbe7dd378cd4f84d49b51de9db04a9fe5a70bb971cd029",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "variations/pin-03-facet-mark-mono-black.svg",
+      "bytes": 320,
+      "sha256": "bc21d02102454ff45f515e0662ce5c6325cb6c88c34d3cfe28bdc49db279b4e6",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 128 128"
+    },
+    {
+      "path": "variations/pin-03-facet-mark-mono-white.svg",
+      "bytes": 320,
+      "sha256": "dc3cddc41f5b870695ab8b74f684814b0afbf80714b770cf1205e121bc7581f5",
+      "format": "svg",
+      "status": "archived-exploration",
+      "viewBox": "0 0 128 128"
+    }
+  ]
+}

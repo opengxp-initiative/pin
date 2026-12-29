@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actorId": {
+      "type": "string"
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "deviceId": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "folderFingerprint": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "expiresAt": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "revoked": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "actorId",
+    "workspace",
+    "deviceId",
+    "label",
+    "createdAt",
+    "expiresAt",
+    "revoked"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/grant.v1.json",
+  "title": "grant (version 1)",
+  "description": "A device-scoped folder grant: the folder fingerprint a device may read, with expiry.",
+  "x-pin": {
+    "kind": "grant",
+    "version": 1,
+    "owner": "actorId",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "pseudonymous",
+    "encryptedFields": []
+  }
+}

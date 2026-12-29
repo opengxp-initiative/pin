@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "usecaseId": {
+      "type": "string"
+    },
+    "usecaseVersion": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "route": {
+      "type": "string"
+    },
+    "revisionId": {
+      "type": "string"
+    },
+    "revisionVersion": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "configDigest": {
+      "type": "string"
+    },
+    "criteriaDigest": {
+      "type": "string"
+    },
+    "testsetIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string"
+    },
+    "startedBy": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "startedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "completedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resultIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "heldBy": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "workspace",
+    "usecaseId",
+    "usecaseVersion",
+    "route",
+    "revisionId",
+    "revisionVersion",
+    "configDigest",
+    "criteriaDigest",
+    "testsetIds",
+    "status",
+    "startedBy",
+    "reason",
+    "startedAt",
+    "resultIds"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/qualification-run.v1.json",
+  "title": "qualification-run (version 1)",
+  "description": "One qualification run of a use case version against an exact model revision: status, bound digests and the result ids it produced.",
+  "x-pin": {
+    "kind": "qualification-run",
+    "version": 1,
+    "owner": "startedBy",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "controlled",
+    "personalData": "pseudonymous",
+    "encryptedFields": []
+  }
+}

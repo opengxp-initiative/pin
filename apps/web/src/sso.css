@@ -1,0 +1,31 @@
+/* Single sign-on: provider buttons on the sign-in page and the "Confirm with …" control on sensitive actions. */
+.sso-buttons {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+.sso-buttons .secondary {
+  width: 100%;
+  justify-content: center;
+}
+.sso-or {
+  color: var(--muted);
+  font-size: 0.85em;
+  text-align: center;
+}
+.reauth {
+  display: grid;
+  gap: 6px;
+}
+.reauth-label {
+  font-weight: 500;
+}
+.reauth-scope {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+.reauth-done {
+  margin: 0;
+  color: var(--teal);
+}

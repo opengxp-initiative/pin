@@ -1,0 +1,19 @@
+# Probes for deploy/egress-check.sh (FR-37). Each probe joins exactly the networks of the service it stands for
+# (`probe-app` the app's, `probe-gateway` the gateway's, `probe-ingress` the forwarder's); the script first checks
+# that these lists still match deploy/compose.yml. Images are pinned by digest; nothing is built.
+services:
+  probe-app:
+    image: busybox:1.37.0-musl@sha256:f6a95d611e0a8780fabdb2aec43e31275b2720dfefa3e41b16835bfc42454478
+    networks: [data, browser, extract, witness, models]
+    profiles: ['egress-check']
+    entrypoint: ['sh', '-c']
+  probe-gateway:
+    image: busybox:1.37.0-musl@sha256:f6a95d611e0a8780fabdb2aec43e31275b2720dfefa3e41b16835bfc42454478
+    networks: [models, egress]
+    profiles: ['egress-check']
+    entrypoint: ['sh', '-c']
+  probe-ingress:
+    image: busybox:1.37.0-musl@sha256:f6a95d611e0a8780fabdb2aec43e31275b2720dfefa3e41b16835bfc42454478
+    networks: [edge, data]
+    profiles: ['egress-check']
+    entrypoint: ['sh', '-c']

@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "active": {
+      "type": "boolean"
+    },
+    "scopes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "salt": {
+      "type": "string"
+    },
+    "password": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "identities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "providerId": {
+            "type": "string"
+          },
+          "issuer": {
+            "type": "string"
+          },
+          "sub": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "linkedAt": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "providerId",
+          "issuer",
+          "sub",
+          "linkedAt"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "adminAreas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "kind": {
+      "type": "string",
+      "const": "api"
+    },
+    "provisionedBy": {
+      "type": "string"
+    },
+    "personId": {
+      "type": "string"
+    },
+    "homeWorkspace": {
+      "type": "string"
+    },
+    "addedBy": {
+      "type": "string"
+    },
+    "addedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "removedBy": {
+      "type": "string"
+    },
+    "removedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "deactivatedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "deactivatedBy": {
+      "type": "string"
+    },
+    "scimOrigin": {
+      "type": "string",
+      "enum": [
+        "created",
+        "adopted"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "role",
+    "workspace",
+    "active",
+    "scopes"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/user.v1.json",
+  "title": "user (version 1)",
+  "description": "A human account or an API actor: role, scopes, password hash, linked identity-provider subjects. A person who belongs to several workspaces has one such record per workspace, linked by `personId`.",
+  "x-pin": {
+    "kind": "user",
+    "version": 1,
+    "owner": "the user (id); admins manage",
+    "scope": "global-id",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "personal",
+    "encryptedFields": []
+  }
+}

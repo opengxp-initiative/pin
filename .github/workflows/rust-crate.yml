@@ -1,0 +1,163 @@
+name: rust-crate
+
+# The pipeline every server-side Rust crate goes through (docs/development/supply-chain.md, "Rust").
+# Every member of the `crates/` workspace adopts it with one job in ci.yml (and, if it ships a binary, one in
+# release.yml):
+#
+#   rust-<name>:
+#     uses: ./.github/workflows/rust-crate.yml
+#     with: { crate: crates/<dir>, binary: <bin>, name: <name> }
+#
+# check:   rustfmt, clippy -D warnings, cargo test (output kept for the traceability matrix), cargo-deny.
+# build:   the release binary for every musl target, built from scratch by two independent builders: separate
+#          ubuntu-24.04 (x86_64) runner machines, different checkout paths (one with a space), different
+#          CARGO_HOME, no cache. Both builders run on the same host architecture: the host triple enters the
+#          build (docs/development/supply-chain.md, "Reproducible builds"), so an arm64 host gives other bytes.
+# compare: fails unless both builders produced byte-identical binaries; keeps them with a CycloneDX SBOM
+#          as the artifact `rust-release-<name>`, which release.yml signs.
+# A library crate (binary: '') runs `check` only; it is built, compared and listed in the SBOM as part of the
+# binaries that link it.
+
+on:
+  workflow_call:
+    inputs:
+      crate:
+        description: Package directory (a workspace member such as crates/pin-witness)
+        type: string
+        required: true
+      binary:
+        description: Binary target to release; empty for a library crate (check only)
+        type: string
+        default: ''
+      workspace:
+        description: Cargo workspace root that holds Cargo.lock and target/ (for the build cache)
+        type: string
+        default: crates
+      name:
+        description: Short name for artifact names
+        type: string
+        required: true
+      targets:
+        description: Space-separated release targets
+        type: string
+        default: x86_64-unknown-linux-musl aarch64-unknown-linux-musl
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    # Explicit bash adds pipefail, so `cargo test | tee` fails when a test fails.
+    shell: bash
+
+env:
+  CRATE: ${{ inputs.crate }}
+  BINARY: ${{ inputs.binary }}
+  NAME: ${{ inputs.name }}
+  TARGETS: ${{ inputs.targets }}
+
+jobs:
+  check:
+    name: fmt, clippy, test, cargo-deny
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/rust-toolchain
+      - uses: ./.github/actions/cargo-deny
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          workspaces: ${{ inputs.workspace }}
+      - name: cargo fmt --check
+        run: cargo fmt --manifest-path "$CRATE/Cargo.toml" --check
+      - name: cargo clippy -D warnings
+        run: cargo clippy --locked --all-targets --manifest-path "$CRATE/Cargo.toml" -- -D warnings
+      - name: cargo test (default libtest output, kept for the traceability matrix)
+        # Never -q or --format: scripts/traceability/results.ts reads the `test <path> ... ok` lines.
+        run: |
+          mkdir -p cargo-report
+          cargo test --locked --no-fail-fast --manifest-path "$CRATE/Cargo.toml" 2>&1 \
+            | tee "cargo-report/$NAME.cargo-test.txt"
+      - name: cargo-deny (licences, bans, sources, RustSec advisories)
+        # The pinned Linux build of cargo-deny takes --config before `check`; the path must be absolute.
+        run: cargo deny --locked --manifest-path "$CRATE/Cargo.toml" --config "$PWD/deny.toml" check
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: cargo-test-${{ inputs.name }}
+          path: cargo-report/
+          if-no-files-found: error
+
+  build:
+    name: release build, builder ${{ matrix.builder }}
+    if: inputs.binary != ''
+    strategy:
+      matrix:
+        include:
+          - { builder: a, tree: build-a, cargo-home: cargo-a }
+          - { builder: b, tree: 'second builder/check out', cargo-home: 'cargo home b' }
+    runs-on: ubuntu-24.04
+    env:
+      TREE: ${{ matrix.tree }}
+    steps:
+      # The first checkout provides the local actions; the build uses its own checkout at the builder's path.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: ${{ matrix.tree }}
+      - uses: ./.github/actions/rust-toolchain
+        with:
+          targets: ${{ inputs.targets }}
+      - name: C compiler for dependencies with C code (ring), the same Ubuntu clang on both builders
+        run: |
+          command -v clang > /dev/null || { sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends clang; }
+          clang --version
+      - name: Reproducible build, every target
+        env:
+          CARGO_HOME: ${{ runner.temp }}/${{ matrix.cargo-home }}
+        run: |
+          cd "$TREE"
+          for target in $TARGETS; do
+            scripts/rust/reproducible-build.sh "$CRATE" "$BINARY" "$target" "$GITHUB_WORKSPACE/dist"
+          done
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: rust-build-${{ inputs.name }}-${{ matrix.builder }}
+          path: dist/
+          if-no-files-found: error
+
+  compare:
+    name: identical digests from both builders
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: rust-build-${{ inputs.name }}-a
+          path: builder-a
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: rust-build-${{ inputs.name }}-b
+          path: builder-b
+      - name: Compare SHA-256 digests (fails on any difference)
+        run: scripts/rust/compare-digests.sh builder-a builder-b
+      - uses: ./.github/actions/rust-toolchain
+      - name: CycloneDX SBOM per release target
+        run: |
+          cargo install cargo-cyclonedx --version 0.5.9 --locked
+          for target in $TARGETS; do
+            cargo cyclonedx --manifest-path "$CRATE/Cargo.toml" --format json --spec-version 1.5 \
+              --describe binaries --target "$target"
+            mv "$CRATE/${BINARY}_bin.cdx.json" "builder-a/$BINARY-$target.cdx.json"
+          done
+      - name: Record both builders
+        run: |
+          for file in builder-a/*.build.json; do
+            name=$(basename "$file" .build.json)
+            cp "builder-b/$name.build.json" "builder-a/$name.build-b.json"
+          done
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: rust-release-${{ inputs.name }}
+          path: builder-a/
+          if-no-files-found: error

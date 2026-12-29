@@ -1,0 +1,104 @@
+.agent-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+.agent-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  text-align: left;
+  padding: 12px 14px;
+  color: inherit;
+}
+.agent-card:hover {
+  background: var(--tint);
+}
+.agent-card.selected {
+  box-shadow: 0 0 0 1.5px var(--teal);
+}
+.agent-description {
+  color: var(--slate);
+}
+.agent-card dl {
+  margin: 0;
+  display: grid;
+  gap: 2px;
+  font-size: 12px;
+}
+.agent-card dl div {
+  display: flex;
+  gap: 8px;
+}
+.agent-card dt {
+  color: var(--muted);
+  min-width: 52px;
+}
+.agent-card dd {
+  margin: 0;
+}
+.agent-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.agent-output,
+.agent-recent {
+  display: grid;
+  gap: 6px;
+}
+.draft-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.draft-row {
+  display: grid;
+  gap: 4px;
+  padding-bottom: 12px;
+  border-bottom: 0.5px solid var(--rule);
+}
+.draft-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.draft-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.draft-actions {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+}
+.status[class*='draft-'] {
+  text-transform: none;
+}
+.status.draft-changes {
+  background: var(--signal-soft);
+  color: var(--signal);
+}
+.status.draft-approved {
+  background: var(--mint-soft);
+  color: var(--teal);
+}
+.draft-feedback {
+  font-size: 12px;
+  color: var(--signal);
+}
+.draft-withdraw {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.draft-withdraw input {
+  width: auto;
+  flex: 1 1 160px;
+}

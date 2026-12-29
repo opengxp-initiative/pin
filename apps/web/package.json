@@ -1,0 +1,27 @@
+{
+  "name": "@pin/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@foleyjs/core": "2.9.0",
+    "@pin/core": "0.1.0",
+    "@pin/privacy": "0.1.0",
+    "@pin/sdk": "0.1.0",
+    "@tauri-apps/api": "2.8.0",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "@vitejs/plugin-react": "5.0.4",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

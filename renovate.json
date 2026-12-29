@@ -1,0 +1,30 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:best-practices", ":pinAllExceptPeerDependencies", "helpers:pinGitHubActionDigests"],
+  "timezone": "Europe/Berlin",
+  "schedule": ["before 6am on monday"],
+  "prConcurrentLimit": 5,
+  "labels": ["dependencies"],
+  "lockFileMaintenance": { "enabled": true, "schedule": ["before 6am on the first day of the month"] },
+  "vulnerabilityAlerts": { "labels": ["security"], "schedule": ["at any time"] },
+  "packageRules": [
+    { "matchManagers": ["npm"], "matchDepTypes": ["devDependencies"], "groupName": "npm dev dependencies" },
+    {
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["react", "react-dom", "@types/react", "@types/react-dom"],
+      "groupName": "react"
+    },
+    { "matchManagers": ["cargo"], "groupName": "desktop crates" },
+    { "matchManagers": ["github-actions"], "groupName": "github actions" },
+    { "matchManagers": ["dockerfile", "docker-compose"], "groupName": "container base images" },
+    {
+      "description": "Review Pi SDK pins in scripts/check-pi-dependencies.mjs before merging.",
+      "matchPackageNames": ["@earendil-works/pi-coding-agent", "@earendil-works/pi-ai", "@earendil-works/pi-schema"],
+      "groupName": "pi sdk",
+      "automerge": false,
+      "labels": ["dependencies", "needs-patch-review"]
+    },
+    { "matchUpdateTypes": ["major"], "automerge": false, "labels": ["dependencies", "major"] }
+  ],
+  "ignorePaths": ["research/**", "paper/**", "deck/**"]
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenGxP — six halftone directions</title>
+<style>
+@font-face{font-family:Archivo;src:url('../fonts/Archivo-Variable.ttf');font-weight:100 900}
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#172c31;font:18px/1.5 Archivo,sans-serif}
+main{max-width:1280px;margin:auto;padding:48px 64px 160px;display:flex;flex-direction:column;gap:56px}
+header{display:flex;flex-direction:column;gap:16px;max-width:860px}h1,h2,p{margin:0}h1{font-size:48px;line-height:1.1;letter-spacing:-.025em}h2{font-size:28px}
+.eyebrow,.description{color:#176b62}.eyebrow{font-size:16px}.intro{max-width:780px}
+article{display:flex;flex-direction:column;gap:20px;padding-top:28px;border-top:1px solid #bac7c6}
+.specimen{display:flex;align-items:center;min-height:160px}.logo{height:var(--signature-height,128px);width:auto}.mark{height:220px;width:220px}
+.samples{display:flex;flex-wrap:wrap;gap:32px;align-items:end}.sample{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:16px}
+body.dark{background:#172c31;color:#f5f4ef}body.dark .eyebrow,body.dark .description,body.dark a{color:#b5e3d9}
+a{color:#176b62}.note{font-size:16px;max-width:830px}
+.tweak{position:fixed;bottom:20px;right:20px;display:flex;align-items:center;gap:12px;padding:14px;background:#fff;color:#172c31;border:1px solid #bac7c6;border-radius:12px}
+button,select{font:600 16px Archivo,sans-serif;padding:8px 12px;background:#fff;color:#176b62;border:1px solid #176b62;border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:#176b62;color:#fff}
+@media(max-width:760px){main{padding:32px 28px 150px;gap:40px}h1{font-size:38px}.tweak{position:sticky;bottom:0;flex-wrap:wrap;margin:16px}.samples{gap:24px}.specimen{min-height:100px}}
+</style>
+<main>
+<header><p class="eyebrow">OpenGxP / Exploration / 05 October 2026</p><h1>Six forms.<br>One printed language.</h1><p class="intro">Offset layers, a halftone screen and a solid foreground, inspired by the About page. Strata is the selected OpenGxP identity; five alternatives remain here for comparison. Archivo lettering throughout.</p><p><a href="halftone.png">Full comparison sheet</a> · <a href="#06-gxp-layers">New: GXP layers</a> · <a href="index.html">Approved identities</a></p></header>
+<div id="directions"></div>
+<p class="note">Strata is now available at the standard logo and icon paths, including a dedicated 16px version. These strips show the full concept artwork; use the approved-identities preview for Strata’s optimized small sizes. The other five directions remain exploratory alternatives.</p>
+</main>
+<aside class="tweak" aria-label="Tweak panel"><strong>Compare</strong><button id="surface" aria-pressed="false">Dark surface</button><button id="mono" aria-pressed="false">Monochrome</button><label for="view">Show</label><select id="view"><option value="logo">Wordmarks</option><option value="mark">Marks</option></select><label for="density">Dots</label><select id="density"><option value="fine">Fine</option><option value="coarse">Coarse</option></select></aside>
+<script>
+const directions=[
+ ['01-strata','01 / Strata','Open planes, stacked into a shared foundation.'],
+ ['02-overprint','02 / Overprint G','A solid Archivo G with an offset printed echo.'],
+ ['03-aperture','03 / Aperture','An open ring, with a halftone layer behind it.'],
+ ['04-weave','04 / Weave','Two interlocking links: practice and implementation.'],
+ ['05-beacon','05 / Beacon','A triangular portal, built from overlapping layers.'],
+ ['06-gxp-layers','06 / GXP layers','G, X and P as three overlapping Archivo layers.']
+];
+for(const [slug,name,description] of directions){
+ const article=document.createElement('article');article.id=slug;
+ const heading=document.createElement('h2');heading.textContent=name;
+ const caption=document.createElement('p');caption.className='description';caption.textContent=description;
+ const specimen=document.createElement('div');specimen.className='specimen';
+ const image=new Image();image.dataset.slug=slug;image.dataset.main='true';image.alt=`OpenGxP ${name}`;specimen.append(image);
+ const samples=document.createElement('div');samples.className='samples';
+ for(const size of [32,48,64,128]){
+  const sample=document.createElement('div');sample.className='sample';
+  const icon=new Image(size,size);icon.dataset.slug=slug;icon.alt=`${name}, ${size}px`;
+  const label=document.createElement('span');label.textContent=`${size}px`;sample.append(icon,label);samples.append(sample);
+ }
+ article.append(heading,caption,specimen,samples);document.querySelector('#directions').append(article);
+}
+function update(){
+ const dark=document.body.classList.contains('dark');
+ const mono=document.querySelector('#mono').getAttribute('aria-pressed')==='true';
+ const theme=mono?`mono-${dark?'white':'black'}`:(dark?'dark':'light');
+ const density=document.querySelector('#density').value;const view=document.querySelector('#view').value;
+ document.querySelectorAll('[data-slug]').forEach(image=>{
+  const main=image.dataset.main==='true';const kind=main?view:'mark';
+  if(main){image.className=kind}
+  image.src=`../halftone/${image.dataset.slug}-${kind}-${theme}-${density}.svg`;
+ });
+}
+document.querySelector('#surface').onclick=function(){this.setAttribute('aria-pressed',document.body.classList.toggle('dark'));update()};
+document.querySelector('#mono').onclick=function(){this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true');update()};
+document.querySelector('#view').onchange=update;document.querySelector('#density').onchange=update;
+new ResizeObserver(()=>{const width=document.querySelector('#directions').clientWidth;document.body.style.setProperty('--signature-height',`${Math.min(128,width*128/683)}px`)}).observe(document.querySelector('#directions'));
+update();
+</script>
+</html>

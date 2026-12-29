@@ -1,0 +1,61 @@
+/* A native-looking switch: label first, track and thumb drawn from the checkbox itself.
+   Selectors are qualified so the global field label (column) and checkbox (14 px) rules cannot win. */
+label.private-switch {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--slate);
+  cursor: pointer;
+  user-select: none;
+}
+.private-switch input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 20px;
+  padding: 0;
+  box-shadow: inset 0 0 0 0.5px var(--rule);
+  position: relative;
+  flex-shrink: 0;
+  width: 32px;
+  height: 20px;
+  margin: 0;
+  border-radius: 10px;
+  background: var(--tint-strong);
+  cursor: pointer;
+  transition: background 0.18s var(--ease);
+}
+.private-switch input[type='checkbox']::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--thumb);
+  box-shadow: var(--shadow-control);
+  transition: transform 0.18s var(--ease);
+}
+.private-switch input[type='checkbox']:checked {
+  background: var(--accent-fill);
+}
+.private-switch input[type='checkbox']:checked::after {
+  transform: translateX(12px);
+}
+.private-switch input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+.private-switch input[type='checkbox']:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .private-switch input,
+  .private-switch input[type='checkbox']::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,362 @@
+# Single-host deployment on private bridge networks. Nothing is published except, through the `ingress` forwarder:
+#   127.0.0.1:3300  -> app:3300  (put a TLS reverse proxy in front of it; see docs/development/deployment-topologies.md)
+#   127.0.0.1:55432 -> db:5432   (loopback only, for the SSH maintenance tunnel; `ingress` says how to close it)
+# FR-37 network rule: the app (and every container that runs Pin code or parses untrusted input: browser, extract,
+# migrate, demo, witness) sits on `internal` networks only, in gateway mode `isolated` (Docker Engine 28+): no default
+# route and no host address on the bridge, so it can reach neither the internet nor any address of the Docker host,
+# including the DGX relay. Only two containers have a non-internal network:
+#   gateway  `egress`: the only route to model hosts and to the DGX relay, which listens on this bridge's host address;
+#   ingress  `edge`:   no outbound NAT, only so that ports can be published (Docker publishes nothing from internal
+#                      networks); deploy/host-firewall.sh drops its new connections to the host.
+# deploy/egress-check.sh proves all of this from inside the app's networks after every deploy and in CI.
+name: pin-private
+x-app-image: &app-image
+  build:
+    context: ..
+    dockerfile: deploy/Dockerfile
+services:
+  db:
+    # Postgres 17.11 (Alpine, same collation as the stock image) with pgaudit compiled in, so privileged activity by
+    # the owner role is logged outside the application. Enable the role settings once with deploy/pgaudit.sql.
+    image: pin-private-db:17.11-pgaudit-17.1
+    build:
+      context: .
+      dockerfile: Dockerfile.db
+    command:
+      - postgres
+      - -c
+      - shared_preload_libraries=pgaudit
+      - -c
+      - 'log_line_prefix=%m [%p] %q%u@%d '
+      - -c
+      - log_connections=on
+      - -c
+      - log_disconnections=on
+    logging:
+      driver: json-file
+      options:
+        max-size: 50m
+        max-file: '10'
+    environment:
+      POSTGRES_USER: pin
+      POSTGRES_PASSWORD: ${PIN_DB_PASSWORD:?required}
+      POSTGRES_DB: pin
+    # Published through `ingress` (127.0.0.1:55432); the database itself has no route out of `data`.
+    networks: [data]
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U pin -d pin']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1
+    # The entrypoint starts as root to fix ownership of the data directory, then drops to `postgres`.
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    security_opt: [no-new-privileges:true]
+  browser:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.browser
+    networks: [browser]
+    restart: unless-stopped
+    mem_limit: 1g
+    cpus: 1
+    pids_limit: 256
+    # Chromium needs a larger /dev/shm than Docker's 64m default; its sandbox needs a seccomp profile that allows user
+    # namespaces, so the container instead runs as non-root with every capability dropped and no-new-privileges.
+    shm_size: 256m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: ['/tmp:size=256m,mode=1777']
+  # Parses untrusted PDF and DOCX uploads for the app. No secrets (only the token's SHA-256), no volumes, no published
+  # port, no egress: its only network is `extract`, which is internal and shared with the app alone.
+  extract:
+    image: pin-private-extract:0.1.0
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.extract
+    environment:
+      PIN_EXTRACT_TOKEN_SHA256: ${PIN_EXTRACT_TOKEN_SHA256:?required}
+    networks: [extract]
+    restart: unless-stopped
+    mem_limit: 1g
+    cpus: 1
+    pids_limit: 64
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: ['/tmp:size=64m,mode=1777']
+  migrate:
+    <<: *app-image
+    environment:
+      DATABASE_URL: postgres://pin:${PIN_DB_PASSWORD}@db:5432/pin
+      PIN_APP_DB_PASSWORD: ${PIN_APP_DB_PASSWORD:?required}
+      PIN_CONTENT_KEK_FILE: /run/secrets/content_kek
+    networks: [data]
+    secrets:
+      - content_kek
+    command: ['node', 'dist/deploy/migrate.js']
+    profiles: ['maintenance']
+    mem_limit: 512m
+    cpus: 1
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: 'no'
+    depends_on:
+      db:
+        condition: service_healthy
+  # Maintenance only: seeds (and, when asked, rebuilds) the synthetic demo workspace. See docs/development/demo-data.md.
+  demo:
+    <<: *app-image
+    environment:
+      PIN_LOG_LEVEL: warn
+      DATABASE_URL: postgres://pin:${PIN_DB_PASSWORD}@db:5432/pin
+      PIN_APP_DB_PASSWORD: ${PIN_APP_DB_PASSWORD:?required}
+      PIN_BOOTSTRAP_PASSWORD: ${PIN_BOOTSTRAP_PASSWORD:?required}
+      PIN_ARTIFACT_DIR: /data/artifacts
+      # A reset retires the old chain's signed anchors (moved aside, never deleted); see docs/development/demo-data.md.
+      PIN_ANCHOR_DIR: /data/anchors
+      # Exception to "only the gateway holds provider keys": the seeder checks that this file is non-empty before it
+      # lists the hosted route in the demo policy. It never reads the key, but the file is mounted while the job runs.
+      PIN_DEEPSEEK_KEY_FILE: /run/secrets/deepseek
+      PIN_CONTENT_KEK_FILE: /run/secrets/content_kek
+    networks: [data]
+    volumes:
+      - anchors:/data/anchors
+      - artifacts:/data/artifacts
+      - ../deploy/demo-fixtures:/app/deploy/demo-fixtures:ro
+    secrets:
+      - deepseek
+      - content_kek
+    entrypoint: ['node', 'dist/scripts/demo-seed.js', '--target', 'env']
+    profiles: ['maintenance']
+    mem_limit: 768m
+    cpus: 1
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: 'no'
+    depends_on:
+      db:
+        condition: service_healthy
+  # Egress gateway: a static Rust binary on scratch (crates/pin-gateway). The only container with model egress and the
+  # only holder of provider keys. Forwards a request only with a valid admission ticket; never follows redirects.
+  gateway:
+    # The DGX relay listens on the `egress` bridge's host address (deploy/systemd/pin-dgx-bridge.service). Only the
+    # gateway resolves this name; the app names the upstream (`host.docker.internal:14000`) but cannot reach it.
+    # The gateway connects to it only inside the relay's `allowedNetworks` in gateway.json: a different
+    # PIN_RELAY_ADDRESS must be listed there too (deploy/egress-check.sh checks).
+    extra_hosts:
+      - 'host.docker.internal:${PIN_RELAY_ADDRESS:-10.213.240.1}'
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.gateway
+    image: pin-private-gateway:0.1.0
+    command: ['/etc/pin-gateway/gateway.json']
+    # Owner of the secret files written by deploy-private.sh.
+    user: '1000:1000'
+    networks: [models, egress]
+    volumes:
+      - ./gateway/gateway.json:/etc/pin-gateway/gateway.json:ro
+      # Trust anchors for https upstreams come from the host; the image ships none.
+      - ${PIN_GATEWAY_CA_FILE:-/etc/ssl/certs/ca-certificates.crt}:/etc/ssl/certs/ca-certificates.crt:ro
+    secrets:
+      - deepseek
+      - admission_key_pub
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 1
+    pids_limit: 64
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+  app:
+    <<: *app-image
+    environment:
+      DATABASE_URL: postgres://pin_app:${PIN_APP_DB_PASSWORD}@db:5432/pin
+      # Names the gateway upstream for the `local` route (deploy/gateway/gateway.json); the app sends the request to
+      # the gateway and cannot resolve or reach this host itself.
+      PIN_LOCAL_ENDPOINT: http://host.docker.internal:14000/v1
+      PIN_LOCAL_MODEL: DeepSeek-v4.1-Flash-EXL3
+      PIN_LOCAL_PROVENANCE: 'Owner-hosted DGX via private SSH relay; spark/default maps DeepSeek-v4.1-Flash-EXL3; not on-device Mac inference'
+      PIN_BOOTSTRAP_PASSWORD: ${PIN_BOOTSTRAP_PASSWORD:?required}
+      # Inside the container the listener must be on the bridge; exposure is limited to `ingress` and its loopback publish.
+      PIN_HOST: 0.0.0.0
+      PORT: 3300
+      PIN_ARTIFACT_DIR: /data/artifacts
+      PIN_CONTENT_KEK_FILE: /run/secrets/content_kek
+      # Model requests go to the gateway with a ticket signed by this key; the app holds no provider key (FR-37).
+      PIN_EGRESS_GATEWAY_URL: http://gateway:8480
+      PIN_ADMISSION_KEY_FILE: /run/secrets/admission_key
+      PIN_BROWSER_WS_ENDPOINT: ws://browser:3100/
+      PIN_EXTRACT_URL: http://extract:3200
+      PIN_EXTRACT_TOKEN_FILE: /run/secrets/extract_token
+      # Record schemas (docs/data-dictionary): report mismatches, do not refuse. Flip to strict one release after the log stays empty.
+      PIN_RECORD_VALIDATION: warn
+      # Signed Trail anchors (docs/architecture/trail-anchoring.md): the witness signs; the app holds no anchor key.
+      PIN_ANCHOR_WITNESS_URL: http://witness:3400
+      PIN_ANCHOR_DIR: /data/anchors
+      # Labelled synthetic route (no inference): free for demo testers and the seeded agents and schedules.
+      PIN_ENABLE_TEST_PROVIDER: '1'
+      # One reverse proxy (TLS, on the host) sits in front of the loopback publish; without this every caller shares
+      # one address and the sign-in rate limit becomes a single global budget. `ingress` forwards TCP and adds no hop.
+      PIN_TRUST_PROXY: '1'
+    # Internal networks only (see the header): no published port, no default route, no host address.
+    networks: [data, browser, extract, witness, models]
+    volumes:
+      - artifacts:/data/artifacts
+      - anchors:/data/anchors
+    secrets:
+      - content_kek
+      - admission_key
+      - extract_token
+    depends_on:
+      db:
+        condition: service_healthy
+      browser:
+        condition: service_started
+      extract:
+        condition: service_healthy
+      witness:
+        condition: service_healthy
+      gateway:
+        condition: service_started
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3300/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+    mem_limit: 1536m
+    cpus: 2
+    pids_limit: 512
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: ['/tmp:size=256m,mode=1777']
+  # Loopback publishes for the app and the database. Docker publishes no port of a container that has only internal
+  # networks, so this plain TCP forwarder (deploy/ingress-forward.mjs, run from the app image, no secrets, no volumes)
+  # is the only container on `edge`. It adds no HTTP hop: the reverse proxy's forwarded-for header reaches the app.
+  ingress:
+    <<: *app-image
+    # To close the database publish, delete `5432=db:5432` here and the 55432 line under `ports`.
+    command: ['node', 'deploy/ingress-forward.mjs', '3300=app:3300', '5432=db:5432']
+    ports:
+      - '127.0.0.1:3300:3300'
+      - '127.0.0.1:55432:5432'
+    networks: [edge, data]
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3300/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 32
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+  # Anchor witness (crates/pin-witness): the only holder of the anchor key. It signs a head only when the chain
+  # segment extends the last head it signed, and keeps its own head log on the `witness` volume.
+  witness:
+    image: pin-private-witness:0.1.0
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.witness
+    environment:
+      PIN_WITNESS_KEY_FILE: /run/secrets/witness_key
+      PIN_WITNESS_DATA_DIR: /data
+      PIN_WITNESS_LISTEN: 0.0.0.0:3400
+    networks: [witness]
+    volumes:
+      - witness:/data
+    secrets:
+      - witness_key
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 64
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+# Every internal network uses gateway mode `isolated` (Docker Engine 28.0+, moby PR 49262): the bridge gets no address
+# on the host, so members can reach each other and nothing else. A plain `internal` network keeps a host address
+# through which containers reach host services. Changing networks on an existing host needs `docker compose down`
+# first (volumes are kept).
+networks:
+  # Published ports only (`ingress`). No outbound NAT; deploy/host-firewall.sh drops new connections from this bridge
+  # to host addresses, which Docker does not filter.
+  edge:
+    driver_opts:
+      com.docker.network.bridge.name: pin-edge
+      com.docker.network.bridge.enable_ip_masquerade: 'false'
+  # Database traffic: db, app, migrate, demo, and `ingress` for the two publishes.
+  data:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+  browser:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+  extract:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+  witness:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+  models:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+  # The gateway's only network with a route out. Fixed subnet and bridge name: the DGX relay listens on the bridge's
+  # host address (PIN_RELAY_ADDRESS) and deploy/host-firewall.sh accepts the relay port from this bridge only.
+  egress:
+    driver_opts:
+      com.docker.network.bridge.name: pin-egress
+    ipam:
+      config:
+        - subnet: ${PIN_EGRESS_SUBNET:-10.213.240.0/24}
+          gateway: ${PIN_RELAY_ADDRESS:-10.213.240.1}
+secrets:
+  deepseek:
+    file: ../secrets/deepseek
+  content_kek:
+    file: ../secrets/content-kek
+  # Bearer token the app presents to the extraction worker; the worker gets only its SHA-256.
+  extract_token:
+    file: ../secrets/extract-token
+  witness_key:
+    file: ../secrets/witness-key
+  admission_key:
+    file: ../secrets/admission-key
+  admission_key_pub:
+    file: ../secrets/admission-key.pub
+volumes:
+  db:
+  artifacts:
+  anchors:
+  witness:

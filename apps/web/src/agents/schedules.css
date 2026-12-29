@@ -1,0 +1,59 @@
+/* Schedules: chips reuse the status pill; fields in the sheet keep a fixed rhythm so nothing shifts. */
+.status[class*='schedule-'] {
+  text-transform: none;
+}
+.status.schedule-ok {
+  background: var(--mint-soft);
+  color: var(--teal);
+}
+.status.schedule-wait,
+.status.schedule-update {
+  background: var(--tint);
+  color: var(--slate);
+}
+.status.schedule-pause {
+  background: var(--signal-soft);
+  color: var(--signal);
+}
+.status.schedule-off {
+  background: var(--tint);
+  color: var(--muted);
+}
+.schedule-times {
+  font-variant-numeric: tabular-nums;
+}
+.schedule-preview {
+  margin: 0;
+  min-height: 2.6em;
+  font-variant-numeric: tabular-nums;
+}
+.schedule-history summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--slate);
+}
+.schedule-firing {
+  display: flex;
+  gap: 12px;
+  margin: 2px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.schedule-firing span:first-child {
+  min-width: 160px;
+}
+.agent-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.agent-cell .agent-card {
+  flex: 1;
+}
+.agent-cell .text-button {
+  align-self: flex-start;
+}
+.agent-sheet .settings-control select + select,
+.agent-sheet .settings-control select + input,
+.agent-sheet .settings-control input[type='time'] {
+  margin-top: 6px;
+}

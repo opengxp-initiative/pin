@@ -1,0 +1,431 @@
+/* Administration console: a top bar with search, grouped navigation on the left, one settings page at a time. */
+
+html.console-window,
+html.console-window body,
+html.console-window #root {
+  height: 100%;
+  overflow: hidden;
+}
+.console {
+  display: grid;
+  grid-template:
+    'bar bar' 56px
+    'nav main' minmax(0, 1fr)
+    / 248px minmax(0, 1fr);
+  height: 100%;
+  background: var(--sheet);
+  color: var(--ink);
+}
+.console-loading {
+  height: 100%;
+  background: var(--sheet);
+}
+
+/* ---- top bar ---- */
+.console-bar {
+  grid-area: bar;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 16px 0 20px;
+  border-bottom: 0.5px solid var(--rule);
+  background: var(--folio);
+}
+.console-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 212px;
+  flex-shrink: 0;
+}
+.console-brand img {
+  display: block;
+  height: 20px;
+}
+.console-brand span {
+  font-family: var(--display);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--slate);
+  white-space: nowrap;
+}
+.console-who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.console-who > span {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--slate);
+}
+
+/* ---- search ---- */
+.console-search {
+  position: relative;
+  flex: 1;
+  max-width: 640px;
+}
+.console-search input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 36px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--tint);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+.console-search input::placeholder {
+  color: var(--muted);
+}
+.console-search input:focus {
+  background: var(--surface);
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 22%, transparent);
+}
+.console-search-glyph {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.console-search-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  max-height: min(60vh, 480px);
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+}
+.console-search-results li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: default;
+}
+.console-search-results li[aria-selected='true'] {
+  background: var(--tint);
+}
+.console-hit-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 600;
+}
+.console-hit-group {
+  flex-shrink: 0;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--muted);
+}
+.console-hit-summary {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--slate);
+}
+.console-search-results .console-search-empty {
+  color: var(--slate);
+}
+
+/* ---- navigation ---- */
+.console-nav {
+  grid-area: nav;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 8px 24px;
+  border-right: 0.5px solid var(--rule);
+  background: var(--folio);
+}
+.console-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.console-group h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--slate);
+}
+.console-group h2 svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+/* Page links start under the group name, past the 16px icon lane. */
+.console-group a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 8px 0 32px;
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+}
+.console-group a:hover {
+  background: var(--tint);
+}
+.console-group a[aria-current='page'] {
+  background: var(--mint-soft);
+  color: var(--teal-strong);
+  font-weight: 600;
+}
+.console-group a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+}
+
+/* The status label has its own lane at the right of each link. */
+.console-link-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.console-status {
+  flex-shrink: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.console-status[data-tone='attention'] {
+  color: var(--signal);
+  font-weight: 600;
+}
+
+/* ---- account ---- */
+.console-name {
+  display: none;
+}
+.console-account {
+  position: relative;
+}
+.console-account-button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--mint-soft);
+  color: var(--teal-strong);
+  cursor: pointer;
+}
+.console-account-button:focus-visible,
+.console-account-menu button:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+.console-avatar {
+  font-size: 14px;
+  font-weight: 600;
+}
+.console-account-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 220px;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+}
+.console-account-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px 10px;
+  border-bottom: 0.5px solid var(--rule);
+}
+.console-account-card span {
+  max-width: none;
+  font-size: 12px;
+}
+.console-account-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.console-account-menu button:hover {
+  background: var(--tint);
+}
+
+/* ---- page ---- */
+.console-main {
+  grid-area: main;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+.console-main > .global-message {
+  max-width: 880px;
+  margin: 20px auto 0;
+}
+.console-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 32px 40px 64px;
+}
+/* A single panel right under the page header would repeat the page name as its own heading. */
+.console-page.repeats-title > .section:nth-child(2) > .section-heading h3 {
+  display: none;
+}
+.console-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.console-page-header h1 {
+  font-family: var(--display);
+  font-size: 24px;
+  line-height: 30px;
+}
+.console-page-header p {
+  max-width: 640px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--slate);
+}
+
+.console-signed-out {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 100%;
+  padding: 24px;
+  background: var(--sheet);
+  text-align: center;
+}
+.console-signed-out p {
+  color: var(--slate);
+}
+
+/* Narrow windows: the navigation becomes one scrolling row under the bar. */
+@media (max-width: 760px) {
+  .console {
+    grid-template:
+      'bar' 56px
+      'nav' auto
+      'main' minmax(0, 1fr)
+      / minmax(0, 1fr);
+  }
+  .console-brand {
+    width: auto;
+  }
+  .console-brand span,
+  .console-who > span {
+    display: none;
+  }
+  .console-nav {
+    flex-direction: row;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 8px;
+    border-right: 0;
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .console-group {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  /* The group name stays as a small label in front of its pages, so the row still reads in groups. */
+  .console-group h2 {
+    height: 30px;
+    padding: 0 4px 0 0;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--muted);
+  }
+  .console-group h2 svg {
+    display: none;
+  }
+  .console-group + .console-group {
+    padding-left: 16px;
+    border-left: 0.5px solid var(--rule);
+  }
+  .console-group a {
+    padding: 0 10px;
+    white-space: nowrap;
+  }
+  .console-status {
+    display: none;
+  }
+  .console-page {
+    padding: 24px 16px 48px;
+  }
+}
+
+.provider-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(17 36 42 / 40%);
+  z-index: 50;
+}
+.provider-confirm {
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  background: var(--folio);
+  color: var(--ink);
+  border-radius: 12px;
+  box-shadow: var(--shadow-pop);
+}

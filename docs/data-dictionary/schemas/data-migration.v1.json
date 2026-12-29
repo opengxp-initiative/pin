@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "appliedAt": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "id",
+    "appliedAt"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/data-migration.v1.json",
+  "title": "data-migration (version 1)",
+  "description": "Marks that a one-time data migration (for example the scope backfill) already ran.",
+  "x-pin": {
+    "kind": "data-migration",
+    "version": 1,
+    "owner": "system",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "none",
+    "encryptedFields": []
+  }
+}

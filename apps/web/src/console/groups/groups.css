@@ -1,0 +1,227 @@
+/* Groups: a list of rows that open one group; fixed trailing lanes keep source, count and actions aligned. */
+.groups-create {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.groups-create input {
+  flex: 1 1 240px;
+}
+.groups-search,
+.member-search,
+.person-picker input {
+  width: 100%;
+}
+/* Adding someone and finding a member are separate controls; keep them apart. */
+.member-search {
+  margin-top: 12px;
+}
+.groups-empty {
+  padding: 18px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--slate);
+}
+.groups-back {
+  align-self: flex-start;
+}
+.groups-back::before {
+  content: '‹ ';
+}
+
+.group-list,
+.group-people {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.group-list li,
+.group-people li {
+  border-bottom: 0.5px solid var(--rule-soft);
+}
+.group-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.group-row:hover {
+  background: var(--tint);
+}
+.group-row:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+}
+.group-row-name,
+.group-person {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.group-row-name strong,
+.group-person strong {
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 18px;
+}
+.group-row-name small,
+.group-person small {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--slate);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.group-source {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  background: var(--tint);
+  color: var(--slate);
+}
+.group-source.scim {
+  background: var(--mint-soft);
+  color: var(--teal);
+}
+.group-row .group-source {
+  justify-content: center;
+  width: 150px;
+  flex-shrink: 0;
+}
+.group-rules-slot {
+  display: flex;
+  width: 52px;
+  flex-shrink: 0;
+}
+.group-row .group-rules-slot .group-source {
+  width: auto;
+}
+.group-source.rules {
+  background: var(--tint);
+  color: var(--teal);
+  box-shadow: inset 0 0 0 0.5px var(--teal);
+}
+.group-rules .grant-columns {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.group-rules .detail-row {
+  justify-content: flex-start;
+  gap: 12px;
+}
+.group-count {
+  width: 72px;
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--slate);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.group-chevron {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-top: 1.5px solid var(--muted);
+  border-right: 1.5px solid var(--muted);
+  transform: rotate(45deg);
+}
+
+.group-people li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 0;
+}
+.group-people li.inactive strong {
+  color: var(--muted);
+}
+.group-person-action {
+  display: flex;
+  justify-content: flex-end;
+  width: 88px;
+  flex-shrink: 0;
+}
+.person-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.grant-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px 32px;
+}
+.grant-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.grant-heading {
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--slate);
+}
+.grant-option {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 18px;
+}
+.grant-option input {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.grant-option span {
+  display: flex;
+  flex-direction: column;
+}
+.grant-option small {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--slate);
+}
+.grant-option:has(input:disabled) {
+  color: var(--muted);
+}
+.group-grants > button,
+.group-members > button {
+  align-self: flex-start;
+}
+.text-button.danger {
+  align-self: flex-start;
+  color: var(--signal);
+}
+
+@media (max-width: 640px) {
+  .group-row .group-source {
+    width: auto;
+  }
+  .group-rules-slot {
+    width: auto;
+  }
+  .group-count {
+    display: none;
+  }
+}

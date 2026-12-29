@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "actorId": {
+      "type": "string"
+    },
+    "destination": {
+      "type": "string",
+      "const": "fixture"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "secret": {
+      "type": "string"
+    },
+    "previousSecrets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "secret": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "secret",
+          "expiresAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "cursor": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "id",
+    "workspace",
+    "actorId",
+    "destination",
+    "events",
+    "secret",
+    "enabled",
+    "cursor"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/webhook.v1.json",
+  "title": "webhook (version 1)",
+  "description": "A webhook subscription with its signing secret and event cursor.",
+  "x-pin": {
+    "kind": "webhook",
+    "version": 1,
+    "owner": "actorId (admin)",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "none",
+    "encryptedFields": []
+  }
+}

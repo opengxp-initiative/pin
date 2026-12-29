@@ -1,0 +1,50 @@
+/* Members of this workspace: one row per person, the action in a fixed trailing lane so rows align. */
+.member-list {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.member-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 0;
+  border-bottom: 0.5px solid var(--rule-soft);
+}
+.member-list li.ended {
+  color: var(--muted);
+}
+.member-name {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.member-name strong {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.member-name small {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+}
+.member-action {
+  display: flex;
+  justify-content: flex-end;
+  width: 88px;
+  flex-shrink: 0;
+}
+.member-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.member-add input {
+  flex: 1 1 220px;
+}

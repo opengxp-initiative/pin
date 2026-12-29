@@ -1,0 +1,62 @@
+# Provider credentials and local secrets
+/deepseek.txt
+/deekseek.txt
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+/secrets/
+
+# Local research and historical materials: retained on disk, not licensed as core source
+/summary.md
+/oss-stack-buildvsbuy-2026-08-03.html
+/competitor-landscape-2026-08-04.html
+/backup/
+/deck/
+/paper/
+/research/
+/docs/internal/
+/.claude/
+
+# Dependencies, builds and generated runtime data
+node_modules/
+.pnpm-store/
+dist/
+.stryker-tmp/
+reports/
+build/
+target/
+.turbo/
+.cache/
+coverage/
+playwright-report/
+test-results/
+test-report/
+/traceability/
+/sbom/
+/pin-qualification/
+*.log
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+!/deploy/Dockerfile.db
+/var/
+/runtime-data/
+/artifacts/runs/
+/artifacts/ui-snapshots/
+
+# OS and editor state
+.DS_Store
+.idea/
+.vscode/
+
+# Content KEK escrow copies: never in git or an image
+/secrets/escrow/
+
+# Synthetic, public test CA certificates the pin-chain TSA tests embed (no private keys).
+!crates/pin-chain/tests/fixtures/tsa/*.pem

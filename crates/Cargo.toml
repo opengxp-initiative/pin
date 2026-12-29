@@ -1,0 +1,30 @@
+# Pin's server-side Rust crates: one workspace, one Cargo.lock, one toolchain (../rust-toolchain.toml) and one
+# cargo-deny policy (../deny.toml). See docs/development/supply-chain.md, "Rust".
+# The desktop crate (apps/desktop/src-tauri) is a separate Cargo project with its own lockfile and licence policy.
+[workspace]
+resolver = "2"
+members = ["pin-chain", "pin-gateway", "pin-witness"]
+# cargo-fuzz targets need a nightly toolchain and stay outside the pinned workspace.
+exclude = ["pin-chain/fuzz"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.90"
+license = "Apache-2.0"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+# Server-side release profile (docs/development/supply-chain.md, "Reproducible builds"). One codegen unit and fat LTO
+# give one deterministic optimisation pass; abort removes unwinding tables; stripping removes debug info, the main
+# carrier of build paths. Profiles take effect only here, at the workspace root.
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "fat"
+panic = "abort"
+strip = "symbols"
+debug = false
+incremental = false

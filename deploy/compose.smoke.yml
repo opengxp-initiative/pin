@@ -1,0 +1,110 @@
+# Only deploy/compose.smoke.sh supplies the isolated project, private scratch space and temporary credentials.
+x-network: &isolated
+  internal: true
+  driver_opts:
+    com.docker.network.bridge.gateway_mode_ipv4: isolated
+
+x-tools: &tools
+  image: ${COMPOSE_PROJECT_NAME:?}-tools
+  pull_policy: never
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  read_only: true
+  mem_limit: 320m
+
+services:
+  db:
+    image: postgres:17.11-alpine3.24@sha256:eee6c6e1b0894fa4fe0075eb054af9fd1cf39a35321c2d4110626cfe506411fb
+    networks: [data]
+    environment:
+      POSTGRES_USER: pin
+      POSTGRES_DB: pin
+      POSTGRES_PASSWORD: ${SMOKE_DB_PASSWORD:?}
+    tmpfs: ["/var/lib/postgresql/data:rw,size=350m"]
+    mem_limit: 600m
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-h", "127.0.0.1", "-U", "pin"]
+      interval: 1s
+      timeout: 2s
+      retries: 45
+  extract:
+    build: {context: .., dockerfile: deploy/Dockerfile.extract}
+    networks: [parser]
+    environment:
+      PIN_EXTRACT_TOKEN_SHA256: ${SMOKE_EXTRACT_HASH:?}
+    mem_limit: 650m
+    read_only: true
+    cap_drop: [ALL]
+    tmpfs: [/tmp]
+  witness:
+    <<: *tools
+    networks: [signer]
+    volumes:
+      - ${SMOKE_DIR:?}/witness.pem:/key:ro
+      - ${SMOKE_DIR:?}/witness:/data
+    environment:
+      PIN_WITNESS_KEY_FILE: /key
+      PIN_WITNESS_LISTEN: 0.0.0.0:3400
+      PIN_WITNESS_DATA_DIR: /data
+    command: [pin-witness, serve]
+  gateway:
+    <<: *tools
+    build: {context: .., dockerfile: deploy/Dockerfile.smoke-rust}
+    networks: [tickets, fixture]
+    command: [pin-gateway, /gateway.json]
+    volumes:
+      - ${SMOKE_DIR:?}/admission.pub:/admission.pub:ro
+      - ./smoke/gateway.json:/gateway.json:ro
+  synthetic:
+    image: node:26.13.1-bookworm-slim@sha256:0042e17d232a87a2cd485be1da7900fca4d10a4ad11b29e9285da1d2e54798c9
+    networks: [fixture]
+    command: [node, /fixture.mjs]
+    volumes:
+      - ./smoke/fixture.mjs:/fixture.mjs:ro
+    user: node
+    mem_limit: 180m
+    read_only: true
+    cap_drop: [ALL]
+  app:
+    build: {context: .., dockerfile: deploy/Dockerfile, target: build}
+    networks: [data, parser, signer, tickets]
+    command: [node, --import, tsx, tests/combined-smoke.ts]
+    volumes:
+      - ../tests:/app/tests:ro
+      - ${SMOKE_DIR:?}/app:/inputs:ro
+      - ${SMOKE_DIR:?}/export:/export
+    environment:
+      PIN_TEST_ENV_FILE: /inputs/test.env
+      PIN_TEST_ROOT_DATABASE_URL: postgres://pin:${SMOKE_DB_PASSWORD:?}@db:5432/pin
+      PIN_ADMISSION_KEY_FILE: /inputs/admission.pem
+      PIN_EGRESS_GATEWAY_URL: http://gateway:8480
+      PIN_EXTRACT_URL: http://extract:3200
+      PIN_EXTRACT_TOKEN_FILE: /inputs/extract
+      PIN_ANCHOR_DIR: /export
+      PIN_ANCHOR_WITNESS_URL: http://witness:3400
+      PIN_ANCHOR_INTERVAL_MS: "0"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 1g
+    read_only: true
+    tmpfs: [/tmp]
+  verify:
+    <<: *tools
+    network_mode: none
+    volumes:
+      - ${SMOKE_DIR:?}/export:/export:ro
+      - ${SMOKE_DIR:?}/witness.pub:/witness.pub:ro
+      - ${SMOKE_DIR:?}/witness:/witness:ro
+    entrypoint: [sh, -ec]
+    command:
+      - |
+        pin-witness verify-log --log /witness/heads-*.jsonl --public-key /witness.pub >/dev/null
+        verify-trail demo /export/links.json /export/anchors.jsonl /witness.pub
+        if verify-trail demo /export/altered.json /export/anchors.jsonl /witness.pub 2>/dev/null; then exit 1; fi
+        echo 'PASS pin-chain refused an altered event'
+networks:
+  data: *isolated
+  parser: *isolated
+  signer: *isolated
+  tickets: *isolated
+  fixture: *isolated

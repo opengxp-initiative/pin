@@ -1,0 +1,61 @@
+# cargo-deny policy for Pin's server-side Rust crates (the `crates/` workspace: pin-chain, pin-witness, pin-gateway).
+# See docs/development/supply-chain.md, "Rust".
+# Run from the repository root with the pinned cargo-deny 0.20.2 (.github/actions/cargo-deny, Linux release build):
+#   cargo deny --locked --manifest-path <crate>/Cargo.toml --config "$PWD/deny.toml" check
+# Keep the config path absolute. The macOS release build of the same version takes `--config` after `check` instead.
+# The desktop app has its own policy with recorded exceptions: apps/desktop/src-tauri/deny.toml.
+
+[graph]
+# Every target Pin ships Rust code for; a dependency on any of them is checked.
+targets = [
+  "x86_64-unknown-linux-musl",
+  "aarch64-unknown-linux-musl",
+  "aarch64-apple-darwin",
+  "x86_64-apple-darwin",
+  "x86_64-pc-windows-msvc",
+]
+
+[licenses]
+# Permissive licences only. Anything not listed is rejected, which is how MPL, GPL, LGPL, AGPL, SSPL,
+# BUSL (Business Source) and RPL are banned; scripts/rust/licence-canary.sh proves it in CI. Never add a
+# copyleft or source-available licence here; a single crate that needs one gets a reviewed exception.
+allow = [
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "MIT",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Zlib",
+  "Unicode-3.0",
+  "Unicode-DFS-2016",
+]
+confidence-threshold = 0.93
+exceptions = []
+
+[licenses.private]
+# Unpublished path crates are checked too; the licence canary relies on it.
+ignore = false
+
+[bans]
+wildcards = "deny"
+allow-wildcard-paths = true
+multiple-versions = "allow"
+# No OpenSSL, native TLS or aws-lc: the witness speaks plain HTTP to its TSA, the gateway uses rustls with ring.
+deny = [
+  { crate = "openssl" },
+  { crate = "openssl-sys" },
+  { crate = "native-tls" },
+  { crate = "aws-lc-rs" },
+  { crate = "aws-lc-sys" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+
+[advisories]
+# RustSec advisories, unmaintained and unsound crates fail the check; yanked versions too.
+yanked = "deny"
+ignore = []

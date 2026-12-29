@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "workspace",
+        "team",
+        "user"
+      ]
+    },
+    "subjectId": {
+      "type": "string"
+    },
+    "capUsd": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "updatedAt": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "id",
+    "scope",
+    "subjectId",
+    "capUsd",
+    "updatedAt"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/budget-policy.v1.json",
+  "title": "budget-policy (version 1)",
+  "description": "A spend cap for one subject (workspace, team or user). id = scope:subjectId. capUsd null removes the cap.",
+  "x-pin": {
+    "kind": "budget-policy",
+    "version": 1,
+    "owner": "workspace admin",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "none",
+    "encryptedFields": []
+  }
+}

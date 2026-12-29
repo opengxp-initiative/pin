@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "latestVersion": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "approvedVersion": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "versions": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "proposed",
+              "approved",
+              "rejected",
+              "superseded",
+              "retired",
+              "withdrawn",
+              "revoked"
+            ]
+          },
+          "supersededBy": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "decidedAt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "decidedBy": {
+            "type": "string"
+          },
+          "decisionReason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    "route": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "workspace",
+    "latestVersion",
+    "approvedVersion",
+    "versions",
+    "route"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/model.v1.json",
+  "title": "model (version 1)",
+  "description": "Registry head for one model route: latest and approved revision numbers.",
+  "x-pin": {
+    "kind": "model",
+    "version": 1,
+    "owner": "workspace admin",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "none",
+    "encryptedFields": []
+  }
+}

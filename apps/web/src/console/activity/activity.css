@@ -1,0 +1,65 @@
+/* Admin activity: filters above a plain table of changes. */
+.activity-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+.activity-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--slate);
+}
+.activity-filters select,
+.activity-filters input {
+  width: 180px;
+  max-width: 100%;
+}
+.activity-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 19px;
+}
+.activity-table th {
+  padding: 0 12px 8px 0;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--slate);
+  border-bottom: 0.5px solid var(--rule);
+}
+.activity-table td {
+  padding: 10px 12px 10px 0;
+  vertical-align: top;
+  border-bottom: 0.5px solid var(--rule-soft);
+}
+.activity-when {
+  width: 150px;
+  white-space: nowrap;
+  color: var(--slate);
+}
+.activity-who {
+  width: 120px;
+  overflow-wrap: anywhere;
+}
+.activity-table td > span {
+  display: block;
+}
+.activity-reason {
+  color: var(--slate);
+}
+.activity-more {
+  align-self: flex-start;
+}
+@media (max-width: 760px) {
+  .activity-when {
+    white-space: normal;
+    width: 96px;
+  }
+  .activity-who {
+    width: 80px;
+  }
+}

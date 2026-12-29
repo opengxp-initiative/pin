@@ -1,0 +1,258 @@
+/* Diff preview, citations and markdown, source search and the remaining small content blocks. */
+.diff-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.diff-lines {
+  max-height: 430px;
+  overflow: auto;
+  background: var(--sheet);
+  border: 0.5px solid var(--rule);
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.diff-line {
+  display: flex;
+  gap: 12px;
+  padding: 2px 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.diff-line > span:first-child {
+  flex-shrink: 0;
+  width: 12px;
+  user-select: none;
+}
+.diff-line.added {
+  background: var(--mint-soft);
+  color: var(--teal-strong);
+}
+.diff-line.removed {
+  background: var(--signal-soft);
+  color: var(--signal);
+}
+.diff-line.same {
+  color: var(--slate);
+}
+.usecase-row {
+  border-bottom: 0.5px solid var(--rule);
+  padding: 16px 0;
+}
+.usecase-row summary strong {
+  flex: 1;
+}
+.usecase-row[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.usecase-row p {
+  font-size: 13px;
+  color: var(--slate);
+}
+.testcase {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.testcase strong {
+  font-size: 14px;
+}
+.aggregate-counts {
+  display: flex;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+.aggregate-counts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.aggregate-counts strong {
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 550;
+}
+.aggregate-counts span {
+  font-size: 13px;
+  color: var(--slate);
+  text-transform: capitalize;
+}
+.search-match {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 17px 0;
+  border-bottom: 0.5px solid var(--rule);
+}
+.search-match strong {
+  font-size: 14px;
+}
+.search-match p {
+  font-size: 13px;
+}
+.search-match .text-button {
+  align-self: flex-start;
+}
+.source-bindings {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.source-binding {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+.source-binding .draft-preview {
+  width: 100%;
+}
+.source-binding strong {
+  font-size: 14px;
+}
+.sound-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--rule);
+}
+.sound-preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.sound-preview > span,
+.sound-preview-status {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--slate);
+}
+.sound-preview .text-button {
+  flex-shrink: 0;
+  font-size: 13px;
+}
+.sound-preview .text-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.draft-response {
+  padding: 18px 22px;
+}
+.markdown > :first-child {
+  margin-top: 0;
+}
+.markdown > :last-child {
+  margin-bottom: 0;
+}
+.markdown p,
+.markdown ul,
+.markdown ol,
+.markdown blockquote,
+.markdown pre,
+.markdown table {
+  margin: 0 0 0.85em;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4 {
+  font-family: var(--serif);
+  line-height: 1.3;
+  margin: 1.2em 0 0.45em;
+}
+.markdown h1 {
+  font-size: 1.35em;
+}
+.markdown h2 {
+  font-size: 1.2em;
+}
+.markdown h3,
+.markdown h4 {
+  font-size: 1.05em;
+}
+.markdown ul,
+.markdown ol {
+  padding-left: 1.5em;
+}
+.markdown li + li {
+  margin-top: 0.25em;
+}
+.markdown blockquote {
+  padding-left: 14px;
+  border-left: 3px solid var(--rule);
+  color: var(--ink);
+}
+.markdown code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.85em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--tint);
+}
+.markdown pre {
+  overflow-x: auto;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--tint);
+}
+.markdown pre code {
+  padding: 0;
+  background: none;
+}
+.markdown table {
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+.markdown th,
+.markdown td {
+  padding: 6px 10px;
+  border: 0.5px solid var(--rule);
+  text-align: left;
+}
+/* Links in answers must read as links: they leave Pin for the system browser. */
+.markdown a {
+  color: var(--teal);
+  text-decoration: underline;
+  text-decoration-thickness: 0.5px;
+  text-underline-offset: 2px;
+}
+.markdown a:hover {
+  color: var(--teal-strong);
+}
+.citation {
+  display: inline;
+  padding: 0 6px;
+  font: inherit;
+  font-size: 0.85em;
+  color: var(--ink);
+  background: var(--tint);
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.citation.inert {
+  cursor: default;
+}
+.status.idle {
+  background: var(--tint);
+  color: var(--slate);
+}
+.chunk-row .event-summary {
+  font-size: 13px;
+  display: flex;
+  gap: 15px;
+  color: var(--slate);
+}
+.chunk-row .event-summary > strong {
+  flex: 1;
+  font-weight: 450;
+}
+.chunk-row .event-summary > span:last-child {
+  font-size: 11px;
+  white-space: nowrap;
+}

@@ -1,0 +1,17 @@
+{
+  "bundle": {
+    "macOS": {
+      "minimumSystemVersion": "14.0",
+      "frameworks": ["target/pii/libonnxruntime.1.dylib"],
+      "files": {
+        "Resources/gliner/tokenizer.json": "target/pii/gliner/tokenizer.json",
+        "Resources/gliner/model_q4.onnx": "target/pii/gliner/model_q4.onnx",
+        "Resources/gliner/LICENSE": "target/pii/ort/LICENSE",
+        "Resources/gliner/ThirdPartyNotices.txt": "target/pii/ort/ThirdPartyNotices.txt",
+        "Resources/gliner/Privacy.md": "target/pii/ort/Privacy.md",
+        "Resources/gliner/Apache-2.0.txt": "../../../LICENSE",
+        "Resources/gliner/Models.txt": "Models.txt"
+      }
+    }
+  }
+}

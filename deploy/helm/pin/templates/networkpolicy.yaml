@@ -1,0 +1,164 @@
+{{- if .Values.networkPolicy.enabled }}
+{{- $np := .Values.networkPolicy }}
+# Default deny for every Pin pod, then explicit allows.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-default-deny
+  labels: {{- include "pin.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: pin
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-app
+  labels: {{- include "pin.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "pin.selector" (dict "root" . "component" "app") | nindent 6 }}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from: {{- toYaml $np.appIngressFrom | nindent 8 }}
+      ports:
+        - { protocol: TCP, port: 3300 }
+  egress:
+    - to:
+        - namespaceSelector: {{- toYaml $np.dns.namespaceSelector | nindent 12 }}
+      ports:
+        - { protocol: UDP, port: 53 }
+        - { protocol: TCP, port: 53 }
+    - to:
+        - podSelector:
+            matchLabels: {{- include "pin.selector" (dict "root" . "component" "browser") | nindent 14 }}
+      ports:
+        - { protocol: TCP, port: 3100 }
+    - to:
+        - podSelector:
+            matchLabels: {{- include "pin.selector" (dict "root" . "component" "witness") | nindent 14 }}
+      ports:
+        - { protocol: TCP, port: 3400 }
+    - to:
+        - podSelector:
+            matchLabels: {{- include "pin.selector" (dict "root" . "component" "extract") | nindent 14 }}
+      ports:
+        - { protocol: TCP, port: 3200 }
+    - to:
+        - ipBlock: { cidr: {{ $np.postgres.cidr }} }
+      ports:
+        - { protocol: TCP, port: {{ $np.postgres.port }} }
+    {{- if .Values.gateway.enabled }}
+    - to:
+        - podSelector:
+            matchLabels: {{- include "pin.selector" (dict "root" . "component" "gateway") | nindent 14 }}
+      ports:
+        - { protocol: TCP, port: {{ .Values.gateway.port }} }
+    {{- end }}
+    {{- with $np.appEgressExtra }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+---
+# The browser accepts connections from the app only and may not initiate any: the app routes every request itself.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-browser
+  labels: {{- include "pin.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "pin.selector" (dict "root" . "component" "browser") | nindent 6 }}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {{- include "pin.selector" (dict "root" . "component" "app") | nindent 14 }}
+      ports:
+        - { protocol: TCP, port: 3100 }
+  egress: []
+{{- if .Values.gateway.enabled }}
+---
+# The gateway accepts the app only, and reaches only the model upstreams in gateway.egressTo.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-gateway
+  labels: {{- include "pin.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "pin.selector" (dict "root" . "component" "gateway") | nindent 6 }}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {{- include "pin.selector" (dict "root" . "component" "app") | nindent 14 }}
+      ports:
+        - { protocol: TCP, port: {{ .Values.gateway.port }} }
+  egress:
+    - to:
+        - namespaceSelector: {{- toYaml $np.dns.namespaceSelector | nindent 12 }}
+      ports:
+        - { protocol: UDP, port: 53 }
+        - { protocol: TCP, port: 53 }
+    {{- toYaml .Values.gateway.egressTo | nindent 4 }}
+{{- end }}
+---
+# The extraction worker parses untrusted documents: connections from the app only, none of its own (no DNS either).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-extract
+  labels: {{- include "pin.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "pin.selector" (dict "root" . "component" "extract") | nindent 6 }}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {{- include "pin.selector" (dict "root" . "component" "app") | nindent 14 }}
+      ports:
+        - { protocol: TCP, port: 3200 }
+  egress: []
+---
+# The witness answers the app only, and reaches nothing (no database, no internet) unless a TSA is allowed.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-witness
+  labels: {{- include "pin.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "pin.selector" (dict "root" . "component" "witness") | nindent 6 }}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {{- include "pin.selector" (dict "root" . "component" "app") | nindent 14 }}
+      ports:
+        - { protocol: TCP, port: 3400 }
+  egress: {{- toYaml $np.witnessEgressExtra | nindent 4 }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-migrate
+  labels: {{- include "pin.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "pin.selector" (dict "root" . "component" "migrate") | nindent 6 }}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector: {{- toYaml $np.dns.namespaceSelector | nindent 12 }}
+      ports:
+        - { protocol: UDP, port: 53 }
+        - { protocol: TCP, port: 53 }
+    - to:
+        - ipBlock: { cidr: {{ $np.postgres.cidr }} }
+      ports:
+        - { protocol: TCP, port: {{ $np.postgres.port }} }
+{{- end }}

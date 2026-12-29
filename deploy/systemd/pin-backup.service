@@ -1,0 +1,12 @@
+[Unit]
+Description=Pin database, artifact and Trail checkpoint backup
+Wants=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/pin/backup.env
+ExecStart=/opt/pin-private/deploy/scheduled-job.sh backup
+# A hung dump must not pile up behind the next run.
+TimeoutStartSec=2h
+Nice=10

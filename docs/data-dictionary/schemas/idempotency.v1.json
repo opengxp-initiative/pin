@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "actorId": {
+      "type": "string"
+    },
+    "operation": {
+      "type": "string"
+    },
+    "fingerprint": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "completed",
+        "retryable"
+      ]
+    },
+    "statusCode": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "result": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {}
+        },
+        {
+          "type": "object",
+          "properties": {
+            "$sealed": {
+              "type": "string",
+              "const": "v1"
+            },
+            "ct": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "$sealed",
+            "ct"
+          ],
+          "additionalProperties": {}
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "workspace",
+    "actorId",
+    "operation",
+    "fingerprint",
+    "status"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/idempotency.v1.json",
+  "title": "idempotency (version 1)",
+  "description": "The stored outcome of a keyed request, so a retry returns the same result. Contains the run for run creation.",
+  "x-pin": {
+    "kind": "idempotency",
+    "version": 1,
+    "owner": "actorId",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "guard-allows",
+    "retention": "operational",
+    "personalData": "content",
+    "encryptedFields": [
+      "result"
+    ]
+  }
+}

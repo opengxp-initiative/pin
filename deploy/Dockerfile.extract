@@ -1,0 +1,34 @@
+# Extraction worker image: parses untrusted PDF and DOCX uploads for the server (invariant 10). It holds no secrets
+# (only the SHA-256 of the shared token, as an environment value), no database client and no network egress; its
+# node_modules are the closure of pdf-parse and mammoth only. Design: docs/architecture/document-extraction.md.
+# Keep the patched Node runtime and digest aligned with deploy/Dockerfile.
+ARG NODE_IMAGE=node:26.13.1-bookworm-slim@sha256:0042e17d232a87a2cd485be1da7900fca4d10a4ad11b29e9285da1d2e54798c9
+
+FROM ${NODE_IMAGE} AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY apps/extract/package.json apps/extract/package.json
+# The root workspace only for esbuild; no other workspace (and so no server code or dependency) is installed.
+RUN npm ci --ignore-scripts --include-workspace-root --workspace @pin/extract
+COPY apps/extract apps/extract
+COPY scripts/build-extract.mjs scripts/build-extract.mjs
+RUN node scripts/build-extract.mjs
+
+FROM ${NODE_IMAGE}
+ENV NODE_ENV=production PIN_EXTRACT_HOST=0.0.0.0 PIN_EXTRACT_PORT=3200
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY apps/extract/package.json apps/extract/package.json
+RUN npm ci --omit=dev --ignore-scripts --workspace @pin/extract && npm cache clean --force \
+  && rm -rf /root/.npm /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+     /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
+# Pick up Debian security fixes released after the pinned base digest.
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*
+COPY --from=build /app/dist dist
+USER node
+EXPOSE 3200
+HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=5 \
+  CMD ["node","-e","fetch('http://127.0.0.1:3200/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+CMD ["node","dist/apps/extract/src/main.js"]
+# Isolation self-check inside a running container (CI probe, docs/development/runbook.md):
+#   node dist/apps/extract/src/main.js --self-check

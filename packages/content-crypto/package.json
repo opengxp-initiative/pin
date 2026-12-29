@@ -1,0 +1,15 @@
+{
+  "name": "@pin/content-crypto",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./keys": "./keys.ts",
+    "./sealing": "./sealing.ts",
+    "./rotation": "./rotation.ts"
+  },
+  "dependencies": {
+    "pg": "8.16.3"
+  }
+}

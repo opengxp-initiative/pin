@@ -1,0 +1,462 @@
+/* Base elements and controls shared by web and Mac. Sizes follow macOS: 13 pt text and controls, 28 px control height. */
+* {
+  box-sizing: border-box;
+}
+body {
+  padding: 0;
+  margin: 0;
+  background: var(--sheet);
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button,
+a,
+label,
+input,
+select,
+textarea,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+p,
+h1,
+h2,
+h3,
+pre {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+h1 {
+  font-family: var(--display);
+  font-size: 22px;
+  font-stretch: 104%;
+}
+h2 {
+  font-family: var(--display);
+  font-size: 20px;
+}
+h3 {
+  font-size: 15px;
+}
+p {
+  line-height: 1.55;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+small,
+.caption {
+  font-size: 12px;
+  color: var(--slate);
+  line-height: 1.45;
+}
+.caption.warning {
+  color: var(--signal);
+  background: var(--signal-soft);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--muted);
+}
+:focus-visible {
+  outline: 2px solid -webkit-focus-ring-color;
+  outline-offset: 1px;
+}
+@supports not (outline-color: -webkit-focus-ring-color) {
+  :focus-visible {
+    outline-color: var(--teal);
+  }
+}
+
+/* Buttons: press feedback on pointer-down, default cursor on the Mac. */
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  font-weight: 500;
+  transition:
+    background-color 0.1s,
+    transform 0.1s;
+}
+button:disabled,
+.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+button:not(:disabled):active {
+  transform: scale(0.97);
+}
+.primary,
+.secondary,
+.upload-button {
+  min-height: var(--control);
+  padding: 0 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.primary {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-control);
+}
+.primary:hover:not(:disabled) {
+  background: var(--accent-fill-hover);
+}
+.secondary {
+  background: var(--surface);
+  box-shadow: var(--shadow-control);
+}
+.secondary:hover:not(:disabled) {
+  background: var(--tint);
+}
+.small {
+  min-height: 24px;
+  padding: 0 9px;
+  font-size: 12px;
+}
+.text-button {
+  min-height: 20px;
+  font-size: 13px;
+  color: var(--teal);
+}
+.text-button:hover {
+  color: var(--teal-strong);
+}
+.text-button:active {
+  opacity: 0.7;
+}
+.icon-button {
+  width: var(--control);
+  height: var(--control);
+  border-radius: 6px;
+}
+.icon-button:hover {
+  background: var(--tint-strong);
+}
+.upload-button {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+.upload-button input {
+  display: none;
+}
+
+/* Fields: label above, control at a fixed height, hint directly below. */
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--slate);
+}
+input,
+textarea,
+select {
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0 8px;
+  min-height: var(--control);
+  border: 0;
+  border-radius: 6px;
+  box-shadow: var(--shadow-control);
+  min-width: 0;
+  outline: none;
+  font-size: 13px;
+  width: 100%;
+}
+textarea {
+  padding: 6px 8px;
+  resize: vertical;
+  line-height: 1.5;
+}
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid -webkit-focus-ring-color;
+  outline-offset: 0;
+}
+input[type='checkbox'] {
+  width: 14px;
+  min-height: 14px;
+  height: 14px;
+  accent-color: var(--accent-fill);
+  box-shadow: none;
+  flex-shrink: 0;
+}
+/* Pop-up button: a quiet chevron pair instead of the platform default. */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 26px;
+  background-image: var(--chevrons);
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  cursor: pointer;
+}
+select:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+details summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--control);
+  font-size: 13px;
+  font-weight: 500;
+}
+details summary::-webkit-details-marker {
+  display: none;
+}
+details summary:before {
+  content: '›';
+  font-size: 18px;
+  line-height: 1;
+  color: var(--muted);
+  display: inline-block;
+  width: 10px;
+  flex-shrink: 0;
+  transition: transform 0.12s;
+}
+details[open] > summary:before {
+  transform: rotate(90deg);
+}
+
+/* Messages and chips */
+.error,
+.notice,
+.callout {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.error {
+  background: var(--signal-soft);
+  color: var(--signal);
+}
+.notice {
+  background: var(--mint-soft);
+  color: var(--teal);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.callout {
+  background: var(--tint);
+  color: var(--slate);
+}
+.count,
+.status,
+.pinned-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  background: var(--tint);
+  color: var(--slate);
+}
+.status {
+  text-transform: capitalize;
+}
+.status.completed,
+.status.succeeded,
+.status.approved,
+.status.running,
+.status.queued,
+.status.executing {
+  background: var(--mint-soft);
+  color: var(--teal);
+}
+.status.failed,
+.status.rejected,
+.status.uncertain,
+.status.interrupted {
+  background: var(--signal-soft);
+  color: var(--signal);
+}
+.nav-dot,
+.online-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  display: inline-block;
+  background: var(--teal);
+  border-radius: 50%;
+}
+.empty {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+  padding: 40px 24px;
+  text-align: center;
+}
+.empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--tint);
+  color: var(--slate);
+}
+.empty h3 {
+  font-family: var(--display);
+  font-size: 18px;
+}
+.empty p {
+  font-size: 13px;
+  color: var(--slate);
+  max-width: 440px;
+}
+.button-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Sign-in: a fixed dark brand panel beside the form. */
+.login-page {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.login-intro {
+  position: relative;
+  overflow: hidden;
+  background: var(--brand-ink);
+  color: #e9efed;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 56px 64px;
+  gap: 60px;
+}
+.login-intro > * {
+  position: relative;
+}
+.login-intro:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(181, 227, 217, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(181, 227, 217, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 40%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 70% at 70% 40%, #000 20%, transparent 75%);
+  pointer-events: none;
+}
+.login-intro h1 {
+  color: #fff;
+  font-size: clamp(36px, 4.5vw, 60px);
+  font-weight: 640;
+  font-stretch: 108%;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  padding: 18px 0 28px;
+  max-width: 600px;
+}
+.login-intro p {
+  max-width: 400px;
+  font-size: 16px;
+  color: #a3b6b4;
+}
+.login-intro .eyebrow,
+.intro-foot {
+  color: #b5e3d9;
+}
+.intro-foot {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+}
+.login-form {
+  padding: 60px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sheet);
+}
+.login-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 340px;
+}
+.login-form h2 {
+  font-size: 28px;
+}
+.login-form form > p {
+  color: var(--slate);
+}
+.login-form details {
+  font-size: 13px;
+}
+.login-form details label {
+  padding-top: 10px;
+}
+.login-form .primary {
+  justify-content: space-between;
+  min-height: 32px;
+}
+.brand-lockup {
+  display: block;
+  width: 152px;
+  height: auto;
+}
+.brand-endorse {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #a3b6b4;
+}
+.brand-logo {
+  height: 22px;
+  width: auto;
+}
+
+.window-start {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px;
+  font-size: 16px;
+  text-align: center;
+}

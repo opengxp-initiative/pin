@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "userId": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "used"
+      ]
+    },
+    "expiresAt": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "createdBy": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "userId",
+    "status",
+    "expiresAt",
+    "createdBy"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/identity-invite.v1.json",
+  "title": "identity-invite (version 1)",
+  "description": "A single-use invitation to link an identity-provider account. The id is a digest of the invite token.",
+  "x-pin": {
+    "kind": "identity-invite",
+    "version": 1,
+    "owner": "createdBy",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "pseudonymous",
+    "encryptedFields": []
+  }
+}

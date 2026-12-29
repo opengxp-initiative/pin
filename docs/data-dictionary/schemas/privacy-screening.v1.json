@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "rules": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {}
+    },
+    "salt": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "updatedBy": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "workspace",
+    "version",
+    "rules",
+    "salt",
+    "updatedAt",
+    "updatedBy"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/privacy-screening.v1.json",
+  "title": "privacy-screening (version 1)",
+  "description": "The screening rules (terms, patterns, matrix) that mask or block text before it leaves the company.",
+  "x-pin": {
+    "kind": "privacy-screening",
+    "version": 1,
+    "owner": "updatedBy (privacy or admin)",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "content",
+    "encryptedFields": []
+  }
+}

@@ -1,0 +1,92 @@
+/* Console Home: an attention list and a row of counts. */
+.home-attention {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.home-attention h2 {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--slate);
+}
+.home-attention ul {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 0.5px solid var(--rule);
+}
+.home-attention li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 0.5px solid var(--rule);
+}
+/* A fixed lane for the severity mark, so titles line up whatever the severity. */
+.home-mark {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.home-attention li[data-severity='action'] .home-mark {
+  background: var(--signal);
+}
+.home-text {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+.home-text strong {
+  font-size: 14px;
+  line-height: 20px;
+}
+.home-text span {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--slate);
+}
+.home-attention button {
+  flex-shrink: 0;
+}
+.home-clear {
+  padding: 16px 0;
+  font-size: 14px;
+  color: var(--slate);
+}
+.home-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  margin: 0;
+}
+.home-counts div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+.home-counts dd {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 500;
+}
+.home-counts dt {
+  font-size: 13px;
+  color: var(--slate);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

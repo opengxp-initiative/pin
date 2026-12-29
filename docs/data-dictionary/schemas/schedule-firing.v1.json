@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "scheduleId": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "fireTime": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "claimed",
+        "run",
+        "skipped",
+        "missed",
+        "failed",
+        "interrupted"
+      ]
+    },
+    "catchUp": {
+      "type": "boolean"
+    },
+    "settled": {
+      "type": "boolean"
+    },
+    "claimedAt": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "runId": {
+      "type": "string"
+    },
+    "runStatus": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "heldBy": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "workspace",
+    "scheduleId",
+    "version",
+    "fireTime",
+    "outcome",
+    "catchUp",
+    "settled"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/schedule-firing.v1.json",
+  "title": "schedule-firing (version 1)",
+  "description": "The claim on one fire slot (id = scheduleId:fireTime). Inserted by SQL with ON CONFLICT DO NOTHING.",
+  "x-pin": {
+    "kind": "schedule-firing",
+    "version": 1,
+    "owner": "schedule ownerId",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "none",
+    "encryptedFields": []
+  }
+}

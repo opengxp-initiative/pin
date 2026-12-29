@@ -1,0 +1,20 @@
+{
+  "listen": "0.0.0.0:8480",
+  "ticketKeys": ["/run/secrets/admission_key_pub"],
+  "caFile": "/etc/ssl/certs/ca-certificates.crt",
+  "upstreams": [
+    {
+      "host": "api.deepseek.com",
+      "origin": "https://api.deepseek.com",
+      "credentialFile": "/run/secrets/deepseek",
+      "requireReservation": true,
+      "reach": "public"
+    },
+    {
+      "host": "host.docker.internal:14000",
+      "origin": "http://host.docker.internal:14000",
+      "reach": "private",
+      "allowedNetworks": ["10.213.240.1/32"]
+    }
+  ]
+}

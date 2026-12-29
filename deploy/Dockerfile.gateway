@@ -1,0 +1,21 @@
+# Egress gateway image (crates/pin-gateway): a static musl binary on `scratch` (no shell, no libc, no CA bundle; trust
+# anchors are mounted). Build context: the repository root, like deploy/Dockerfile.witness; the crate builds inside the
+# `crates/` workspace with its one Cargo.lock. Reproducible: builder image pinned by digest, --locked, fixed
+# SOURCE_DATE_EPOCH and path prefixes, no build-id. The released binary is also built and compared on two runners by
+# rust-crate.yml (docs/development/supply-chain.md, "Rust").
+FROM rust:1.96.1-alpine3.24@sha256:a41f7740f8b45d45795624eec13a8b42263cc700f19f7e4e86e04d3dda08a479 AS build
+WORKDIR /src
+ENV SOURCE_DATE_EPOCH=0 \
+    CARGO_HOME=/cargo \
+    CARGO_INCREMENTAL=0 \
+    RUSTFLAGS="--remap-path-prefix=/src=/pin --remap-path-prefix=/cargo=/cargo -C link-arg=-Wl,--build-id=none"
+COPY crates crates
+RUN cargo build --release --locked --manifest-path crates/Cargo.toml -p pin-gateway \
+  && cp crates/target/release/pin-gateway /pin-gateway && sha256sum /pin-gateway
+
+FROM scratch
+COPY --from=build /pin-gateway /pin-gateway
+USER 65532:65532
+EXPOSE 8480
+ENTRYPOINT ["/pin-gateway"]
+CMD ["/etc/pin-gateway/gateway.json"]

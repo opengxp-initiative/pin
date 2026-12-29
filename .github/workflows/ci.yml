@@ -1,0 +1,352 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Every action below is pinned by commit SHA (tag in the trailing comment). See docs/development/supply-chain.md.
+  NODE_VERSION: '26.13.1'
+
+jobs:
+  verify:
+    name: typecheck, format, SDK, tests, web build
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        # Same major as deploy/compose.yml.
+        image: postgres:17.11-alpine3.24@sha256:eee6c6e1b0894fa4fe0075eb054af9fd1cf39a35321c2d4110626cfe506411fb
+        env:
+          POSTGRES_USER: pin
+          POSTGRES_PASSWORD: ci-throwaway-db-password
+          POSTGRES_DB: pin
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U pin -d pin" --health-interval 5s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - uses: ./.github/actions/rust-toolchain
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          workspaces: crates
+      - name: Build the anchor witness the tests run against
+        working-directory: crates
+        run: cargo build --locked -p pin-witness
+      - run: npx tsc --noEmit
+      - run: npx tsc --noEmit -p apps/web
+      - run: npm run lint:boundaries
+      - run: sh scripts/check-deploy-target.sh
+      - run: npm run ink:check
+      - run: npm run format:check
+      - name: Requirement tags (every test tagged, every tag known, every high-risk requirement tested)
+        run: npm run traceability:check
+      - run: npx tsx scripts/generate-sdk.ts --check
+      - run: npm run build --workspace @pin/web
+      - run: npm run build:server
+      - run: npm run build:extract
+      - name: Create the throwaway test env file
+        # The harness reads these three values from PIN_TEST_ENV_FILE. They are generated per run and never reused.
+        run: |
+          umask 077
+          {
+            echo "PIN_DB_PASSWORD=ci-throwaway-db-password"
+            echo "PIN_APP_DB_PASSWORD=$(openssl rand -hex 24)"
+            echo "PIN_BOOTSTRAP_PASSWORD=$(openssl rand -hex 24)"
+          } > "$RUNNER_TEMP/test.env"
+      - name: Create the runtime role the migrations grant to
+        # A real deployment creates it in deploy/migrate.ts; test files that build their own databases expect it.
+        env:
+          PIN_TEST_ENV_FILE: ${{ runner.temp }}/test.env
+        run: |
+          set -a; . "$PIN_TEST_ENV_FILE"; set +a
+          node -e "
+            const pg = require('pg');
+            const c = new pg.Client({ connectionString: 'postgres://pin:' + process.env.PIN_DB_PASSWORD + '@127.0.0.1:5432/pin' });
+            c.connect()
+              .then(() => c.query('SELECT quote_literal(\$1::text) AS q', [process.env.PIN_APP_DB_PASSWORD]))
+              .then(r => c.query('CREATE ROLE pin_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD ' + r.rows[0].q))
+              .then(() => c.end());
+          "
+      - name: Full test suite (JUnit for the traceability matrix, spec for humans)
+        env:
+          PIN_TEST_ENV_FILE: ${{ runner.temp }}/test.env
+          PIN_TEST_DB_PORT: '5432'
+          PIN_TEST_WITNESS_BIN: crates/target/debug/pin-witness
+        run: |
+          mkdir -p test-report
+          node --import tsx --test --test-timeout=180000 --test-force-exit \
+            --test-reporter=spec --test-reporter-destination=stdout \
+            --test-reporter=junit --test-reporter-destination=test-report/junit.xml \
+            --test-reporter=tap --test-reporter-destination=test-report/results.tap \
+            tests/*.test.ts packages/*/tests/*.test.ts
+      - name: Record commit and environment
+        if: always()
+        run: |
+          mkdir -p test-report
+          cat > test-report/environment.json <<EOF
+          {
+            "commit": "${GITHUB_SHA}",
+            "ref": "${GITHUB_REF}",
+            "run_id": "${GITHUB_RUN_ID}",
+            "run_attempt": "${GITHUB_RUN_ATTEMPT}",
+            "runner_os": "${RUNNER_OS}",
+            "node": "$(node --version)",
+            "npm": "$(npm --version)",
+            "postgres_image": "postgres:17.11-alpine3.24@sha256:eee6c6e1b0894fa4fe0075eb054af9fd1cf39a35321c2d4110626cfe506411fb",
+            "lockfile_sha256": "$(sha256sum package-lock.json | cut -d' ' -f1)",
+            "date": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          }
+          EOF
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: test-report
+          path: test-report/
+          if-no-files-found: error
+
+  desktop:
+    name: desktop crate (macOS)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/rust-toolchain
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          workspaces: apps/desktop/src-tauri
+      - name: cargo fmt --check
+        run: cargo fmt --manifest-path apps/desktop/src-tauri/Cargo.toml --check
+      - name: cargo clippy -D warnings
+        run: cargo clippy --locked --all-targets --manifest-path apps/desktop/src-tauri/Cargo.toml -- -D warnings
+      - name: cargo test (output kept for the traceability matrix)
+        # Default libtest output only (no -q, no --format): the matrix reads the `test <path> ... ok` lines.
+        shell: bash
+        run: |
+          mkdir -p cargo-report
+          cargo test --locked --no-fail-fast --manifest-path apps/desktop/src-tauri/Cargo.toml 2>&1 \
+            | tee cargo-report/desktop.cargo-test.txt
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: cargo-test-desktop
+          path: cargo-report/
+          if-no-files-found: error
+
+  # Server-side Rust crates (the `crates/` workspace): fmt, clippy, tests, cargo-deny, and for each binary a release
+  # build on two runners whose digests must be identical, with an SBOM (rust-crate.yml). One job per crate; a new
+  # crate adds one job here and lists it under `traceability.needs`. pin-chain is a library: check only, its code is
+  # built, compared and listed in the SBOM as part of pin-witness.
+  rust-pin-chain:
+    name: Rust crate pin-chain
+    uses: ./.github/workflows/rust-crate.yml
+    with:
+      crate: crates/pin-chain
+      name: pin-chain
+
+  rust-pin-witness:
+    name: Rust crate pin-witness
+    uses: ./.github/workflows/rust-crate.yml
+    with:
+      crate: crates/pin-witness
+      binary: pin-witness
+      name: pin-witness
+
+  rust-pin-gateway:
+    name: Rust crate pin-gateway
+    uses: ./.github/workflows/rust-crate.yml
+    with:
+      crate: crates/pin-gateway
+      binary: pin-gateway
+      name: pin-gateway
+
+  gateway-network:
+    name: app cannot reach model hosts; gateway can (FR-37)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Probes only: no image is built and no secret exists in CI; the script uses throwaway interpolation values.
+      - run: sh deploy/egress-check.sh api.deepseek.com:443 1.1.1.1:443
+      - name: Check extraction, ticketed egress and offline Trail verification in a disposable topology
+        run: sh deploy/compose.smoke.sh
+
+  rust-licences:
+    name: Rust licence gate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/rust-toolchain
+      - uses: ./.github/actions/cargo-deny
+      - name: The gate rejects GPL, LGPL, AGPL, MPL, SSPL, BUSL and RPL dependencies (canary)
+        run: scripts/rust/licence-canary.sh deny.toml
+      - name: Desktop crate (permissive allow-list plus its recorded exceptions)
+        run: |
+          cargo deny --locked --manifest-path apps/desktop/src-tauri/Cargo.toml \
+            --config "$PWD/apps/desktop/src-tauri/deny.toml" check licenses bans sources
+
+  traceability:
+    name: traceability matrix and release test summary
+    needs: [verify, desktop, rust-pin-chain, rust-pin-witness, rust-pin-gateway]
+    # Also after a failure: the matrix shows what failed.
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: test-report
+          path: test-report
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        continue-on-error: true
+        with:
+          # One `<crate>.cargo-test.txt` per Rust crate (desktop, rust-crate.yml callers).
+          pattern: cargo-test-*
+          merge-multiple: true
+          path: cargo-report
+      - name: Generate traceability.html, traceability.json and test-summary.md
+        run: |
+          cargo=""
+          # One `--cargo <crate>=<file>` per crate report; traceability/rust.ts maps each crate to its matrix column.
+          for file in cargo-report/*.cargo-test.txt; do
+            [ -f "$file" ] && cargo="$cargo --cargo $(basename "$file" .cargo-test.txt)=$file"
+          done
+          npm run traceability -- --junit test-report/junit.xml --environment test-report/environment.json $cargo --out traceability
+          cat traceability/test-summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: traceability
+          path: traceability/
+          if-no-files-found: error
+
+  dependency-scan:
+    name: dependency scanning and SBOMs
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - uses: ./.github/actions/rust-toolchain
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          workspaces: apps/desktop/src-tauri
+          cache-bin: 'true'
+      - run: npm ci
+      - name: npm audit (runtime and build dependencies)
+        run: npm audit --audit-level=high
+      - name: cargo audit
+        run: |
+          cargo install cargo-audit --version 0.22.2 --locked
+          npm run audit:desktop
+      - name: CycloneDX SBOM, npm
+        run: |
+          mkdir -p sbom
+          npx --yes @cyclonedx/cyclonedx-npm@6.0.1 --omit dev --spec-version 1.6 \
+            --output-format JSON --output-file sbom/pin-npm.cdx.json
+      - name: CycloneDX SBOM, cargo
+        run: |
+          cargo install cargo-cyclonedx --version 0.5.9 --locked
+          cargo cyclonedx --manifest-path apps/desktop/src-tauri/Cargo.toml --format json --spec-version 1.5
+          cp apps/desktop/src-tauri/*.cdx.json sbom/pin-desktop-cargo.cdx.json
+          # One SBOM per member of the server-side workspace (crates/Cargo.toml).
+          cargo cyclonedx --manifest-path crates/Cargo.toml --format json --spec-version 1.5
+          for file in crates/*/*.cdx.json; do cp "$file" "sbom/$(basename "$file" .cdx.json)-cargo.cdx.json"; done
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        # Keeps whatever SBOMs exist when an earlier step failed; skipped (not a second error) when there are none.
+        if: always() && hashFiles('sbom/**') != ''
+        with:
+          name: sbom
+          path: sbom/
+          if-no-files-found: error
+
+  image:
+    name: server image build and scan
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build (not pushed)
+        run: |
+          docker build -f deploy/Dockerfile -t pin-server:ci .
+          docker build -f deploy/Dockerfile.witness -t pin-witness:ci .
+          docker build -f deploy/Dockerfile.gateway -t pin-gateway:ci .
+      - name: Trivy, fail on fixable HIGH/CRITICAL
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: pin-server:ci
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+          format: table
+      - name: Trivy, CycloneDX image SBOM
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: pin-server:ci
+          format: cyclonedx
+          output: pin-server-image.cdx.json
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: sbom-image
+          path: pin-server-image.cdx.json
+          if-no-files-found: error
+      - name: The server image carries no document parser (invariant 10)
+        run: |
+          if docker run --rm --entrypoint sh pin-server:ci -c 'ls node_modules' | grep -E '^(pdf-parse|pdfjs-dist|mammoth)$'; then
+            echo 'A document parser is installed in the server image'; exit 1
+          fi
+      - name: Build the extraction worker image (not pushed)
+        run: docker build -f deploy/Dockerfile.extract -t pin-extract:ci .
+      - name: Trivy, extraction worker, fail on fixable HIGH/CRITICAL
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: pin-extract:ci
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+          format: table
+      - name: Extraction worker isolation probe (compose definition, live container)
+        # Non-root, read-only root, no secret files or credential variables, no outbound connection (INV-10).
+        run: sh deploy/extract-probe.sh pin-extract:ci
+
+  api-contract:
+    name: OpenAPI lint and breaking-change check
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Spectral lint (errors fail; warnings are visible debt)
+        run: npx --yes @stoplight/spectral-cli@6.17.0 lint docs/api/openapi.json --fail-severity=error
+      - name: Extract the spec at the merge base
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base="${PR_BASE_SHA:-$(git rev-parse HEAD~1 2>/dev/null || git rev-parse HEAD)}"
+          # Inside the workspace: the oasdiff action runs in a container that only mounts the workspace.
+          git show "$base:docs/api/openapi.json" > openapi.base.json
+      - name: oasdiff breaking changes
+        uses: oasdiff/oasdiff-action/breaking@b9325c9e0a27ab65b0da3b766522cedec6be81dc # v0.1.18
+        with:
+          base: openapi.base.json
+          revision: docs/api/openapi.json
+          fail-on: ERR

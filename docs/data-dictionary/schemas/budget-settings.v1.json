@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resetDay": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 28
+    },
+    "utcOffsetMinutes": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "id",
+    "resetDay",
+    "utcOffsetMinutes"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/budget-settings.v1.json",
+  "title": "budget-settings (version 1)",
+  "description": "The budget period: reset day of month and UTC offset. One record, id `budget:settings`.",
+  "x-pin": {
+    "kind": "budget-settings",
+    "version": 1,
+    "owner": "workspace admin",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "none",
+    "encryptedFields": []
+  }
+}

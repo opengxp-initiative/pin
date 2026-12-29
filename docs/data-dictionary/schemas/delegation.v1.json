@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "actorId": {
+      "type": "string"
+    },
+    "scopes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "expiresAt": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "revoked": {
+      "type": "boolean"
+    },
+    "clientId": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "const": "schedule"
+    },
+    "scheduleId": {
+      "type": "string"
+    },
+    "agentId": {
+      "type": "string"
+    },
+    "scheduleVersion": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "id",
+    "workspace",
+    "actorId",
+    "scopes",
+    "purpose",
+    "expiresAt",
+    "revoked"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/delegation.v1.json",
+  "title": "delegation (version 1)",
+  "description": "A time-bound delegation of scopes to a client or to a schedule.",
+  "x-pin": {
+    "kind": "delegation",
+    "version": 1,
+    "owner": "actorId",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "pseudonymous",
+    "encryptedFields": []
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "changedBy": {
+      "type": "string"
+    },
+    "changedAt": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "id",
+    "enabled",
+    "changedBy",
+    "changedAt"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/mcp-settings.v1.json",
+  "title": "mcp-settings (version 1)",
+  "description": "Whether this workspace exposes Pin tools to MCP clients (API keys and delegations holding mcp:tools). Off until an administrator enables it with a reason and fresh authentication.",
+  "x-pin": {
+    "kind": "mcp-settings",
+    "version": 1,
+    "owner": "workspace admin",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "pseudonymous",
+    "encryptedFields": []
+  }
+}

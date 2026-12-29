@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actorId": {
+      "type": "string"
+    },
+    "credentialId": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "used"
+      ]
+    },
+    "expiresAt": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "id",
+    "actorId",
+    "credentialId",
+    "status",
+    "expiresAt"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/session-handoff.v1.json",
+  "title": "session-handoff (version 1)",
+  "description": "A single-use code, valid for a minute, that lets the Mac app open the Administration console in the browser as the same person. Stored by the digest of the code; redeeming it starts a new browser session.",
+  "x-pin": {
+    "kind": "session-handoff",
+    "version": 1,
+    "owner": "actorId",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "pseudonymous",
+    "encryptedFields": []
+  }
+}

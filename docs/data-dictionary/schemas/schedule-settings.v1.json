@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "delegationMaxDays": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "minIntervalMinutes": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "requireIndependentApprovers": {
+      "type": "boolean"
+    },
+    "maxConsecutiveFailures": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "id",
+    "delegationMaxDays",
+    "minIntervalMinutes",
+    "requireIndependentApprovers",
+    "maxConsecutiveFailures"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/schedule-settings.v1.json",
+  "title": "schedule-settings (version 1)",
+  "description": "Workspace limits for schedules: delegation length, minimum interval, approver independence.",
+  "x-pin": {
+    "kind": "schedule-settings",
+    "version": 1,
+    "owner": "workspace admin",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "none",
+    "encryptedFields": []
+  }
+}

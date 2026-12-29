@@ -1,0 +1,62 @@
+[package]
+name = "pin-desktop"
+version = "0.1.0"
+description = "Pin governed document executor"
+edition = "2021"
+rust-version = "1.94"
+license = "Apache-2.0"
+
+[features]
+gliner = []
+
+[build-dependencies]
+tauri-build = { version = "=2.8.1", features = [] }
+
+[dependencies]
+tauri = { version = "=2.13.1", features = ["tray-icon", "image-png"] }
+tauri-plugin-dialog = "=2.9.0"
+tauri-plugin-global-shortcut = "=2.4.0"
+tauri-plugin-deep-link = "=2.4.10"
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+reqwest = { version = "=0.12.28", default-features = false, features = ["json", "rustls-tls-native-roots"] }
+tokio = { version = "=1.53.3", features = ["sync"] }
+sha2 = "=0.10.9"
+base64 = "=0.22.1"
+time = { version = "=0.3.55", features = ["parsing", "formatting"] }
+uuid = { version = "=1.18.1", features = ["v4"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "=0.2.191"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework = "=3.7.0"
+core-foundation = "=0.10.1"
+core-foundation-sys = "=0.8.7"
+objc2 = "=0.6.4"
+objc2-foundation = { version = "=0.3.2", default-features = false, features = ["std", "NSArray", "NSData", "NSError", "NSString", "NSURL"] }
+objc2-app-kit = { version = "=0.3.2", default-features = false, features = ["std", "NSResponder", "NSView", "NSControl", "NSButton", "NSWindow"] }
+
+[target.'cfg(windows)'.dependencies]
+keyring = { version = "=3.6.3", default-features = false, features = ["windows-native"] }
+winreg = "=0.56.0"
+windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_Security", "Win32_System_IO", "Win32_System_Threading"] }
+tauri-plugin-single-instance = { version = "=2.4.5", features = ["deep-link"] }
+
+[dev-dependencies]
+tempfile = "=3.23.0"
+
+# Release profile for the desktop app (docs/development/supply-chain.md, "Rust"). Same reproducibility
+# settings as the server-side crates, except panic: Tauri and tokio keep unwinding so a panicking command
+# or task fails alone instead of aborting the reviewer's whole app.
+[profile.release]
+codegen-units = 1
+lto = "fat"
+strip = "symbols"
+debug = false
+incremental = false
+
+# rustc loads host procedural macros from dynamic libraries during release builds.
+# Preserve their metadata while stripping the final desktop application.
+[profile.release.build-override]
+strip = "none"

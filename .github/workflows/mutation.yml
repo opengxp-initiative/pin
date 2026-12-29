@@ -1,0 +1,56 @@
+name: mutation
+
+# Nightly mutation testing of the invariant-critical modules (budget, fresh authentication, Trail chain, privacy
+# engine). Informational: the score is uploaded, not gated. Configuration: stryker.conf.json.
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Every action is pinned by commit SHA (tag in the trailing comment). See docs/development/supply-chain.md.
+  NODE_VERSION: "26.13.1"
+
+jobs:
+  stryker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    services:
+      postgres:
+        image: postgres:17.11-alpine3.24@sha256:eee6c6e1b0894fa4fe0075eb054af9fd1cf39a35321c2d4110626cfe506411fb
+        env:
+          POSTGRES_USER: pin
+          POSTGRES_PASSWORD: ci-throwaway-db-password
+          POSTGRES_DB: pin
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U pin -d pin" --health-interval 5s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Create the throwaway test env file
+        run: |
+          umask 077
+          {
+            echo "PIN_DB_PASSWORD=ci-throwaway-db-password"
+            echo "PIN_APP_DB_PASSWORD=$(openssl rand -hex 24)"
+            echo "PIN_BOOTSTRAP_PASSWORD=$(openssl rand -hex 24)"
+          } > "$RUNNER_TEMP/test.env"
+      - name: Mutation run
+        env:
+          PIN_TEST_ENV_FILE: ${{ runner.temp }}/test.env
+          PIN_TEST_DB_PORT: "5432"
+        run: npm run test:mutation
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: mutation-report
+          path: reports/mutation/
+          if-no-files-found: warn

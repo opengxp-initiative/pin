@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subscriptionId": {
+      "type": "string"
+    },
+    "eventId": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "dispatching",
+        "delivered",
+        "failed"
+      ]
+    },
+    "nextAttempt": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "claimedBy": {
+      "type": "string"
+    },
+    "leaseUntil": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "receipt": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {}
+    }
+  },
+  "required": [
+    "id",
+    "subscriptionId",
+    "eventId",
+    "workspace",
+    "body",
+    "attempts",
+    "status",
+    "nextAttempt"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/delivery.v1.json",
+  "title": "delivery (version 1)",
+  "description": "One webhook delivery attempt queue entry (outbox).",
+  "x-pin": {
+    "kind": "delivery",
+    "version": 1,
+    "owner": "subscriptionId",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "guard-allows",
+    "retention": "operational",
+    "personalData": "pseudonymous",
+    "encryptedFields": []
+  }
+}

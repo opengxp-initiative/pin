@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "scim",
+        "manual"
+      ]
+    },
+    "externalId": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "grants": {
+      "type": "object",
+      "properties": {
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "privacy",
+              "legal",
+              "qa"
+            ]
+          }
+        },
+        "adminAreas": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "people",
+              "security",
+              "models",
+              "budgets",
+              "quality",
+              "integrations"
+            ]
+          }
+        }
+      },
+      "additionalProperties": {}
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "models": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "presets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "localOnly": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": {}
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdBy": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scimClient": {
+      "type": "string"
+    },
+    "deletedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "deletedBy": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "source",
+    "members",
+    "grants",
+    "createdAt",
+    "createdBy"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/group.v1.json",
+  "title": "group (version 1)",
+  "description": "A set of people in one workspace whose members gain the duty roles and administration areas it grants, and whose optional policy rules narrow the models, tools and presets its members may use. Made in Pin (manual) or provisioned by SCIM (members and name then come from the identity provider). Deleting one keeps the record with no members and no grants.",
+  "x-pin": {
+    "kind": "group",
+    "version": 1,
+    "owner": "people administrators (duties) and full administrators (areas); SCIM for provisioned members",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "pseudonymous",
+    "encryptedFields": []
+  }
+}

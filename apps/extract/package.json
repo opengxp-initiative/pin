@@ -1,0 +1,14 @@
+{
+  "name": "@pin/extract",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Secret-less document extraction worker: parses untrusted PDF and DOCX uploads outside the authority process.",
+  "scripts": {
+    "start": "tsx src/main.ts"
+  },
+  "dependencies": {
+    "mammoth": "1.13.0",
+    "pdf-parse": "2.4.5"
+  }
+}

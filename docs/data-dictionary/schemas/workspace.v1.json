@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tenant": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdBy": {
+      "type": "string"
+    },
+    "qualification": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "iq-oq"
+        },
+        "parentWorkspace": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "parentWorkspace",
+        "reason"
+      ],
+      "additionalProperties": {}
+    },
+    "closedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "closedBy": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "tenant",
+    "name"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/workspace.v1.json",
+  "title": "workspace (version 1)",
+  "description": "A workspace and the tenant it belongs to. The tenant of every other record comes from here.",
+  "x-pin": {
+    "kind": "workspace",
+    "version": 1,
+    "owner": "createdBy (platform operator)",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "none",
+    "encryptedFields": []
+  }
+}

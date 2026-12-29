@@ -1,0 +1,5 @@
+Optional GLiNER Multi PII v1 by urchade, ONNX conversion by onnx-community.
+https://huggingface.co/urchade/gliner_multi_pii-v1
+https://huggingface.co/onnx-community/gliner_multi_pii-v1/tree/2e0397a7e8a250d76c37122232b3cbde42c8d629
+Unmodified weights and tokenizer. Apache License 2.0 (see Apache-2.0.txt).
+Microsoft ONNX Runtime 1.32.0 for Apple silicon: see LICENSE, ThirdPartyNotices.txt and Privacy.md.

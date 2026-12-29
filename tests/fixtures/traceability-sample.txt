@@ -1,0 +1,16 @@
+import { test } from 'node:test';
+// @req INV-01 FR-01
+test('first title', () => {});
+// a plain comment
+// @req FR-01
+test(
+  'wrapped title',
+  () => {},
+);
+for (const n of ['a', 'b']) {
+  // @req INV-01
+  test(`${n}: looped`, () => {});
+}
+test('untagged', () => {});
+// @req FR-99
+test.skip('unknown tag', () => {});

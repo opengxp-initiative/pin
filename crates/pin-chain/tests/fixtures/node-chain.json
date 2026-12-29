@@ -1,0 +1,36 @@
+{
+  "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAW0ovy/GECiJVnPdG6lTPw/SYnJkYzitdS2z1b4yF/MM=\n-----END PUBLIC KEY-----\n",
+  "keyId": "6ead37c496c8793c",
+  "links": [
+    {
+      "seq": 10,
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "dd5d34f88c6511def2097ff67ee7776ea5131973f1f5fe723ab92ffc58898b64",
+      "payload": "{\"actor\":\"admin\",\"type\":\"workspace.created\",\"data\":{\"name\":\"Demo\"}}"
+    },
+    {
+      "seq": 13,
+      "prevHash": "dd5d34f88c6511def2097ff67ee7776ea5131973f1f5fe723ab92ffc58898b64",
+      "hash": "fdc76e9632444ecaa503ffc50b0e0d78d5a248b8382705e29d5393fb9d1ff419",
+      "payload": "{\"actor\":\"admin\",\"type\":\"run.created\",\"data\":{\"input\":\"Prüfplan für Charge 7 — “Synthetic”   line\"}}"
+    },
+    {
+      "seq": 16,
+      "prevHash": "fdc76e9632444ecaa503ffc50b0e0d78d5a248b8382705e29d5393fb9d1ff419",
+      "hash": "785b2cd31ea071c9e9135436c411974dd67bb268b12497ae3c8c0443525278d5",
+      "payload": "{\"actor\":\"admin\",\"type\":\"gate.decided\",\"data\":{\"reason\":\"Tab\\tand newline\\n\",\"emoji\":\"🧪\"}}"
+    }
+  ],
+  "anchors": [
+    {
+      "statement": "{\"anchoredAt\":\"2026-11-24T14:13:57.321Z\",\"hash\":\"fdc76e9632444ecaa503ffc50b0e0d78d5a248b8382705e29d5393fb9d1ff419\",\"keyId\":\"6ead37c496c8793c\",\"seq\":13,\"tenant\":\"demo-org\",\"trigger\":\"scheduled\",\"type\":\"pin.trail-anchor\",\"v\":1,\"workspace\":\"demo\"}",
+      "signature": "bCVyzwOUCa4iVVmqakKAIIm1JEx7qN/280f7nCTE+YqEYcEmMfHHrOAQOEnb3hxvFQVGxiNtXJqAPOpLmzxxBg==",
+      "tsa": null
+    },
+    {
+      "statement": "{\"v\":1,\"type\":\"pin.trail-anchor\",\"workspace\":\"demo\",\"tenant\":\"demo-org\",\"seq\":16,\"hash\":\"785b2cd31ea071c9e9135436c411974dd67bb268b12497ae3c8c0443525278d5\",\"anchoredAt\":\"2026-11-09T12:00:00.000Z\",\"trigger\":\"scheduled\",\"keyId\":\"6ead37c496c8793c\"}",
+      "signature": "bfVN8nf6bSvPjFDsx77H5mldKukb5IQfT6xZijOaBAJCEwoBEyLNJDlDHUj5oMgLG2/NXRc2xF10LdgJ4zYdBQ==",
+      "tsa": null
+    }
+  ]
+}

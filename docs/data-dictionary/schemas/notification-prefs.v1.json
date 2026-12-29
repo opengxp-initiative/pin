@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "emailAddress": {
+      "type": "string"
+    },
+    "inApp": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "email": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    }
+  },
+  "required": [
+    "id",
+    "emailAddress",
+    "inApp",
+    "email"
+  ],
+  "additionalProperties": {},
+  "$id": "https://normivo.com/pin/records/notification-prefs.v1.json",
+  "title": "notification-prefs (version 1)",
+  "description": "One user’s in-app and email notification choices and the address mail goes to. id = user id.",
+  "x-pin": {
+    "kind": "notification-prefs",
+    "version": 1,
+    "owner": "the user",
+    "scope": "workspace",
+    "protection": "none",
+    "deletion": "never",
+    "retention": "operational",
+    "personalData": "personal",
+    "encryptedFields": []
+  }
+}

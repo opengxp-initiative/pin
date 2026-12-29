@@ -1,0 +1,683 @@
+/* Content views: chat, documents, applications, trail, administration. */
+/* Chat keeps the composer near the starter or at the bottom of a conversation. */
+.page-body > .chat-page {
+  flex: 1;
+  min-height: 0;
+  gap: 16px;
+}
+.page-body > .chat-page.is-empty {
+  justify-content: safe center;
+  overflow: auto;
+  padding: 4px 3px 20px;
+}
+.chat-page.is-empty > * {
+  flex-shrink: 0;
+}
+.chat-page.is-empty .messages {
+  display: none;
+}
+.chat-intro,
+.chat-examples,
+.chat-tools,
+.chat-private {
+  align-self: center;
+  width: min(100%, 760px);
+}
+.chat-intro,
+.document-intro {
+  display: grid;
+  gap: 6px;
+}
+.chat-intro h2 {
+  font-size: clamp(30px, 3.8vw, 46px);
+  letter-spacing: -0.035em;
+}
+.chat-intro p,
+.document-intro p {
+  font-size: 15px;
+  color: var(--slate);
+}
+.chat-private {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.chat-private svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.chat-private span {
+  flex: 1 1 220px;
+}
+.chat-private button {
+  padding: 0;
+  color: inherit;
+}
+.chat-examples {
+  display: grid;
+  gap: 8px;
+}
+.chat-examples p {
+  font-size: 13px;
+  color: var(--slate);
+}
+.chat-tools {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.chat-tools > button {
+  min-height: var(--control);
+  padding: 0;
+}
+.chat-options[open] {
+  flex: 1 0 100%;
+}
+.work-options {
+  align-self: flex-start;
+  max-width: 100%;
+}
+.work-options > summary {
+  color: var(--teal);
+}
+.work-options[open] > :not(summary) {
+  margin-top: 12px;
+}
+.document-start {
+  display: grid;
+  gap: 12px;
+  max-width: 650px;
+}
+.document-start .primary,
+.document-start .secondary {
+  min-height: 36px;
+}
+.messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 4px 0 16px;
+}
+.suggestions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.suggestions button {
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--slate);
+  text-align: left;
+  background: var(--surface);
+  box-shadow: var(--shadow-control);
+}
+.suggestions button:hover {
+  background: var(--tint);
+}
+.exchange {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 760px;
+  width: 100%;
+  align-self: center;
+}
+.user-message {
+  align-self: flex-end;
+  background: var(--tint);
+  padding: 10px 14px;
+  border-radius: 14px 14px 4px 14px;
+  max-width: 85%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.message-label {
+  font-size: 11px;
+  color: var(--slate);
+  font-weight: 600;
+}
+.user-message p {
+  white-space: pre-wrap;
+  font-size: 13px;
+}
+.assistant-message {
+  display: flex;
+  gap: 12px;
+}
+.assistant-message > div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.assistant-symbol {
+  height: 28px;
+  width: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  background: var(--tint);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.assistant-symbol img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.message-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+  font-size: 13px;
+}
+.message-meta > span:nth-child(2) {
+  font-size: 11px;
+  color: var(--muted);
+}
+.response {
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+/* Under an answer: icon actions, then model and route. Quiet until hovered; the status shows only on exceptions. */
+.message-footer {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 28px;
+  margin-left: -6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.message-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  color: var(--muted);
+}
+.message-action:hover {
+  background: var(--tint);
+  color: var(--ink);
+}
+.message-action:focus-visible {
+  color: var(--ink);
+}
+.message-model {
+  padding: 0 6px;
+}
+.message-footer .status {
+  margin-left: 2px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.file-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 0.5px solid var(--rule-soft);
+}
+.file-row > span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+.file-row strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.file-row small {
+  font-size: 12px;
+}
+.file-row > svg {
+  width: 20px;
+  flex-shrink: 0;
+  color: var(--slate);
+}
+.source {
+  padding: 14px 0;
+  border-bottom: 0.5px solid var(--rule-soft);
+}
+.source summary {
+  width: 100%;
+  font-size: 14px;
+}
+.source summary > span {
+  font-size: 11px;
+  color: var(--muted);
+  margin-left: auto;
+}
+.source summary > svg:last-child {
+  flex-shrink: 0;
+}
+.source[open] > .caption {
+  padding: 15px 0;
+}
+.draft-preview {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 13px;
+  line-height: 1.7;
+  padding: 20px;
+  background: var(--sheet);
+  border: 0.5px solid var(--rule);
+  border-radius: 8px;
+  max-height: 480px;
+  overflow: auto;
+  font-family: inherit;
+}
+.proposal {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.proposal details {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.binding {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 28px;
+  margin: 0;
+  padding: 0;
+}
+.binding > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.binding dt {
+  font-size: 11px;
+  color: var(--muted);
+}
+.binding dd {
+  font-size: 13px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.digest,
+.mono {
+  font-family: var(--mono);
+  font-size: 11px !important;
+  overflow-wrap: anywhere;
+  letter-spacing: 0;
+}
+.review-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-top: 0.5px solid var(--rule-soft);
+  padding-top: 20px;
+}
+.checkbox-line {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 450;
+}
+.execute-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.execute-row p {
+  font-size: 13px;
+  color: var(--slate);
+  max-width: 430px;
+}
+.upload-button {
+  display: inline-flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 9px;
+  cursor: pointer;
+}
+.upload-button input {
+  display: none;
+}
+.draft-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 20px;
+}
+.draft-form .primary {
+  align-self: flex-start;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 22px;
+}
+.json {
+  background: var(--tint);
+  border-radius: 8px;
+  padding: 18px;
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 400px;
+  overflow: auto;
+  font-family: var(--mono);
+  color: var(--ink);
+}
+.connection {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 5px 0 15px;
+}
+.connection p {
+  font-size: 13px;
+  color: var(--slate);
+  max-width: 550px;
+  padding-top: 6px;
+}
+.run-lookup {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+}
+.run-lookup label {
+  flex: 1;
+}
+.event-list {
+  display: flex;
+  flex-direction: column;
+}
+.event-row {
+  padding: 14px 0;
+  border-bottom: 0.5px solid var(--rule);
+}
+.event-row summary {
+  font-size: 13px;
+  display: flex;
+  gap: 15px;
+}
+.event-row summary > strong {
+  flex: 1;
+}
+.event-row summary > span:last-child {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.event-seq {
+  width: 35px;
+  flex-shrink: 0;
+  text-align: right;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.event-row[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.admin-form {
+  gap: 20px;
+}
+.admin-form > button {
+  align-self: flex-start;
+}
+.admin-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--separator, rgba(128, 128, 128, 0.3));
+  border-radius: 10px;
+  background: var(--surface-raised, transparent);
+}
+.admin-form fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.admin-form legend {
+  font-size: 13px;
+  font-weight: 550;
+  padding: 0 0 12px;
+}
+.check-options {
+  display: flex;
+  gap: 15px 28px;
+  flex-wrap: wrap;
+}
+.check-options label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 450;
+}
+.check-options code {
+  font-size: 12px;
+}
+.key-result {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.key-result button {
+  align-self: flex-start;
+}
+@media (max-width: 1100px) {
+  .login-intro {
+    padding: 40px;
+  }
+}
+@media (max-width: 760px) {
+  .binding,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .empty {
+    padding: 35px 15px;
+  }
+  .empty h3 {
+    font-size: 22px;
+  }
+  .message-meta {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .message-meta > span:nth-child(2) {
+    font-size: 10px;
+  }
+  .assistant-message {
+    gap: 10px;
+  }
+  .response {
+    font-size: 14px;
+  }
+  .user-message {
+    max-width: 92%;
+  }
+  .proposal {
+    padding: 18px;
+  }
+  .execute-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .event-row summary {
+    gap: 9px;
+  }
+  .event-row summary > span:last-child {
+    font-size: 10px;
+  }
+  .event-seq {
+    width: 22px;
+  }
+  .event-row summary strong {
+    font-size: 12px;
+  }
+  .source summary {
+    gap: 8px;
+  }
+  .source summary > span {
+    display: none;
+  }
+  .run-lookup {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+  .login-intro {
+    padding: 26px 28px;
+    gap: 28px;
+  }
+  .login-intro > div:nth-child(2) {
+    display: none;
+  }
+  .intro-foot {
+    font-size: 12px;
+  }
+  .login-form {
+    padding: 40px 26px;
+  }
+  .login-form form {
+    width: 100%;
+    max-width: 360px;
+    gap: 20px;
+  }
+  .file-row {
+    gap: 10px;
+  }
+  .file-row strong {
+    font-size: 12px;
+  }
+  .file-row .small {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+  .check-options {
+    gap: 13px 20px;
+  }
+}
+
+.composer {
+  flex-shrink: 0;
+  max-width: 760px;
+  width: 100%;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 0.5px var(--rule),
+    0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.composer:focus-within {
+  box-shadow:
+    0 0 0 0.5px var(--rule),
+    0 0 0 3px color-mix(in srgb, var(--teal) 28%, transparent);
+}
+.composer textarea {
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  resize: none;
+  min-height: 60px;
+  background: transparent;
+}
+.composer textarea:focus-visible {
+  outline: none;
+}
+.composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.composer-footer .caption {
+  font-size: 12px;
+}
+.chat-send {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px 8px;
+  max-width: 50%;
+}
+.chat-send button {
+  min-height: 34px;
+}
+.chat-hosted {
+  color: var(--signal);
+  font-size: 12px;
+  text-align: right;
+}
+.composer-note {
+  flex-shrink: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--muted);
+}
+.chat-page.is-empty .composer-note {
+  align-self: center;
+  width: min(100%, 760px);
+  text-align: left;
+}
+/* Text shown before a run stopped: kept, but visibly not a complete answer. */
+.unfinished-run {
+  display: grid;
+  gap: 8px;
+}
+.partial-response {
+  padding-left: 12px;
+  border-left: 2px dashed var(--signal);
+}
+.unfinished-run .caption button {
+  margin-right: 6px;
+}
