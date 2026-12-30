@@ -1,6 +1,7 @@
 # Supply chain: CI, SBOMs, scanning, signing, reproducible Rust builds
 
-Workflows live in `.github/workflows/` (the private repository `opengxp-initiative/pin`). CI builds, tests and scans without publishing releases.
+Pin is a public source preview. Maintainers run checks on reviewed revisions in private CI. GitHub Actions is disabled. The workflows in [`.github/workflows/`](../../.github/workflows/) describe the jobs available if enabled. A workflow definition alone provides no evidence of a passing run or a signed release.
+
 Every action is pinned by commit SHA with the tag in a trailing comment;
 Renovate (`renovate.json`) proposes SHA bumps.
 

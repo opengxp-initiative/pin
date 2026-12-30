@@ -9,9 +9,7 @@ not at all.
 
 Please report privately. Do **not** open a public issue, pull request or discussion for a suspected vulnerability.
 
-1. **If available**, use GitHub's private reporting. On the repository page open **Security**, then **Report a
-   vulnerability**. The report is visible only to the maintainers, and we can work on a fix with you in a private
-   advisory.
+1. [Report a vulnerability privately on GitHub](https://github.com/opengxp-initiative/pin/security/advisories/new). Sign in to GitHub to open the private form.
 2. **By e-mail:** `security@opengxp.net`. We do not publish a PGP key. If you need to send details you would not put
    in plain e-mail, send a first message without them and we will open a private advisory for the exchange.
 

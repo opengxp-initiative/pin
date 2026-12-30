@@ -7,7 +7,7 @@
 
   <h1>The open-source AI harness for regulated environments</h1>
   <p>Company-managed AI for conversations, documents and controlled actions.<br>Pin the configuration. Review the action. Retain the evidence.</p>
-  <p><strong>Web · Mac · Windows preview · Self-hosted API · TypeScript SDK · MCP</strong></p>
+  <p><strong>Web · Mac · Windows source (untested) · Self-hosted API · TypeScript SDK · MCP</strong></p>
   <p>
     <a href="#what-you-can-do">Explore Pin</a> ·
     <a href="#architecture">Architecture</a> ·
@@ -21,11 +21,11 @@
 
 **Pin is the first project of the OpenGxP Initiative**, open-source infrastructure for regulated (GxP) work, and puts Good AI Practice into software. Pin brings employee-facing AI tools and organisational controls into one shared system. Administrators select models, assistants and policies; users work through a familiar client; reviewers approve controlled actions against the exact retained content.
 
-> **Engineering preview for synthetic data.** Start with the [training record walkthrough](docs/demo/README.md) or [set up a development instance](#development). The private deployment has completed an IQ/OQ exercise and a backup and restore drill. The Mac app uses ad hoc signing. Notarization, Windows hardware testing, enterprise identity provider integration tests and an independent penetration test remain open. See the [acceptance record](docs/qualification/acceptance.md).
+> **Developer preview for synthetic data.** Start with the [training record walkthrough](docs/demo/README.md) or [set up a development instance](#development). The private deployment has completed an IQ/OQ exercise and a backup and restore drill. The Mac app uses ad hoc signing. Notarization, Windows hardware testing, enterprise identity provider integration tests and an independent penetration test remain open. See the [acceptance record](docs/qualification/acceptance.md).
 
 [![Review a training record in Pin. Open the video player.](docs/demo/preview.gif)](https://www.opengxp.net/pin/#demo)
 
-**[Watch the Pin demo](https://www.opengxp.net/pin/#demo)** · [Transcript](docs/demo/README.md#transcript) · [Run it locally](docs/demo/README.md#reproduce-the-run)
+**[Watch the Pin demo](https://www.opengxp.net/pin/#demo)** · [Transcript](docs/demo/README.md#transcript) · [Run it locally](docs/demo/README.md#reproduce-the-run) · [Developer preview](https://www.opengxp.net/developers/#pin)
 
 ## What you can do
 
@@ -102,17 +102,18 @@ Read the [roadmap](ROADMAP.md), [product boundary](docs/architecture/product-bou
 
 ### Prepare the workspace
 
-Use **Node.js 26** (the containers and CI pin 26.13.1, the LTS release) and npm. Rust is pinned by `rust-toolchain.toml`; Mac builds also need the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
+Use **Node.js 26** and npm. The containers and CI pin 26.13.1. Rust is pinned by `rust-toolchain.toml`; Mac builds also need the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
 
 ```sh
 git clone https://github.com/opengxp-initiative/pin.git
 cd pin
-npm ci
+npm ci --include=optional --ignore-scripts
+npm run postinstall
 npm run typecheck
 npm run build --workspace @pin/web
 ```
 
-Installation applies the repository's pinned Pi dependency fix.
+`npm run postinstall` applies the repository’s pinned Pi dependency fix. The web build needs no database or model.
 
 ### Configure and run
 
@@ -182,7 +183,7 @@ Pin governs AI use. Jig checks changes to software and exports Ink evidence. Tap
 
 | Project | What it is | Stage | Whitepaper |
 | --- | --- | --- | --- |
-| **Pin** (this repository) | Open-source AI harness: a governed AI workspace with policy, approvals, a hash-chained audit Trail and an egress gateway | Private preview with synthetic data | [Governing AI use in a GxP quality system](https://www.opengxp.net/whitepapers/governing-ai-use-in-gxp/), v0.8 |
+| **Pin** (this repository) | Open-source AI harness: a governed AI workspace with policy, approvals, a hash-chained audit Trail and an egress gateway | Developer preview with synthetic data | [Governing AI use in a GxP quality system](https://www.opengxp.net/whitepapers/governing-ai-use-in-gxp/), v0.8 |
 | [Jig](https://github.com/opengxp-initiative/jig) | Validating software factory for developing GxP software with coding agents | Local factory rehearsal and signed registry | [Developing GxP software with built-in validation](https://www.opengxp.net/whitepapers/developing-gxp-software-with-built-in-validation/), v0.6 |
 | [Ink](https://github.com/opengxp-initiative/ink) | Open evidence record format, offline verifier and electronic signature service | Offline verifier, viewer and isolated signing rehearsal | [Signing and verifying GxP evidence](https://www.opengxp.net/whitepapers/signing-and-verifying-gxp-evidence/), v0.3 |
 | [Tap](https://github.com/opengxp-initiative/tap) | Configured-item identity and bilingual evaluation of local AI | Synthetic node and 96 English and German evaluation cases | [Running and qualifying AI models on your own hardware](https://www.opengxp.net/whitepapers/running-and-qualifying-ai-models/), v0.3 |

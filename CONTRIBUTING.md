@@ -10,11 +10,14 @@ Use the [development runbook](docs/development/runbook.md) to understand the sta
 
 ## Local checks
 
+GitHub Actions is disabled for this preview. Maintainers run reviewed revisions on private CI. Include your local test results with your pull request.
+
 Use Node.js 26 (CI pins 26.13.1) and the committed lockfile. Run from the repository root.
 
 ```sh
 set -e
-npm ci
+npm ci --include=optional --ignore-scripts
+npm run postinstall
 npm run check && npm run traceability:check
 sh scripts/check-deploy-target.sh
 ```

@@ -48,7 +48,7 @@ Related documents: [regulatory mapping](regulatory-mapping.md), [Annex 22 positi
 | Known test gaps | No test of gate self-approval by a reviewer who owns the run (the check exists, `apps/server/src/proposals.ts`); no test that an expired session is refused; no server-level test injecting a failed Trail append before command dispatch (the engine-level test exists); no test of the `context.config-changed` continuation path. |
 | Test environment, records | Tests run against a local disposable database. Results are console output; no signed test report is produced. A per-release test report (commit, environment, pass/fail) is **in progress**. |
 | Customer-runnable IQ/OQ | **In progress:** an installation and operational check runner that writes its results through the Trail. Today `scripts/acceptance-service.ts` runs the native acceptance against a disposable service; it is a developer tool, not a qualification protocol. |
-| Continuous integration | None. There is no CI configuration in the repository. Tests are run by the developer before each commit. |
+| Continuous integration | For the public preview, maintainers run checks on reviewed commits in private CI. GitHub Actions is disabled. See the [workflow definitions](../development/supply-chain.md) and request the test record for the exact revision under review. |
 
 ## 5. Change control and release
 
@@ -105,7 +105,7 @@ Related documents: [regulatory mapping](regulatory-mapping.md), [Annex 22 positi
 
 | Question | Answer |
 |---|---|
-| Source availability | The core is Apache-2.0. The repository is private as of 4 October 2026; publication is a future owner decision. Once published, a customer has the full source of the version it runs, which serves the purpose of escrow for the core. |
+| Source availability | The [Pin core](https://github.com/opengxp-initiative/pin) is public under Apache-2.0. Retain the source, dependencies and build records for the exact deployed revision. |
 | Escrow for private modules | **TODO (owner):** only relevant if a customer licenses a future private module. |
 | Ability to audit the source | Yes, under the licence. A customer or its auditor can build and test from source (`npm ci`, test commands in `docs/development/runbook.md`). |
 
